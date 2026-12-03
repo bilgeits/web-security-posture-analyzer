@@ -1,0 +1,15 @@
+Konu: Web uygulaması güvenlik değerlendirme sonuçları
+
+Merhaba [MÜŞTERİ],
+
+Yetkilendirilmiş kapsamda uygulamanızın güvenlik durum değerlendirmesini tamamladık. Genel durum: orta (66/100).
+
+Öncelikli konular:
+- Minimum parola uzunluğu yetersiz
+- Uygulama HTTPS kullanmıyor
+- İçerik Güvenlik Politikası (CSP) yok
+
+Ayrıntılı bulgular, kanıtlar ve düzeltme önerileri ekteki raporda. Düzeltmeler sonrası yeniden test öneririz.
+
+İyi çalışmalar,
+Proje Ekibi

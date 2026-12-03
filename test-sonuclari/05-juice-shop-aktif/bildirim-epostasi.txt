@@ -1,0 +1,15 @@
+Konu: Web uygulaması güvenlik değerlendirme sonuçları
+
+Merhaba [MÜŞTERİ],
+
+Yetkilendirilmiş kapsamda uygulamanızın güvenlik durum değerlendirmesini tamamladık. Genel durum: zayıf (49/100).
+
+Öncelikli konular:
+- Giriş denemelerinde hız sınırlaması yok
+- Minimum parola uzunluğu yetersiz
+- Hata mesajları iç yapıyı ele veriyor
+
+Ayrıntılı bulgular, kanıtlar ve düzeltme önerileri ekteki raporda. Düzeltmeler sonrası yeniden test öneririz.
+
+İyi çalışmalar,
+Proje Ekibi

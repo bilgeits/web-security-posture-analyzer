@@ -1,0 +1,1862 @@
+{
+  "target": "http://localhost:8080/",
+  "scannedAt": "2026-11-19T10:36:49.481Z",
+  "mode": "active",
+  "scope": {
+    "allowed": true,
+    "reason": "Lab/yerel hedef (localhost) — aktif testler yetkili."
+  },
+  "score": {
+    "score": 33,
+    "grade": "F",
+    "categoryScores": {
+      "tls": 40,
+      "headers": 71,
+      "cookies": 78,
+      "auth": 68,
+      "errors": 91,
+      "owasp": 44,
+      "links": 100,
+      "forms": 100,
+      "mobile": 100,
+      "seo": 100,
+      "perf": 100,
+      "spelling": 100,
+      "a11y": 100,
+      "security": 100,
+      "content": 100,
+      "legal": 100,
+      "analytics": 100,
+      "launch": 100,
+      "cms": 100,
+      "visual": 100
+    },
+    "counts": {
+      "blocker": 3,
+      "critical": 3,
+      "major": 6,
+      "minor": 18,
+      "info": 0
+    }
+  },
+  "checklist": [
+    {
+      "id": "TLS-01",
+      "title": "Uygulama yalnızca HTTPS üzerinden sunuluyor",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "site_not_https",
+        "credentials_over_http"
+      ]
+    },
+    {
+      "id": "TLS-02",
+      "title": "Geçerli ve güvenilir TLS sertifikası",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-03",
+      "title": "Yalnızca TLS 1.2+ protokolleri",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-04",
+      "title": "HSTS etkin ve yeterli süreli",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-05",
+      "title": "Karışık içerik (mixed content) yok",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "HDR-01",
+      "title": "Content-Security-Policy tanımlı ve güçlü",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "missing_csp"
+      ]
+    },
+    {
+      "id": "HDR-02",
+      "title": "Clickjacking koruması (XFO / frame-ancestors)",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "missing_frame_protection"
+      ]
+    },
+    {
+      "id": "HDR-03",
+      "title": "X-Content-Type-Options: nosniff",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "missing_nosniff"
+      ]
+    },
+    {
+      "id": "HDR-04",
+      "title": "Referrer-Policy / Permissions-Policy",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "missing_referrer_policy",
+        "missing_permissions_policy"
+      ]
+    },
+    {
+      "id": "HDR-05",
+      "title": "Sunucu/çerçeve sürüm bilgisi gizli",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "version_disclosure",
+        "default_error_page_version"
+      ]
+    },
+    {
+      "id": "HDR-06",
+      "title": "CORS politikası kısıtlı",
+      "owasp": "A05",
+      "mode": "aktif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "CK-01",
+      "title": "Çerezlerde Secure bayrağı",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "cookie_missing_secure"
+      ]
+    },
+    {
+      "id": "CK-02",
+      "title": "Oturum çerezlerinde HttpOnly",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "cookie_missing_httponly"
+      ]
+    },
+    {
+      "id": "CK-03",
+      "title": "Çerezlerde SameSite özniteliği",
+      "owasp": "A01",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "cookie_missing_samesite"
+      ]
+    },
+    {
+      "id": "AUTH-01",
+      "title": "Çok faktörlü kimlik doğrulama (MFA) mevcut",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "mfa_not_detected"
+      ]
+    },
+    {
+      "id": "AUTH-02",
+      "title": "Parola politikası (min. 8 karakter, yaygın parola engeli)",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-03",
+      "title": "Giriş denemelerinde hız sınırlaması (rate limiting)",
+      "owasp": "A07",
+      "mode": "aktif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "no_login_rate_limiting"
+      ]
+    },
+    {
+      "id": "AUTH-04",
+      "title": "Genel giriş hata mesajı (kullanıcı numaralandırma yok)",
+      "owasp": "A07",
+      "mode": "aktif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-05",
+      "title": "Kimlik bilgileri güvenli taşınıyor (POST + HTTPS)",
+      "owasp": "A04",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "password_form_uses_get",
+        "credentials_over_http"
+      ]
+    },
+    {
+      "id": "ERR-01",
+      "title": "Hata mesajları genel (stack trace / iç yol yok)",
+      "owasp": "A05",
+      "mode": "aktif",
+      "status": "WARN",
+      "evidenceRules": [
+        "verbose_error_message"
+      ]
+    },
+    {
+      "id": "OWA-01",
+      "title": "SQL enjeksiyonu (hata tabanlı) yok",
+      "owasp": "A03",
+      "mode": "aktif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "sql_injection_error_based"
+      ]
+    },
+    {
+      "id": "OWA-02",
+      "title": "Yansıyan XSS yok",
+      "owasp": "A03",
+      "mode": "aktif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "reflected_xss"
+      ]
+    },
+    {
+      "id": "OWA-03",
+      "title": "Açık yönlendirme yok",
+      "owasp": "A01",
+      "mode": "aktif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-04",
+      "title": "Hassas dosya/dizin açıkta değil, dizin listeleme kapalı",
+      "owasp": "A05",
+      "mode": "aktif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "exposed_phpinfo"
+      ]
+    },
+    {
+      "id": "OWA-05",
+      "title": "Kaynak kodda sır/anahtar yok",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-06",
+      "title": "Bilinen açıklı istemci kütüphanesi yok",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-07",
+      "title": "Üçüncü taraf script bütünlüğü (SRI)",
+      "owasp": "A08",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "third_party_script_without_sri"
+      ]
+    },
+    {
+      "id": "OWA-08",
+      "title": "Formlarda CSRF koruması",
+      "owasp": "A01",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "form_without_csrf_token"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "key": "auth:password_form_uses_get",
+      "category": "auth",
+      "rule": "password_form_uses_get",
+      "severity": "critical",
+      "pages": [
+        "http://localhost:8080/vulnerabilities/brute/"
+      ],
+      "evidence": [
+        {
+          "action": "http://localhost:8080/vulnerabilities/brute/#",
+          "note": "Parola GET ile gönderiliyor — URL'de, sunucu loglarında ve tarayıcı geçmişinde kalır"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "password_form_uses_get",
+        "title": "Parola URL içinde gönderiliyor",
+        "impact": "Parola sunucu loglarında, vekil sunucularda ve tarayıcı geçmişinde kalır.",
+        "fix": "Formu method=\"post\" yapın.",
+        "effort": "dusuk",
+        "businessImpact": 4,
+        "likelyFalsePositive": false,
+        "owasp": "A04:2021 Güvensiz Tasarım",
+        "cwe": "CWE-598",
+        "source": "kb"
+      },
+      "priorityScore": 4,
+      "isQuickWin": true
+    },
+    {
+      "key": "auth:no_login_rate_limiting",
+      "category": "auth",
+      "rule": "no_login_rate_limiting",
+      "severity": "major",
+      "pages": [
+        "http://localhost:8080/login.php"
+      ],
+      "evidence": [
+        {
+          "attempts": 8,
+          "seconds": 9,
+          "statuses": [
+            302,
+            200
+          ],
+          "note": "8 başarısız giriş denemesinde (9 sn) HTTP 429, Retry-After, kilitleme mesajı veya CAPTCHA görülmedi — kaba kuvvet / credential stuffing'e açık"
+        }
+      ],
+      "confidence": 0.8,
+      "ai": {
+        "rule": "no_login_rate_limiting",
+        "title": "Giriş denemelerinde hız sınırlaması yok",
+        "impact": "Saldırgan sınırsız parola denemesi yapabilir; sızdırılmış parola listeleriyle (credential stuffing) hesaplar ele geçirilebilir.",
+        "fix": "IP ve hesap bazında başarısız giriş sınırı koyun (ör. 5 deneme/15 dk), aşımda HTTP 429 + Retry-After döndürün, artan bekleme veya CAPTCHA ekleyin.",
+        "codeSnippet": "import rateLimit from \"express-rate-limit\";\napp.use(\"/login\", rateLimit({ windowMs: 15 * 60_000, limit: 5, standardHeaders: true }));",
+        "effort": "dusuk",
+        "businessImpact": 4,
+        "likelyFalsePositive": false,
+        "owasp": "A07:2021 Tanımlama ve Kimlik Doğrulama Hataları",
+        "cwe": "CWE-307",
+        "source": "kb"
+      },
+      "priorityScore": 4,
+      "isQuickWin": true
+    },
+    {
+      "key": "cookies:cookie_missing_httponly",
+      "category": "cookies",
+      "rule": "cookie_missing_httponly",
+      "severity": "major",
+      "pages": [
+        "http://localhost:8080"
+      ],
+      "evidence": [
+        {
+          "cookies": [
+            "PHPSESSID"
+          ],
+          "note": "Oturum çerezi JavaScript ile okunabilir — XSS durumunda oturum çalınabilir"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "cookie_missing_httponly",
+        "title": "Oturum çerezi JavaScript ile okunabiliyor",
+        "impact": "Bir XSS açığı oluşursa saldırgan oturum çerezini çalıp kullanıcının hesabını devralabilir.",
+        "fix": "Oturum/kimlik çerezlerine HttpOnly bayrağı ekleyin.",
+        "codeSnippet": "Set-Cookie: sid=...; HttpOnly; Secure; SameSite=Lax; Path=/",
+        "effort": "dusuk",
+        "businessImpact": 4,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-1004",
+        "source": "kb"
+      },
+      "priorityScore": 4,
+      "isQuickWin": true
+    },
+    {
+      "key": "errors:verbose_error_message",
+      "category": "errors",
+      "rule": "verbose_error_message",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:8080/vulnerabilities/captcha/",
+        "http://localhost:8080/phpinfo.php"
+      ],
+      "evidence": [
+        {
+          "status": 200,
+          "signatures": [
+            "Sunucu dosya yolu: /var/www/html/config/config.inc.php"
+          ],
+          "note": "Sayfada iç yapıyı ele veren hata ayrıntısı görünüyor"
+        },
+        {
+          "status": 200,
+          "signatures": [
+            "Sunucu dosya yolu: /var/www/html"
+          ],
+          "note": "Sayfada iç yapıyı ele veren hata ayrıntısı görünüyor"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "verbose_error_message",
+        "title": "Hata mesajları iç yapıyı ele veriyor",
+        "impact": "Stack trace, dosya yolu veya veritabanı hatası saldırgana kullanılan teknolojiyi ve zayıf noktaları gösterir.",
+        "fix": "Üretimde debug modunu kapatın; merkezi bir hata yakalayıcı ile kullanıcıya genel mesaj + hata kimliği gösterin, ayrıntıyı yalnızca sunucu loguna yazın.",
+        "codeSnippet": "app.use((err, req, res, next) => {\n  const id = crypto.randomUUID();\n  logger.error({ id, err });\n  res.status(500).json({ error: \"Beklenmeyen bir hata oluştu\", id });\n});",
+        "effort": "dusuk",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-209",
+        "source": "kb"
+      },
+      "priorityScore": 3.45,
+      "isQuickWin": true
+    },
+    {
+      "key": "owasp:exposed_phpinfo",
+      "category": "owasp",
+      "rule": "exposed_phpinfo",
+      "severity": "critical",
+      "pages": [
+        "http://localhost:8080/phpinfo.php"
+      ],
+      "evidence": [
+        {
+          "status": 200,
+          "preview": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3…",
+          "note": "phpinfo() sayfası yayında"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "exposed_phpinfo",
+        "title": "phpinfo sayfası yayında",
+        "impact": "Sunucu yapılandırması ve ortam değişkenleri görünür.",
+        "fix": "Dosyayı silin.",
+        "effort": "dusuk",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-200",
+        "source": "kb"
+      },
+      "priorityScore": 3,
+      "isQuickWin": true
+    },
+    {
+      "key": "cookies:cookie_missing_secure",
+      "category": "cookies",
+      "rule": "cookie_missing_secure",
+      "severity": "major",
+      "pages": [
+        "http://localhost:8080"
+      ],
+      "evidence": [
+        {
+          "cookies": [
+            "PHPSESSID",
+            "security"
+          ],
+          "note": "Site HTTP üzerinden çalıştığı için Secure bayrağı kullanılamıyor; önce HTTPS gerekli"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "cookie_missing_secure",
+        "title": "Çerezlerde Secure bayrağı yok",
+        "impact": "Çerez şifresiz bağlantıda da gönderilebilir; oturum çerezi ağda yakalanabilir.",
+        "fix": "Tüm çerezleri Secure bayrağıyla ayarlayın (önce HTTPS zorunlu olmalı).",
+        "codeSnippet": "res.cookie(\"sid\", value, { secure: true, httpOnly: true, sameSite: \"lax\" });",
+        "effort": "dusuk",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-614",
+        "source": "kb"
+      },
+      "priorityScore": 3,
+      "isQuickWin": true
+    },
+    {
+      "key": "headers:missing_frame_protection",
+      "category": "headers",
+      "rule": "missing_frame_protection",
+      "severity": "major",
+      "pages": [
+        "http://localhost:8080/"
+      ],
+      "evidence": [
+        {
+          "header": "x-frame-options",
+          "note": "Sayfa başka sitelerde iframe içine gömülebilir (clickjacking)"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "missing_frame_protection",
+        "title": "Clickjacking koruması yok",
+        "impact": "Uygulama görünmez bir iframe içine gömülerek kullanıcıya fark ettirmeden tıklama yaptırılabilir (ör. ayar değiştirme).",
+        "fix": "X-Frame-Options: DENY ya da CSP frame-ancestors 'none' ekleyin.",
+        "codeSnippet": "add_header X-Frame-Options \"DENY\" always;",
+        "effort": "dusuk",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-1021",
+        "source": "kb"
+      },
+      "priorityScore": 3,
+      "isQuickWin": true
+    },
+    {
+      "key": "owasp:sql_injection_error_based",
+      "category": "owasp",
+      "rule": "sql_injection_error_based",
+      "severity": "blocker",
+      "pages": [
+        "http://localhost:8080/vulnerabilities/sqli/"
+      ],
+      "evidence": [
+        {
+          "param": "id",
+          "status": 200,
+          "signatures": [
+            "SQL hata mesajı: You have an error in your SQL syntax"
+          ],
+          "note": "Tek tırnak veritabanı hatasına yol açıyor — sorgu parametreli değil"
+        }
+      ],
+      "confidence": 0.85,
+      "ai": {
+        "rule": "sql_injection_error_based",
+        "title": "Olası SQL enjeksiyonu",
+        "impact": "Kullanıcı girdisi veritabanı sorgusuna doğrudan ekleniyor; saldırgan veritabanındaki verileri okuyabilir veya değiştirebilir.",
+        "fix": "Tüm sorgularda parametreli sorgu/hazır ifade (prepared statement) veya ORM bağlama kullanın; girdiyi asla string birleştirme ile sorguya eklemeyin.",
+        "codeSnippet": "// Yanlış\ndb.query(\"SELECT * FROM products WHERE name LIKE '%\" + q + \"%'\");\n// Doğru\ndb.query(\"SELECT * FROM products WHERE name LIKE ?\", [`%${q}%`]);",
+        "effort": "orta",
+        "businessImpact": 5,
+        "likelyFalsePositive": false,
+        "owasp": "A03:2021 Enjeksiyon",
+        "cwe": "CWE-89",
+        "source": "kb"
+      },
+      "priorityScore": 2.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "tls:site_not_https",
+      "category": "tls",
+      "rule": "site_not_https",
+      "severity": "blocker",
+      "pages": [
+        "http://localhost:8080"
+      ],
+      "evidence": [
+        {
+          "origin": "http://localhost:8080",
+          "note": "Uygulama şifresiz HTTP üzerinden sunuluyor; oturum çerezleri ve parolalar ağda açık metin gider"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "site_not_https",
+        "title": "Uygulama HTTPS kullanmıyor",
+        "impact": "Tüm trafik (parolalar, oturum çerezleri, kişisel veriler) ağda açık metin olarak gider; aynı ağdaki biri bunları okuyabilir veya değiştirebilir.",
+        "fix": "Sunucuya geçerli bir TLS sertifikası kurun (ör. Let's Encrypt), HTTP'yi 301 ile HTTPS'e yönlendirin ve ardından HSTS ekleyin.",
+        "codeSnippet": "server { listen 80; return 301 https://$host$request_uri; }",
+        "effort": "orta",
+        "businessImpact": 5,
+        "likelyFalsePositive": false,
+        "owasp": "A02:2021 Kriptografik Hatalar",
+        "cwe": "CWE-319",
+        "source": "kb"
+      },
+      "priorityScore": 2.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "tls:credentials_over_http",
+      "category": "tls",
+      "rule": "credentials_over_http",
+      "severity": "blocker",
+      "pages": [
+        "http://localhost:8080"
+      ],
+      "evidence": [
+        {
+          "pages": [
+            "http://localhost:8080/vulnerabilities/brute/",
+            "http://localhost:8080/vulnerabilities/csrf/",
+            "http://localhost:8080/vulnerabilities/captcha/"
+          ],
+          "note": "Parola alanı içeren form şifresiz bağlantı üzerinden sunuluyor"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "credentials_over_http",
+        "title": "Parolalar şifresiz bağlantıyla gönderiliyor",
+        "impact": "Giriş formu HTTP üzerinden çalıştığı için kullanıcı adı ve parola ağda düz metin olarak taşınır.",
+        "fix": "Giriş/kayıt sayfalarını ve form action adreslerini yalnızca HTTPS üzerinden sunun.",
+        "effort": "orta",
+        "businessImpact": 5,
+        "likelyFalsePositive": false,
+        "owasp": "A02:2021 Kriptografik Hatalar",
+        "cwe": "CWE-523",
+        "source": "kb"
+      },
+      "priorityScore": 2.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "owasp:reflected_xss",
+      "category": "owasp",
+      "rule": "reflected_xss",
+      "severity": "critical",
+      "pages": [
+        "http://localhost:8080/vulnerabilities/xss_r/"
+      ],
+      "evidence": [
+        {
+          "param": "name",
+          "marker": "<wqaaxpwb>",
+          "note": "Kullanıcı girdisi HTML yanıtına kaçışsız (escape edilmeden) yansıyor"
+        }
+      ],
+      "confidence": 0.8,
+      "ai": {
+        "rule": "reflected_xss",
+        "title": "Olası yansıyan XSS",
+        "impact": "Hazırlanmış bir bağlantıya tıklayan kullanıcının tarayıcısında saldırganın kodu çalışabilir (oturum çalma, sahte form).",
+        "fix": "Çıktıyı bağlama uygun şekilde kaçışlayın (HTML entity encoding), şablon motorunun otomatik kaçışını kapatmayın, ek katman olarak CSP uygulayın.",
+        "effort": "orta",
+        "businessImpact": 5,
+        "likelyFalsePositive": false,
+        "owasp": "A03:2021 Enjeksiyon",
+        "cwe": "CWE-79",
+        "source": "kb"
+      },
+      "priorityScore": 2.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "owasp:form_without_csrf_token",
+      "category": "owasp",
+      "rule": "form_without_csrf_token",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:8080/vulnerabilities/exec/",
+        "http://localhost:8080/vulnerabilities/upload/",
+        "http://localhost:8080/vulnerabilities/captcha/",
+        "http://localhost:8080/vulnerabilities/weak_id/",
+        "http://localhost:8080/vulnerabilities/xss_s/",
+        "http://localhost:8080/vulnerabilities/csp/"
+      ],
+      "evidence": [
+        {
+          "forms": [
+            "#"
+          ],
+          "note": "POST formunda CSRF token alanı görülmedi (SameSite çerezleri kısmi koruma sağlar)"
+        },
+        {
+          "forms": [
+            "#"
+          ],
+          "note": "POST formunda CSRF token alanı görülmedi (SameSite çerezleri kısmi koruma sağlar)"
+        },
+        {
+          "forms": [
+            "#"
+          ],
+          "note": "POST formunda CSRF token alanı görülmedi (SameSite çerezleri kısmi koruma sağlar)"
+        },
+        {
+          "forms": [
+            "(aynı sayfa)"
+          ],
+          "note": "POST formunda CSRF token alanı görülmedi (SameSite çerezleri kısmi koruma sağlar)"
+        },
+        {
+          "forms": [
+            "(aynı sayfa)"
+          ],
+          "note": "POST formunda CSRF token alanı görülmedi (SameSite çerezleri kısmi koruma sağlar)"
+        }
+      ],
+      "confidence": 0.6,
+      "ai": {
+        "rule": "form_without_csrf_token",
+        "title": "Formda CSRF koruması görünmüyor",
+        "impact": "Kullanıcı başka bir siteyi ziyaret ederken onun adına form gönderilebilir.",
+        "fix": "Durum değiştiren tüm formlara senkronize CSRF token ekleyin ve çerezlerde SameSite=Lax kullanın.",
+        "effort": "orta",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A01:2021 Erişim Kontrolü Zafiyetleri",
+        "cwe": "CWE-352",
+        "source": "kb"
+      },
+      "priorityScore": 2.08,
+      "isQuickWin": false
+    },
+    {
+      "key": "cookies:cookie_missing_samesite",
+      "category": "cookies",
+      "rule": "cookie_missing_samesite",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:8080"
+      ],
+      "evidence": [
+        {
+          "cookies": [
+            "PHPSESSID",
+            "security"
+          ],
+          "note": "SameSite özniteliği yok — CSRF'e karşı tarayıcı korumasına güveniliyor (varsayılan Lax)"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "cookie_missing_samesite",
+        "title": "Çerezlerde SameSite özniteliği yok",
+        "impact": "Siteler arası istek sahteciliğine (CSRF) karşı tarayıcı korumasına açıkça başvurulmuyor.",
+        "fix": "Çerezlere SameSite=Lax (veya mümkünse Strict) ekleyin.",
+        "effort": "dusuk",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A01:2021 Erişim Kontrolü Zafiyetleri",
+        "cwe": "CWE-1275",
+        "source": "kb"
+      },
+      "priorityScore": 2,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:missing_nosniff",
+      "category": "headers",
+      "rule": "missing_nosniff",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:8080/"
+      ],
+      "evidence": [
+        {
+          "header": "x-content-type-options",
+          "note": "X-Content-Type-Options: nosniff yok — MIME türü tahmini saldırılarına açık"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "missing_nosniff",
+        "title": "X-Content-Type-Options eksik",
+        "impact": "Tarayıcı dosya türünü tahmin ederek yüklenen bir dosyayı script olarak çalıştırabilir.",
+        "fix": "Tüm yanıtlara X-Content-Type-Options: nosniff ekleyin.",
+        "codeSnippet": "add_header X-Content-Type-Options \"nosniff\" always;",
+        "effort": "dusuk",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-693",
+        "source": "kb"
+      },
+      "priorityScore": 2,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:version_disclosure",
+      "category": "headers",
+      "rule": "version_disclosure",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:8080/"
+      ],
+      "evidence": [
+        {
+          "header": "server",
+          "value": "Apache/2.4.25 (Debian)",
+          "note": "Sunucu/çerçeve bilgisi yayınlanıyor — saldırgan bilinen açıkları hedefleyebilir (OWASP A06)"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "version_disclosure",
+        "title": "Sunucu yazılımı ve sürümü açıkça görünüyor",
+        "impact": "Saldırgan sürümü bilerek o sürüme ait bilinen açıkları doğrudan hedefleyebilir.",
+        "fix": "Server/X-Powered-By başlıklarını kaldırın veya sürüm bilgisini gizleyin.",
+        "codeSnippet": "# nginx\nserver_tokens off;\n// Express\napp.disable(\"x-powered-by\");",
+        "effort": "dusuk",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-200",
+        "source": "kb"
+      },
+      "priorityScore": 2,
+      "isQuickWin": false
+    },
+    {
+      "key": "owasp:third_party_script_without_sri",
+      "category": "owasp",
+      "rule": "third_party_script_without_sri",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:8080/vulnerabilities/captcha/"
+      ],
+      "evidence": [
+        {
+          "scripts": [
+            "https://www.google.com/recaptcha/api.js"
+          ],
+          "note": "Üçüncü taraf script'te Subresource Integrity yok — CDN ele geçirilirse kod değiştirilebilir"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "third_party_script_without_sri",
+        "title": "Üçüncü taraf script'lerde bütünlük kontrolü yok",
+        "impact": "CDN ele geçirilirse sitenize zararlı kod enjekte edilebilir (tedarik zinciri saldırısı).",
+        "fix": "Sabit sürümlü dış script'lere integrity ve crossorigin öznitelikleri ekleyin.",
+        "codeSnippet": "<script src=\"https://cdn.example/lib@1.2.3.min.js\" integrity=\"sha384-...\" crossorigin=\"anonymous\"></script>",
+        "effort": "dusuk",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A08:2021 Yazılım ve Veri Bütünlüğü Hataları",
+        "cwe": "CWE-353",
+        "source": "kb"
+      },
+      "priorityScore": 2,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:missing_csp",
+      "category": "headers",
+      "rule": "missing_csp",
+      "severity": "major",
+      "pages": [
+        "http://localhost:8080/"
+      ],
+      "evidence": [
+        {
+          "header": "content-security-policy",
+          "note": "Content-Security-Policy yok — XSS etkisini sınırlayan ikinci savunma katmanı eksik"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "missing_csp",
+        "title": "İçerik Güvenlik Politikası (CSP) yok",
+        "impact": "Bir XSS açığı oluşursa saldırganın script'i hiçbir kısıtlama olmadan çalışır.",
+        "fix": "Önce Content-Security-Policy-Report-Only ile başlayıp ihlalleri izleyin, sonra engelleyici moda geçin. 'unsafe-inline' yerine nonce kullanın.",
+        "codeSnippet": "Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{RASTGELE}'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+        "effort": "orta",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-1021",
+        "source": "kb"
+      },
+      "priorityScore": 1.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "auth:mfa_not_detected",
+      "category": "auth",
+      "rule": "mfa_not_detected",
+      "severity": "major",
+      "pages": [
+        "http://localhost:8080"
+      ],
+      "evidence": [
+        {
+          "loginUrl": "http://localhost:8080/login.php",
+          "note": "Giriş akışında ve herkese açık sayfalarda çok faktörlü kimlik doğrulama (MFA/2FA) izine rastlanmadı. Oturum açıldıktan sonraki ayarlar dışarıdan görülemediği için manuel doğrulama gerekir."
+        }
+      ],
+      "confidence": 0.6,
+      "ai": {
+        "rule": "mfa_not_detected",
+        "title": "Çok faktörlü kimlik doğrulama (MFA) görünmüyor",
+        "impact": "Parola sızdırıldığında (oltalama, veri ihlali) hesabı koruyan ikinci bir katman yok.",
+        "fix": "TOTP (Google Authenticator vb.) veya WebAuthn/passkey tabanlı MFA ekleyin; en azından yönetici hesaplarında zorunlu kılın. Bu bulgu dışarıdan tespit edildiği için manuel doğrulayın.",
+        "effort": "yuksek",
+        "businessImpact": 4,
+        "likelyFalsePositive": false,
+        "owasp": "A07:2021 Tanımlama ve Kimlik Doğrulama Hataları",
+        "cwe": "CWE-308",
+        "source": "kb"
+      },
+      "priorityScore": 1.33,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:auth_page_cacheable",
+      "category": "headers",
+      "rule": "auth_page_cacheable",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:8080/vulnerabilities/brute/",
+        "http://localhost:8080/vulnerabilities/csrf/",
+        "http://localhost:8080/vulnerabilities/captcha/"
+      ],
+      "evidence": [
+        {
+          "cacheControl": "no-cache, must-revalidate",
+          "note": "Giriş sayfası Cache-Control: no-store göndermiyor — paylaşılan bilgisayarda önbellekte kalabilir"
+        },
+        {
+          "cacheControl": "no-cache, must-revalidate",
+          "note": "Giriş sayfası Cache-Control: no-store göndermiyor — paylaşılan bilgisayarda önbellekte kalabilir"
+        },
+        {
+          "cacheControl": "no-cache, must-revalidate",
+          "note": "Giriş sayfası Cache-Control: no-store göndermiyor — paylaşılan bilgisayarda önbellekte kalabilir"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "auth_page_cacheable",
+        "title": "Giriş sayfası önbelleğe alınabiliyor",
+        "impact": "Ortak kullanılan bilgisayarda tarayıcı geçmişinden hassas sayfalar geri açılabilir.",
+        "fix": "Kimlik doğrulama sayfalarına Cache-Control: no-store ekleyin.",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A04:2021 Güvensiz Tasarım",
+        "cwe": "CWE-525",
+        "source": "kb"
+      },
+      "priorityScore": 1.24,
+      "isQuickWin": false
+    },
+    {
+      "key": "errors:default_error_page_version",
+      "category": "errors",
+      "rule": "default_error_page_version",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:8080/wqa-not-found-6hblgu",
+        "http://localhost:8080/wqa-6hblgu/%E0%A4%A"
+      ],
+      "evidence": [
+        {
+          "status": 404,
+          "banner": "<address>Apache/2.4.25 (Debian) Server at localhost Port 8080</address>"
+        },
+        {
+          "status": 400,
+          "banner": "<address>Apache/2.4.25 (Debian) Server at localhost Port 8080</address>"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "default_error_page_version",
+        "title": "Varsayılan hata sayfası sunucu sürümünü gösteriyor",
+        "impact": "Sunucu yazılımının sürümü bilinen açıkları aramayı kolaylaştırır.",
+        "fix": "Özel hata sayfaları tanımlayın ve server_tokens/ServerSignature'ı kapatın.",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-200",
+        "source": "kb"
+      },
+      "priorityScore": 1.15,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:missing_referrer_policy",
+      "category": "headers",
+      "rule": "missing_referrer_policy",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:8080/"
+      ],
+      "evidence": [
+        {
+          "header": "referrer-policy",
+          "note": "Referrer-Policy yok — URL'deki token/parametreler üçüncü taraflara sızabilir"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "missing_referrer_policy",
+        "title": "Referrer-Policy eksik",
+        "impact": "URL'de taşınan token veya kişisel veriler dış sitelere Referer başlığıyla sızabilir.",
+        "fix": "Referrer-Policy: strict-origin-when-cross-origin ekleyin.",
+        "codeSnippet": "add_header Referrer-Policy \"strict-origin-when-cross-origin\" always;",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:missing_permissions_policy",
+      "category": "headers",
+      "rule": "missing_permissions_policy",
+      "severity": "info",
+      "pages": [
+        "http://localhost:8080/"
+      ],
+      "evidence": [
+        {
+          "header": "permissions-policy",
+          "note": "Permissions-Policy yok — kamera/mikrofon/konum gibi API'ler kısıtlanmamış"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "missing_permissions_policy",
+        "title": "Permissions-Policy eksik",
+        "impact": "Gömülü üçüncü taraf içerik kamera, mikrofon gibi tarayıcı özelliklerini isteyebilir.",
+        "fix": "Kullanılmayan özellikleri Permissions-Policy ile kapatın.",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "owasp:missing_security_txt",
+      "category": "owasp",
+      "rule": "missing_security_txt",
+      "severity": "info",
+      "pages": [
+        "http://localhost:8080/.well-known/security.txt"
+      ],
+      "evidence": [
+        {
+          "note": "Güvenlik bildirimi iletişim dosyası (RFC 9116) yok"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "missing_security_txt",
+        "title": "security.txt yok",
+        "impact": "Açık bulan araştırmacılar size nasıl ulaşacağını bilemez.",
+        "fix": "/.well-known/security.txt dosyası oluşturun (RFC 9116).",
+        "codeSnippet": "Contact: mailto:guvenlik@ornek.com\nExpires: 2027-12-31T23:59:59Z",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "auth:registration_form_not_found",
+      "category": "auth",
+      "rule": "registration_form_not_found",
+      "severity": "info",
+      "pages": [
+        "http://localhost:8080"
+      ],
+      "evidence": [
+        {
+          "note": "Kayıt formu bulunamadı — parola politikası dışarıdan doğrulanamadı"
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "auth:generic_login_error",
+      "category": "auth",
+      "rule": "generic_login_error",
+      "severity": "info",
+      "pages": [
+        "http://localhost:8080/login.php"
+      ],
+      "evidence": [
+        {
+          "message": "Login failed",
+          "comparedWithKnownUser": true
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "cookies:cookie_inventory",
+      "category": "cookies",
+      "rule": "cookie_inventory",
+      "severity": "info",
+      "pages": [
+        "http://localhost:8080"
+      ],
+      "evidence": [
+        {
+          "cookies": [
+            {
+              "name": "PHPSESSID",
+              "secure": false,
+              "httpOnly": false,
+              "sameSite": "(yok)",
+              "session": true
+            },
+            {
+              "name": "security",
+              "secure": false,
+              "httpOnly": false,
+              "sameSite": "(yok)",
+              "session": false
+            }
+          ]
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    }
+  ],
+  "audit": [
+    {
+      "at": "2026-11-19T10:36:05.823Z",
+      "check": "headers/cors",
+      "method": "GET",
+      "url": "http://localhost:8080/",
+      "purpose": "CORS: sahte Origin yansıtılıyor mu?",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:05.944Z",
+      "check": "errors/probe",
+      "method": "GET",
+      "url": "http://localhost:8080/wqa-not-found-6hblgu",
+      "purpose": "Var olmayan yol: 404 sayfası genel mi?",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:06.064Z",
+      "check": "errors/probe",
+      "method": "GET",
+      "url": "http://localhost:8080/wqa-6hblgu/%E0%A4%A",
+      "purpose": "Bozuk URL kodlaması: hata sayfası ayrıntı veriyor mu?",
+      "status": 400
+    },
+    {
+      "at": "2026-11-19T10:36:06.184Z",
+      "check": "errors/probe",
+      "method": "GET",
+      "url": "http://localhost:8080/?wqa='%22%3C%3E%7B%7B",
+      "purpose": "Beklenmeyen karakterler: hata sayfası ayrıntı veriyor mu?",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:06.304Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:8080/.env",
+      "purpose": "Hassas yol açıkta mı: /.env",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:06.424Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:8080/.git/HEAD",
+      "purpose": "Hassas yol açıkta mı: /.git/HEAD",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:06.545Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:8080/backup.zip",
+      "purpose": "Hassas yol açıkta mı: /backup.zip",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:06.666Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:8080/phpinfo.php",
+      "purpose": "Hassas yol açıkta mı: /phpinfo.php",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:06.787Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:8080/server-status",
+      "purpose": "Hassas yol açıkta mı: /server-status",
+      "status": 403
+    },
+    {
+      "at": "2026-11-19T10:36:06.908Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:8080/ftp/",
+      "purpose": "Hassas yol açıkta mı: /ftp/",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:07.028Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:8080/uploads/",
+      "purpose": "Hassas yol açıkta mı: /uploads/",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:07.149Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:8080/backup/",
+      "purpose": "Hassas yol açıkta mı: /backup/",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:07.270Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:8080/actuator/env",
+      "purpose": "Hassas yol açıkta mı: /actuator/env",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:07.389Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:8080/api-docs",
+      "purpose": "Hassas yol açıkta mı: /api-docs",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:07.509Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:8080/.well-known/security.txt",
+      "purpose": "Hassas yol açıkta mı: /.well-known/security.txt",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:07.630Z",
+      "check": "owasp/baseline",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/fi/?page=include.php",
+      "purpose": "Temel yanıt: page",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:07.751Z",
+      "check": "owasp/reflected-xss",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/fi/?page=wqaptzt2%22%3Cwqaptzt2%3E",
+      "purpose": "Yansıyan XSS işaretçisi: page",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:07.871Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/fi/?page=include.php%27",
+      "purpose": "SQL hata imzası ('): page",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:07.991Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/fi/?page=include.php%27%29",
+      "purpose": "SQL hata imzası (')): page",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:08.112Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/fi/?page=include.php%22%27",
+      "purpose": "SQL hata imzası (\"'): page",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:08.233Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/fi/?page=include.php%22",
+      "purpose": "SQL hata imzası (\"): page",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:08.353Z",
+      "check": "owasp/baseline",
+      "method": "GET",
+      "url": "http://localhost:8080/instructions.php?doc=readme",
+      "purpose": "Temel yanıt: doc",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:08.474Z",
+      "check": "owasp/reflected-xss",
+      "method": "GET",
+      "url": "http://localhost:8080/instructions.php?doc=wqaz2wdw%22%3Cwqaz2wdw%3E",
+      "purpose": "Yansıyan XSS işaretçisi: doc",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:08.595Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/instructions.php?doc=readme%27",
+      "purpose": "SQL hata imzası ('): doc",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:08.715Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/instructions.php?doc=readme%27%29",
+      "purpose": "SQL hata imzası (')): doc",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:08.836Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/instructions.php?doc=readme%22%27",
+      "purpose": "SQL hata imzası (\"'): doc",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:08.956Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/instructions.php?doc=readme%22",
+      "purpose": "SQL hata imzası (\"): doc",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:09.076Z",
+      "check": "owasp/baseline",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli/?id=test&Submit=test#",
+      "purpose": "Temel yanıt: id",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:09.196Z",
+      "check": "owasp/reflected-xss",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli/?id=wqaao9ia%22%3Cwqaao9ia%3E&Submit=test#",
+      "purpose": "Yansıyan XSS işaretçisi: id",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:09.315Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli/?id=test%27&Submit=test#",
+      "purpose": "SQL hata imzası ('): id",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:09.436Z",
+      "check": "owasp/baseline",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli/?id=test&Submit=test#",
+      "purpose": "Temel yanıt: Submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:09.556Z",
+      "check": "owasp/reflected-xss",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli/?id=test&Submit=wqafjg2q%22%3Cwqafjg2q%3E#",
+      "purpose": "Yansıyan XSS işaretçisi: Submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:09.676Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli/?id=test&Submit=test%27#",
+      "purpose": "SQL hata imzası ('): Submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:09.796Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli/?id=test&Submit=test%27%29#",
+      "purpose": "SQL hata imzası (')): Submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:09.916Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli/?id=test&Submit=test%22%27#",
+      "purpose": "SQL hata imzası (\"'): Submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:10.036Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli/?id=test&Submit=test%22#",
+      "purpose": "SQL hata imzası (\"): Submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:10.157Z",
+      "check": "owasp/baseline",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli_blind/?id=test&Submit=test#",
+      "purpose": "Temel yanıt: id",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:10.278Z",
+      "check": "owasp/reflected-xss",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli_blind/?id=wqasejeg%22%3Cwqasejeg%3E&Submit=test#",
+      "purpose": "Yansıyan XSS işaretçisi: id",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:10.398Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli_blind/?id=test%27&Submit=test#",
+      "purpose": "SQL hata imzası ('): id",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:10.518Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli_blind/?id=test%27%29&Submit=test#",
+      "purpose": "SQL hata imzası (')): id",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:10.639Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli_blind/?id=test%22%27&Submit=test#",
+      "purpose": "SQL hata imzası (\"'): id",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:10.759Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli_blind/?id=test%22&Submit=test#",
+      "purpose": "SQL hata imzası (\"): id",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:10.880Z",
+      "check": "owasp/baseline",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli_blind/?id=test&Submit=test#",
+      "purpose": "Temel yanıt: Submit",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:11.001Z",
+      "check": "owasp/reflected-xss",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli_blind/?id=test&Submit=wqajmiid%22%3Cwqajmiid%3E#",
+      "purpose": "Yansıyan XSS işaretçisi: Submit",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:11.122Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli_blind/?id=test&Submit=test%27#",
+      "purpose": "SQL hata imzası ('): Submit",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:11.242Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli_blind/?id=test&Submit=test%27%29#",
+      "purpose": "SQL hata imzası (')): Submit",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:11.362Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli_blind/?id=test&Submit=test%22%27#",
+      "purpose": "SQL hata imzası (\"'): Submit",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:11.482Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/sqli_blind/?id=test&Submit=test%22#",
+      "purpose": "SQL hata imzası (\"): Submit",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:36:11.602Z",
+      "check": "owasp/baseline",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_d/?default=test&submit=test",
+      "purpose": "Temel yanıt: default",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:11.722Z",
+      "check": "owasp/reflected-xss",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_d/?default=wqamn1rr%22%3Cwqamn1rr%3E&submit=test",
+      "purpose": "Yansıyan XSS işaretçisi: default",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:11.842Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_d/?default=test%27&submit=test",
+      "purpose": "SQL hata imzası ('): default",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:11.963Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_d/?default=test%27%29&submit=test",
+      "purpose": "SQL hata imzası (')): default",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:12.084Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_d/?default=test%22%27&submit=test",
+      "purpose": "SQL hata imzası (\"'): default",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:12.204Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_d/?default=test%22&submit=test",
+      "purpose": "SQL hata imzası (\"): default",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:12.324Z",
+      "check": "owasp/baseline",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_d/?default=test&submit=test",
+      "purpose": "Temel yanıt: submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:12.445Z",
+      "check": "owasp/reflected-xss",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_d/?default=test&submit=wqawhndo%22%3Cwqawhndo%3E",
+      "purpose": "Yansıyan XSS işaretçisi: submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:12.565Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_d/?default=test&submit=test%27",
+      "purpose": "SQL hata imzası ('): submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:12.686Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_d/?default=test&submit=test%27%29",
+      "purpose": "SQL hata imzası (')): submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:12.806Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_d/?default=test&submit=test%22%27",
+      "purpose": "SQL hata imzası (\"'): submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:12.927Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_d/?default=test&submit=test%22",
+      "purpose": "SQL hata imzası (\"): submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:13.047Z",
+      "check": "owasp/baseline",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_r/?name=test&submit=test#",
+      "purpose": "Temel yanıt: name",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:13.168Z",
+      "check": "owasp/reflected-xss",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_r/?name=wqaaxpwb%22%3Cwqaaxpwb%3E&submit=test#",
+      "purpose": "Yansıyan XSS işaretçisi: name",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:13.288Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_r/?name=test%27&submit=test#",
+      "purpose": "SQL hata imzası ('): name",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:13.408Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_r/?name=test%27%29&submit=test#",
+      "purpose": "SQL hata imzası (')): name",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:13.529Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_r/?name=test%22%27&submit=test#",
+      "purpose": "SQL hata imzası (\"'): name",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:13.648Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_r/?name=test%22&submit=test#",
+      "purpose": "SQL hata imzası (\"): name",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:13.769Z",
+      "check": "owasp/baseline",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_r/?name=test&submit=test#",
+      "purpose": "Temel yanıt: submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:13.890Z",
+      "check": "owasp/reflected-xss",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_r/?name=test&submit=wqatpvdk%22%3Cwqatpvdk%3E#",
+      "purpose": "Yansıyan XSS işaretçisi: submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:14.011Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_r/?name=test&submit=test%27#",
+      "purpose": "SQL hata imzası ('): submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:14.132Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_r/?name=test&submit=test%27%29#",
+      "purpose": "SQL hata imzası (')): submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:14.252Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_r/?name=test&submit=test%22%27#",
+      "purpose": "SQL hata imzası (\"'): submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:14.373Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:8080/vulnerabilities/xss_r/?name=test&submit=test%22#",
+      "purpose": "SQL hata imzası (\"): submit",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:36:14.493Z",
+      "check": "auth/discover",
+      "method": "GET",
+      "url": "http://localhost:8080/register",
+      "purpose": "Giriş/kayıt sayfası keşfi"
+    },
+    {
+      "at": "2026-11-19T10:36:20.570Z",
+      "check": "auth/discover",
+      "method": "GET",
+      "url": "http://localhost:8080/signup",
+      "purpose": "Giriş/kayıt sayfası keşfi"
+    },
+    {
+      "at": "2026-11-19T10:36:26.651Z",
+      "check": "auth/discover",
+      "method": "GET",
+      "url": "http://localhost:8080/user/register",
+      "purpose": "Giriş/kayıt sayfası keşfi"
+    },
+    {
+      "at": "2026-11-19T10:36:32.724Z",
+      "check": "auth/discover",
+      "method": "GET",
+      "url": "http://localhost:8080/account/register",
+      "purpose": "Giriş/kayıt sayfası keşfi"
+    },
+    {
+      "at": "2026-11-19T10:36:38.799Z",
+      "check": "auth/discover",
+      "method": "GET",
+      "url": "http://localhost:8080/#/register",
+      "purpose": "Giriş/kayıt sayfası keşfi"
+    },
+    {
+      "at": "2026-11-19T10:36:40.186Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:8080/login.php",
+      "purpose": "Başarısız giriş denemesi #1 (kullanıcı: wqa-probe-e1t55j@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:36:41.107Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:8080/login.php",
+      "purpose": "Başarısız giriş denemesi #2 (kullanıcı: wqa-probe-9zluxq@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:36:42.032Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:8080/login.php",
+      "purpose": "Başarısız giriş denemesi #3 (kullanıcı: wqa-probe-jk4jrd@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:36:42.946Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:8080/login.php",
+      "purpose": "Başarısız giriş denemesi #4 (kullanıcı: wqa-probe-4uhsdq@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:36:43.859Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:8080/login.php",
+      "purpose": "Başarısız giriş denemesi #5 (kullanıcı: wqa-probe-sigswk@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:36:44.769Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:8080/login.php",
+      "purpose": "Başarısız giriş denemesi #6 (kullanıcı: wqa-probe-ufkv1a@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:36:45.682Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:8080/login.php",
+      "purpose": "Başarısız giriş denemesi #7 (kullanıcı: wqa-probe-0mazmf@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:36:46.592Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:8080/login.php",
+      "purpose": "Başarısız giriş denemesi #8 (kullanıcı: wqa-probe-i78liq@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:36:47.507Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:8080/login.php",
+      "purpose": "Başarısız giriş denemesi #9 (kullanıcı: admin)"
+    }
+  ],
+  "pagesScanned": [
+    "http://localhost:8080/",
+    "http://localhost:8080/instructions.php",
+    "http://localhost:8080/vulnerabilities/brute",
+    "http://localhost:8080/vulnerabilities/exec",
+    "http://localhost:8080/vulnerabilities/csrf",
+    "http://localhost:8080/vulnerabilities/fi?page=include.php",
+    "http://localhost:8080/vulnerabilities/upload",
+    "http://localhost:8080/vulnerabilities/captcha",
+    "http://localhost:8080/vulnerabilities/sqli",
+    "http://localhost:8080/vulnerabilities/sqli_blind",
+    "http://localhost:8080/vulnerabilities/weak_id",
+    "http://localhost:8080/vulnerabilities/xss_d",
+    "http://localhost:8080/vulnerabilities/xss_r",
+    "http://localhost:8080/vulnerabilities/xss_s",
+    "http://localhost:8080/vulnerabilities/csp",
+    "http://localhost:8080/vulnerabilities/javascript",
+    "http://localhost:8080/phpinfo.php",
+    "http://localhost:8080/about.php",
+    "http://localhost:8080/instructions.php?doc=readme",
+    "http://localhost:8080/instructions.php?doc=PDF",
+    "http://localhost:8080/instructions.php?doc=changelog",
+    "http://localhost:8080/instructions.php?doc=copying",
+    "http://localhost:8080/instructions.php?doc=PHPIDS-license",
+    "http://localhost:8080/vulnerabilities/fi?page=file1.php",
+    "http://localhost:8080/vulnerabilities/fi?page=file2.php"
+  ]
+}

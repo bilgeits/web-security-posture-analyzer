@@ -1,0 +1,1631 @@
+{
+  "target": "http://localhost:4401",
+  "scannedAt": "2026-11-19T10:34:46.097Z",
+  "mode": "active",
+  "scope": {
+    "allowed": true,
+    "reason": "Lab/yerel hedef (localhost) — aktif testler yetkili."
+  },
+  "score": {
+    "score": 27,
+    "grade": "F",
+    "categoryScores": {
+      "tls": 40,
+      "headers": 56,
+      "cookies": 78,
+      "auth": 69,
+      "errors": 84,
+      "owasp": 32,
+      "links": 100,
+      "forms": 100,
+      "mobile": 100,
+      "seo": 100,
+      "perf": 100,
+      "spelling": 100,
+      "a11y": 100,
+      "security": 100,
+      "content": 100,
+      "legal": 100,
+      "analytics": 100,
+      "launch": 100,
+      "cms": 100,
+      "visual": 100
+    },
+    "counts": {
+      "blocker": 4,
+      "critical": 3,
+      "major": 14,
+      "minor": 11,
+      "info": 0
+    }
+  },
+  "checklist": [
+    {
+      "id": "TLS-01",
+      "title": "Uygulama yalnızca HTTPS üzerinden sunuluyor",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "site_not_https",
+        "credentials_over_http"
+      ]
+    },
+    {
+      "id": "TLS-02",
+      "title": "Geçerli ve güvenilir TLS sertifikası",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-03",
+      "title": "Yalnızca TLS 1.2+ protokolleri",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-04",
+      "title": "HSTS etkin ve yeterli süreli",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-05",
+      "title": "Karışık içerik (mixed content) yok",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "HDR-01",
+      "title": "Content-Security-Policy tanımlı ve güçlü",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "missing_csp"
+      ]
+    },
+    {
+      "id": "HDR-02",
+      "title": "Clickjacking koruması (XFO / frame-ancestors)",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "missing_frame_protection"
+      ]
+    },
+    {
+      "id": "HDR-03",
+      "title": "X-Content-Type-Options: nosniff",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "missing_nosniff"
+      ]
+    },
+    {
+      "id": "HDR-04",
+      "title": "Referrer-Policy / Permissions-Policy",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "missing_referrer_policy",
+        "missing_permissions_policy"
+      ]
+    },
+    {
+      "id": "HDR-05",
+      "title": "Sunucu/çerçeve sürüm bilgisi gizli",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "version_disclosure"
+      ]
+    },
+    {
+      "id": "HDR-06",
+      "title": "CORS politikası kısıtlı",
+      "owasp": "A05",
+      "mode": "aktif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "cors_origin_reflected"
+      ]
+    },
+    {
+      "id": "CK-01",
+      "title": "Çerezlerde Secure bayrağı",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "cookie_missing_secure"
+      ]
+    },
+    {
+      "id": "CK-02",
+      "title": "Oturum çerezlerinde HttpOnly",
+      "owasp": "A05",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "cookie_missing_httponly"
+      ]
+    },
+    {
+      "id": "CK-03",
+      "title": "Çerezlerde SameSite özniteliği",
+      "owasp": "A01",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "cookie_missing_samesite"
+      ]
+    },
+    {
+      "id": "AUTH-01",
+      "title": "Çok faktörlü kimlik doğrulama (MFA) mevcut",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "mfa_not_detected"
+      ]
+    },
+    {
+      "id": "AUTH-02",
+      "title": "Parola politikası (min. 8 karakter, yaygın parola engeli)",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "weak_password_min_length",
+        "common_password_not_blocked"
+      ]
+    },
+    {
+      "id": "AUTH-03",
+      "title": "Giriş denemelerinde hız sınırlaması (rate limiting)",
+      "owasp": "A07",
+      "mode": "aktif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "no_login_rate_limiting"
+      ]
+    },
+    {
+      "id": "AUTH-04",
+      "title": "Genel giriş hata mesajı (kullanıcı numaralandırma yok)",
+      "owasp": "A07",
+      "mode": "aktif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "login_error_reveals_account"
+      ]
+    },
+    {
+      "id": "AUTH-05",
+      "title": "Kimlik bilgileri güvenli taşınıyor (POST + HTTPS)",
+      "owasp": "A04",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "credentials_over_http"
+      ]
+    },
+    {
+      "id": "ERR-01",
+      "title": "Hata mesajları genel (stack trace / iç yol yok)",
+      "owasp": "A05",
+      "mode": "aktif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "verbose_error_message"
+      ]
+    },
+    {
+      "id": "OWA-01",
+      "title": "SQL enjeksiyonu (hata tabanlı) yok",
+      "owasp": "A03",
+      "mode": "aktif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "sql_injection_error_based"
+      ]
+    },
+    {
+      "id": "OWA-02",
+      "title": "Yansıyan XSS yok",
+      "owasp": "A03",
+      "mode": "aktif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "reflected_xss"
+      ]
+    },
+    {
+      "id": "OWA-03",
+      "title": "Açık yönlendirme yok",
+      "owasp": "A01",
+      "mode": "aktif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "open_redirect"
+      ]
+    },
+    {
+      "id": "OWA-04",
+      "title": "Hassas dosya/dizin açıkta değil, dizin listeleme kapalı",
+      "owasp": "A05",
+      "mode": "aktif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "exposed_env_file",
+        "directory_listing"
+      ]
+    },
+    {
+      "id": "OWA-05",
+      "title": "Kaynak kodda sır/anahtar yok",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "developer_comments_in_source"
+      ]
+    },
+    {
+      "id": "OWA-06",
+      "title": "Bilinen açıklı istemci kütüphanesi yok",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "vulnerable_js_library"
+      ]
+    },
+    {
+      "id": "OWA-07",
+      "title": "Üçüncü taraf script bütünlüğü (SRI)",
+      "owasp": "A08",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "third_party_script_without_sri"
+      ]
+    },
+    {
+      "id": "OWA-08",
+      "title": "Formlarda CSRF koruması",
+      "owasp": "A01",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "form_without_csrf_token"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "key": "owasp:exposed_env_file",
+      "category": "owasp",
+      "rule": "exposed_env_file",
+      "severity": "blocker",
+      "pages": [
+        "http://localhost:4401/.env"
+      ],
+      "evidence": [
+        {
+          "status": 200,
+          "preview": "DB_PASSWORD=supersecret API_KEY=xyz",
+          "note": "Ortam değişkenleri dosyası herkese açık"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "exposed_env_file",
+        "title": ".env dosyası herkese açık",
+        "impact": "Veritabanı parolaları ve API anahtarları doğrudan indirilebilir.",
+        "fix": "Dosyayı web kökünden çıkarın, sunucuda nokta ile başlayan dosyalara erişimi engelleyin ve içindeki tüm sırları yenileyin.",
+        "codeSnippet": "location ~ /\\. { deny all; }",
+        "effort": "dusuk",
+        "businessImpact": 5,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-538",
+        "source": "kb"
+      },
+      "priorityScore": 5,
+      "isQuickWin": true
+    },
+    {
+      "key": "headers:cors_origin_reflected",
+      "category": "headers",
+      "rule": "cors_origin_reflected",
+      "severity": "critical",
+      "pages": [
+        "http://localhost:4401/",
+        "http://localhost:4401/api/items"
+      ],
+      "evidence": [
+        {
+          "sentOrigin": "https://wqa-cors-probe.invalid",
+          "acao": "https://wqa-cors-probe.invalid",
+          "acac": "true",
+          "note": "Sunucu herhangi bir Origin'i izinli olarak yansıtıyor; kötü niyetli site kullanıcı adına veri okuyabilir"
+        },
+        {
+          "sentOrigin": "https://wqa-cors-probe.invalid",
+          "acao": "https://wqa-cors-probe.invalid",
+          "acac": "true",
+          "note": "Sunucu herhangi bir Origin'i izinli olarak yansıtıyor; kötü niyetli site kullanıcı adına veri okuyabilir"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "cors_origin_reflected",
+        "title": "CORS her kökene izin veriyor",
+        "impact": "Herhangi bir kötü niyetli site, oturum açmış kullanıcının tarayıcısı üzerinden API'den veri okuyabilir.",
+        "fix": "Access-Control-Allow-Origin değerini sabit bir izin listesiyle karşılaştırın; Origin başlığını doğrudan yansıtmayın.",
+        "codeSnippet": "app.use(cors({ origin: [\"https://app.ornek.com\"], credentials: true }));",
+        "effort": "dusuk",
+        "businessImpact": 4,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-942",
+        "source": "kb"
+      },
+      "priorityScore": 4.6,
+      "isQuickWin": true
+    },
+    {
+      "key": "auth:no_login_rate_limiting",
+      "category": "auth",
+      "rule": "no_login_rate_limiting",
+      "severity": "major",
+      "pages": [
+        "http://localhost:4401/login"
+      ],
+      "evidence": [
+        {
+          "attempts": 8,
+          "seconds": 9,
+          "statuses": [
+            401
+          ],
+          "note": "8 başarısız giriş denemesinde (9 sn) HTTP 429, Retry-After, kilitleme mesajı veya CAPTCHA görülmedi — kaba kuvvet / credential stuffing'e açık"
+        }
+      ],
+      "confidence": 0.8,
+      "ai": {
+        "rule": "no_login_rate_limiting",
+        "title": "Giriş denemelerinde hız sınırlaması yok",
+        "impact": "Saldırgan sınırsız parola denemesi yapabilir; sızdırılmış parola listeleriyle (credential stuffing) hesaplar ele geçirilebilir.",
+        "fix": "IP ve hesap bazında başarısız giriş sınırı koyun (ör. 5 deneme/15 dk), aşımda HTTP 429 + Retry-After döndürün, artan bekleme veya CAPTCHA ekleyin.",
+        "codeSnippet": "import rateLimit from \"express-rate-limit\";\napp.use(\"/login\", rateLimit({ windowMs: 15 * 60_000, limit: 5, standardHeaders: true }));",
+        "effort": "dusuk",
+        "businessImpact": 4,
+        "likelyFalsePositive": false,
+        "owasp": "A07:2021 Tanımlama ve Kimlik Doğrulama Hataları",
+        "cwe": "CWE-307",
+        "source": "kb"
+      },
+      "priorityScore": 4,
+      "isQuickWin": true
+    },
+    {
+      "key": "cookies:cookie_missing_httponly",
+      "category": "cookies",
+      "rule": "cookie_missing_httponly",
+      "severity": "major",
+      "pages": [
+        "http://localhost:4401"
+      ],
+      "evidence": [
+        {
+          "cookies": [
+            "sessionid"
+          ],
+          "note": "Oturum çerezi JavaScript ile okunabilir — XSS durumunda oturum çalınabilir"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "cookie_missing_httponly",
+        "title": "Oturum çerezi JavaScript ile okunabiliyor",
+        "impact": "Bir XSS açığı oluşursa saldırgan oturum çerezini çalıp kullanıcının hesabını devralabilir.",
+        "fix": "Oturum/kimlik çerezlerine HttpOnly bayrağı ekleyin.",
+        "codeSnippet": "Set-Cookie: sid=...; HttpOnly; Secure; SameSite=Lax; Path=/",
+        "effort": "dusuk",
+        "businessImpact": 4,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-1004",
+        "source": "kb"
+      },
+      "priorityScore": 4,
+      "isQuickWin": true
+    },
+    {
+      "key": "errors:verbose_error_message",
+      "category": "errors",
+      "rule": "verbose_error_message",
+      "severity": "major",
+      "pages": [
+        "http://localhost:4401/wqa-not-found-fc5rty",
+        "http://localhost:4401/wqa-fc5rty/%E0%A4%A",
+        "http://localhost:4401/search"
+      ],
+      "evidence": [
+        {
+          "status": 404,
+          "signatures": [
+            "Node.js stack trace: at Layer.handle (/usr/src/app/node_modules/express/lib/router/layer.js:95:5)",
+            "Node.js stack trace: \n    at Layer.handle",
+            "Sunucu dosya yolu: /usr/src/app/node_modules/express/lib/router/layer.js"
+          ],
+          "note": "Hata yanıtı stack trace / iç yol / veritabanı hatası içeriyor"
+        },
+        {
+          "status": 404,
+          "signatures": [
+            "Node.js stack trace: at Layer.handle (/usr/src/app/node_modules/express/lib/router/layer.js:95:5)",
+            "Node.js stack trace: \n    at Layer.handle",
+            "Sunucu dosya yolu: /usr/src/app/node_modules/express/lib/router/layer.js"
+          ],
+          "note": "Hata yanıtı stack trace / iç yol / veritabanı hatası içeriyor"
+        },
+        {
+          "param": "q",
+          "signatures": [
+            "Node.js stack trace: at Database.all (/usr/src/app/db.js:42:7)",
+            "Express hata yığını: <pre>Error: SQLITE_ERROR: unrecognized token: \"'kitap&#39;\"<br> &nbsp; &nbsp;at ",
+            "SQL hata mesajı: SQLITE_ERROR",
+            "Sunucu dosya yolu: /usr/src/app/db.js"
+          ],
+          "where": "beklenmeyen girdi yanıtı"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "verbose_error_message",
+        "title": "Hata mesajları iç yapıyı ele veriyor",
+        "impact": "Stack trace, dosya yolu veya veritabanı hatası saldırgana kullanılan teknolojiyi ve zayıf noktaları gösterir.",
+        "fix": "Üretimde debug modunu kapatın; merkezi bir hata yakalayıcı ile kullanıcıya genel mesaj + hata kimliği gösterin, ayrıntıyı yalnızca sunucu loguna yazın.",
+        "codeSnippet": "app.use((err, req, res, next) => {\n  const id = crypto.randomUUID();\n  logger.error({ id, err });\n  res.status(500).json({ error: \"Beklenmeyen bir hata oluştu\", id });\n});",
+        "effort": "dusuk",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-209",
+        "source": "kb"
+      },
+      "priorityScore": 3.72,
+      "isQuickWin": true
+    },
+    {
+      "key": "auth:weak_password_min_length",
+      "category": "auth",
+      "rule": "weak_password_min_length",
+      "severity": "major",
+      "pages": [
+        "http://localhost:4401/register"
+      ],
+      "evidence": [
+        {
+          "registerUrl": "http://localhost:4401/register",
+          "htmlMinLength": 4,
+          "htmlPattern": null,
+          "statedPolicy": null,
+          "clientValidation": {
+            "12345": {
+              "rejected": false,
+              "message": ""
+            },
+            "abc": {
+              "rejected": true,
+              "message": ""
+            },
+            "password": {
+              "rejected": false,
+              "message": ""
+            }
+          },
+          "observedMinLength": 4,
+          "note": "Minimum parola uzunluğu 4; en az 8 (tercihen 12+) olmalı"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "weak_password_min_length",
+        "title": "Minimum parola uzunluğu yetersiz",
+        "impact": "Kısa parolalar kaba kuvvet ve sözlük saldırılarıyla kısa sürede kırılır.",
+        "fix": "NIST SP 800-63B'ye göre en az 8 (tercihen 12+) karakter isteyin, yaygın/sızmış parolaları reddedin; bu kontrolü sunucu tarafında da yapın.",
+        "effort": "dusuk",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A07:2021 Tanımlama ve Kimlik Doğrulama Hataları",
+        "cwe": "CWE-521",
+        "source": "kb"
+      },
+      "priorityScore": 3,
+      "isQuickWin": true
+    },
+    {
+      "key": "auth:login_error_reveals_account",
+      "category": "auth",
+      "rule": "login_error_reveals_account",
+      "severity": "major",
+      "pages": [
+        "http://localhost:4401/login"
+      ],
+      "evidence": [
+        {
+          "message": "User not found",
+          "note": "Hata mesajı hangi bilginin (kullanıcı adı mı parola mı) yanlış olduğunu söylüyor — kullanıcı numaralandırma"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "login_error_reveals_account",
+        "title": "Giriş hata mesajı hesabın varlığını ele veriyor",
+        "impact": "Saldırgan hangi e-postaların kayıtlı olduğunu öğrenip hedefli saldırı yapabilir.",
+        "fix": "Her durumda aynı genel mesajı gösterin: \"E-posta veya parola hatalı\". Yanıt süresini ve HTTP durum kodunu da eşitleyin.",
+        "effort": "dusuk",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A07:2021 Tanımlama ve Kimlik Doğrulama Hataları",
+        "cwe": "CWE-204",
+        "source": "kb"
+      },
+      "priorityScore": 3,
+      "isQuickWin": true
+    },
+    {
+      "key": "cookies:cookie_missing_secure",
+      "category": "cookies",
+      "rule": "cookie_missing_secure",
+      "severity": "major",
+      "pages": [
+        "http://localhost:4401"
+      ],
+      "evidence": [
+        {
+          "cookies": [
+            "sessionid"
+          ],
+          "note": "Site HTTP üzerinden çalıştığı için Secure bayrağı kullanılamıyor; önce HTTPS gerekli"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "cookie_missing_secure",
+        "title": "Çerezlerde Secure bayrağı yok",
+        "impact": "Çerez şifresiz bağlantıda da gönderilebilir; oturum çerezi ağda yakalanabilir.",
+        "fix": "Tüm çerezleri Secure bayrağıyla ayarlayın (önce HTTPS zorunlu olmalı).",
+        "codeSnippet": "res.cookie(\"sid\", value, { secure: true, httpOnly: true, sameSite: \"lax\" });",
+        "effort": "dusuk",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-614",
+        "source": "kb"
+      },
+      "priorityScore": 3,
+      "isQuickWin": true
+    },
+    {
+      "key": "headers:missing_frame_protection",
+      "category": "headers",
+      "rule": "missing_frame_protection",
+      "severity": "major",
+      "pages": [
+        "http://localhost:4401/"
+      ],
+      "evidence": [
+        {
+          "header": "x-frame-options",
+          "note": "Sayfa başka sitelerde iframe içine gömülebilir (clickjacking)"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "missing_frame_protection",
+        "title": "Clickjacking koruması yok",
+        "impact": "Uygulama görünmez bir iframe içine gömülerek kullanıcıya fark ettirmeden tıklama yaptırılabilir (ör. ayar değiştirme).",
+        "fix": "X-Frame-Options: DENY ya da CSP frame-ancestors 'none' ekleyin.",
+        "codeSnippet": "add_header X-Frame-Options \"DENY\" always;",
+        "effort": "dusuk",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-1021",
+        "source": "kb"
+      },
+      "priorityScore": 3,
+      "isQuickWin": true
+    },
+    {
+      "key": "owasp:directory_listing",
+      "category": "owasp",
+      "rule": "directory_listing",
+      "severity": "major",
+      "pages": [
+        "http://localhost:4401/uploads/"
+      ],
+      "evidence": [
+        {
+          "status": 200,
+          "preview": "<html><head><title>Index of /uploads/</title></head><body><h1>Index of /uploads/</h1><a href=\"yedek.sql\">yedek.sql</a></…",
+          "note": "Dizin listeleme açık"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "directory_listing",
+        "title": "Dizin listeleme açık",
+        "impact": "Sunucudaki dosyalar (yedekler, belgeler) listelenip indirilebilir.",
+        "fix": "Web sunucusunda dizin listelemeyi kapatın.",
+        "codeSnippet": "# nginx\nautoindex off;\n# Apache\nOptions -Indexes",
+        "effort": "dusuk",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-548",
+        "source": "kb"
+      },
+      "priorityScore": 3,
+      "isQuickWin": true
+    },
+    {
+      "key": "owasp:open_redirect",
+      "category": "owasp",
+      "rule": "open_redirect",
+      "severity": "major",
+      "pages": [
+        "http://localhost:4401/go"
+      ],
+      "evidence": [
+        {
+          "param": "url",
+          "location": "https://wqa-redirect.invalid/",
+          "note": "Parametre ile kullanıcı dış alan adına yönlendirilebiliyor (oltalama)"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "open_redirect",
+        "title": "Açık yönlendirme",
+        "impact": "Güvenilir alan adınız oltalama bağlantılarında aracı olarak kullanılabilir.",
+        "fix": "Yönlendirme hedefini izin listesiyle doğrulayın veya yalnızca göreli yollara izin verin.",
+        "effort": "dusuk",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A01:2021 Erişim Kontrolü Zafiyetleri",
+        "cwe": "CWE-601",
+        "source": "kb"
+      },
+      "priorityScore": 3,
+      "isQuickWin": true
+    },
+    {
+      "key": "owasp:sql_injection_error_based",
+      "category": "owasp",
+      "rule": "sql_injection_error_based",
+      "severity": "blocker",
+      "pages": [
+        "http://localhost:4401/search"
+      ],
+      "evidence": [
+        {
+          "param": "q",
+          "status": 500,
+          "signatures": [
+            "SQL hata mesajı: SQLITE_ERROR"
+          ],
+          "note": "Tek tırnak veritabanı hatasına yol açıyor — sorgu parametreli değil"
+        }
+      ],
+      "confidence": 0.85,
+      "ai": {
+        "rule": "sql_injection_error_based",
+        "title": "Olası SQL enjeksiyonu",
+        "impact": "Kullanıcı girdisi veritabanı sorgusuna doğrudan ekleniyor; saldırgan veritabanındaki verileri okuyabilir veya değiştirebilir.",
+        "fix": "Tüm sorgularda parametreli sorgu/hazır ifade (prepared statement) veya ORM bağlama kullanın; girdiyi asla string birleştirme ile sorguya eklemeyin.",
+        "codeSnippet": "// Yanlış\ndb.query(\"SELECT * FROM products WHERE name LIKE '%\" + q + \"%'\");\n// Doğru\ndb.query(\"SELECT * FROM products WHERE name LIKE ?\", [`%${q}%`]);",
+        "effort": "orta",
+        "businessImpact": 5,
+        "likelyFalsePositive": false,
+        "owasp": "A03:2021 Enjeksiyon",
+        "cwe": "CWE-89",
+        "source": "kb"
+      },
+      "priorityScore": 2.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "tls:site_not_https",
+      "category": "tls",
+      "rule": "site_not_https",
+      "severity": "blocker",
+      "pages": [
+        "http://localhost:4401"
+      ],
+      "evidence": [
+        {
+          "origin": "http://localhost:4401",
+          "note": "Uygulama şifresiz HTTP üzerinden sunuluyor; oturum çerezleri ve parolalar ağda açık metin gider"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "site_not_https",
+        "title": "Uygulama HTTPS kullanmıyor",
+        "impact": "Tüm trafik (parolalar, oturum çerezleri, kişisel veriler) ağda açık metin olarak gider; aynı ağdaki biri bunları okuyabilir veya değiştirebilir.",
+        "fix": "Sunucuya geçerli bir TLS sertifikası kurun (ör. Let's Encrypt), HTTP'yi 301 ile HTTPS'e yönlendirin ve ardından HSTS ekleyin.",
+        "codeSnippet": "server { listen 80; return 301 https://$host$request_uri; }",
+        "effort": "orta",
+        "businessImpact": 5,
+        "likelyFalsePositive": false,
+        "owasp": "A02:2021 Kriptografik Hatalar",
+        "cwe": "CWE-319",
+        "source": "kb"
+      },
+      "priorityScore": 2.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "tls:credentials_over_http",
+      "category": "tls",
+      "rule": "credentials_over_http",
+      "severity": "blocker",
+      "pages": [
+        "http://localhost:4401"
+      ],
+      "evidence": [
+        {
+          "pages": [
+            "http://localhost:4401/login",
+            "http://localhost:4401/register"
+          ],
+          "note": "Parola alanı içeren form şifresiz bağlantı üzerinden sunuluyor"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "credentials_over_http",
+        "title": "Parolalar şifresiz bağlantıyla gönderiliyor",
+        "impact": "Giriş formu HTTP üzerinden çalıştığı için kullanıcı adı ve parola ağda düz metin olarak taşınır.",
+        "fix": "Giriş/kayıt sayfalarını ve form action adreslerini yalnızca HTTPS üzerinden sunun.",
+        "effort": "orta",
+        "businessImpact": 5,
+        "likelyFalsePositive": false,
+        "owasp": "A02:2021 Kriptografik Hatalar",
+        "cwe": "CWE-523",
+        "source": "kb"
+      },
+      "priorityScore": 2.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "owasp:reflected_xss",
+      "category": "owasp",
+      "rule": "reflected_xss",
+      "severity": "critical",
+      "pages": [
+        "http://localhost:4401/search"
+      ],
+      "evidence": [
+        {
+          "param": "q",
+          "marker": "<wqakxnm0>",
+          "note": "Kullanıcı girdisi HTML yanıtına kaçışsız (escape edilmeden) yansıyor"
+        }
+      ],
+      "confidence": 0.8,
+      "ai": {
+        "rule": "reflected_xss",
+        "title": "Olası yansıyan XSS",
+        "impact": "Hazırlanmış bir bağlantıya tıklayan kullanıcının tarayıcısında saldırganın kodu çalışabilir (oturum çalma, sahte form).",
+        "fix": "Çıktıyı bağlama uygun şekilde kaçışlayın (HTML entity encoding), şablon motorunun otomatik kaçışını kapatmayın, ek katman olarak CSP uygulayın.",
+        "effort": "orta",
+        "businessImpact": 5,
+        "likelyFalsePositive": false,
+        "owasp": "A03:2021 Enjeksiyon",
+        "cwe": "CWE-79",
+        "source": "kb"
+      },
+      "priorityScore": 2.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "cookies:cookie_missing_samesite",
+      "category": "cookies",
+      "rule": "cookie_missing_samesite",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:4401"
+      ],
+      "evidence": [
+        {
+          "cookies": [
+            "sessionid"
+          ],
+          "note": "SameSite özniteliği yok — CSRF'e karşı tarayıcı korumasına güveniliyor (varsayılan Lax)"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "cookie_missing_samesite",
+        "title": "Çerezlerde SameSite özniteliği yok",
+        "impact": "Siteler arası istek sahteciliğine (CSRF) karşı tarayıcı korumasına açıkça başvurulmuyor.",
+        "fix": "Çerezlere SameSite=Lax (veya mümkünse Strict) ekleyin.",
+        "effort": "dusuk",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A01:2021 Erişim Kontrolü Zafiyetleri",
+        "cwe": "CWE-1275",
+        "source": "kb"
+      },
+      "priorityScore": 2,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:missing_nosniff",
+      "category": "headers",
+      "rule": "missing_nosniff",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:4401/"
+      ],
+      "evidence": [
+        {
+          "header": "x-content-type-options",
+          "note": "X-Content-Type-Options: nosniff yok — MIME türü tahmini saldırılarına açık"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "missing_nosniff",
+        "title": "X-Content-Type-Options eksik",
+        "impact": "Tarayıcı dosya türünü tahmin ederek yüklenen bir dosyayı script olarak çalıştırabilir.",
+        "fix": "Tüm yanıtlara X-Content-Type-Options: nosniff ekleyin.",
+        "codeSnippet": "add_header X-Content-Type-Options \"nosniff\" always;",
+        "effort": "dusuk",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-693",
+        "source": "kb"
+      },
+      "priorityScore": 2,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:version_disclosure",
+      "category": "headers",
+      "rule": "version_disclosure",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:4401/"
+      ],
+      "evidence": [
+        {
+          "header": "server",
+          "value": "nginx/1.14.0",
+          "note": "Sunucu/çerçeve bilgisi yayınlanıyor — saldırgan bilinen açıkları hedefleyebilir (OWASP A06)"
+        },
+        {
+          "header": "x-powered-by",
+          "value": "Express 4.17.1",
+          "note": "Sunucu/çerçeve bilgisi yayınlanıyor — saldırgan bilinen açıkları hedefleyebilir (OWASP A06)"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "version_disclosure",
+        "title": "Sunucu yazılımı ve sürümü açıkça görünüyor",
+        "impact": "Saldırgan sürümü bilerek o sürüme ait bilinen açıkları doğrudan hedefleyebilir.",
+        "fix": "Server/X-Powered-By başlıklarını kaldırın veya sürüm bilgisini gizleyin.",
+        "codeSnippet": "# nginx\nserver_tokens off;\n// Express\napp.disable(\"x-powered-by\");",
+        "effort": "dusuk",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-200",
+        "source": "kb"
+      },
+      "priorityScore": 2,
+      "isQuickWin": false
+    },
+    {
+      "key": "owasp:third_party_script_without_sri",
+      "category": "owasp",
+      "rule": "third_party_script_without_sri",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:4401/"
+      ],
+      "evidence": [
+        {
+          "scripts": [
+            "https://cdn.example.invalid/lib.js"
+          ],
+          "note": "Üçüncü taraf script'te Subresource Integrity yok — CDN ele geçirilirse kod değiştirilebilir"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "third_party_script_without_sri",
+        "title": "Üçüncü taraf script'lerde bütünlük kontrolü yok",
+        "impact": "CDN ele geçirilirse sitenize zararlı kod enjekte edilebilir (tedarik zinciri saldırısı).",
+        "fix": "Sabit sürümlü dış script'lere integrity ve crossorigin öznitelikleri ekleyin.",
+        "codeSnippet": "<script src=\"https://cdn.example/lib@1.2.3.min.js\" integrity=\"sha384-...\" crossorigin=\"anonymous\"></script>",
+        "effort": "dusuk",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A08:2021 Yazılım ve Veri Bütünlüğü Hataları",
+        "cwe": "CWE-353",
+        "source": "kb"
+      },
+      "priorityScore": 2,
+      "isQuickWin": false
+    },
+    {
+      "key": "owasp:form_without_csrf_token",
+      "category": "owasp",
+      "rule": "form_without_csrf_token",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:4401/login",
+        "http://localhost:4401/register"
+      ],
+      "evidence": [
+        {
+          "forms": [
+            "/login"
+          ],
+          "note": "POST formunda CSRF token alanı görülmedi (SameSite çerezleri kısmi koruma sağlar)"
+        },
+        {
+          "forms": [
+            "/register"
+          ],
+          "note": "POST formunda CSRF token alanı görülmedi (SameSite çerezleri kısmi koruma sağlar)"
+        }
+      ],
+      "confidence": 0.6,
+      "ai": {
+        "rule": "form_without_csrf_token",
+        "title": "Formda CSRF koruması görünmüyor",
+        "impact": "Kullanıcı başka bir siteyi ziyaret ederken onun adına form gönderilebilir.",
+        "fix": "Durum değiştiren tüm formlara senkronize CSRF token ekleyin ve çerezlerde SameSite=Lax kullanın.",
+        "effort": "orta",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A01:2021 Erişim Kontrolü Zafiyetleri",
+        "cwe": "CWE-352",
+        "source": "kb"
+      },
+      "priorityScore": 1.73,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:missing_csp",
+      "category": "headers",
+      "rule": "missing_csp",
+      "severity": "major",
+      "pages": [
+        "http://localhost:4401/"
+      ],
+      "evidence": [
+        {
+          "header": "content-security-policy",
+          "note": "Content-Security-Policy yok — XSS etkisini sınırlayan ikinci savunma katmanı eksik"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "missing_csp",
+        "title": "İçerik Güvenlik Politikası (CSP) yok",
+        "impact": "Bir XSS açığı oluşursa saldırganın script'i hiçbir kısıtlama olmadan çalışır.",
+        "fix": "Önce Content-Security-Policy-Report-Only ile başlayıp ihlalleri izleyin, sonra engelleyici moda geçin. 'unsafe-inline' yerine nonce kullanın.",
+        "codeSnippet": "Content-Security-Policy: default-src 'self'; script-src 'self' 'nonce-{RASTGELE}'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+        "effort": "orta",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-1021",
+        "source": "kb"
+      },
+      "priorityScore": 1.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "owasp:vulnerable_js_library",
+      "category": "owasp",
+      "rule": "vulnerable_js_library",
+      "severity": "major",
+      "pages": [
+        "http://localhost:4401/"
+      ],
+      "evidence": [
+        {
+          "library": "jquery",
+          "version": "1.12.4",
+          "reason": "jQuery < 3.5.0: XSS açıkları (CVE-2020-11022, CVE-2020-11023)"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "vulnerable_js_library",
+        "title": "Bilinen açığı olan JavaScript kütüphanesi",
+        "impact": "Kütüphanedeki bilinen açıklar doğrudan sitenize taşınır.",
+        "fix": "Kütüphaneyi güncel sürüme yükseltin ve bağımlılıkları düzenli tarayın (npm audit, Dependabot).",
+        "effort": "orta",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A06:2021 Zafiyetli ve Güncel Olmayan Bileşenler",
+        "cwe": "CWE-1104",
+        "source": "kb"
+      },
+      "priorityScore": 1.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "auth:mfa_not_detected",
+      "category": "auth",
+      "rule": "mfa_not_detected",
+      "severity": "major",
+      "pages": [
+        "http://localhost:4401"
+      ],
+      "evidence": [
+        {
+          "loginUrl": "http://localhost:4401/login",
+          "note": "Giriş akışında ve herkese açık sayfalarda çok faktörlü kimlik doğrulama (MFA/2FA) izine rastlanmadı. Oturum açıldıktan sonraki ayarlar dışarıdan görülemediği için manuel doğrulama gerekir."
+        }
+      ],
+      "confidence": 0.6,
+      "ai": {
+        "rule": "mfa_not_detected",
+        "title": "Çok faktörlü kimlik doğrulama (MFA) görünmüyor",
+        "impact": "Parola sızdırıldığında (oltalama, veri ihlali) hesabı koruyan ikinci bir katman yok.",
+        "fix": "TOTP (Google Authenticator vb.) veya WebAuthn/passkey tabanlı MFA ekleyin; en azından yönetici hesaplarında zorunlu kılın. Bu bulgu dışarıdan tespit edildiği için manuel doğrulayın.",
+        "effort": "yuksek",
+        "businessImpact": 4,
+        "likelyFalsePositive": false,
+        "owasp": "A07:2021 Tanımlama ve Kimlik Doğrulama Hataları",
+        "cwe": "CWE-308",
+        "source": "kb"
+      },
+      "priorityScore": 1.33,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:auth_page_cacheable",
+      "category": "headers",
+      "rule": "auth_page_cacheable",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:4401/login",
+        "http://localhost:4401/register"
+      ],
+      "evidence": [
+        {
+          "cacheControl": "(yok)",
+          "note": "Giriş sayfası Cache-Control: no-store göndermiyor — paylaşılan bilgisayarda önbellekte kalabilir"
+        },
+        {
+          "cacheControl": "(yok)",
+          "note": "Giriş sayfası Cache-Control: no-store göndermiyor — paylaşılan bilgisayarda önbellekte kalabilir"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "auth_page_cacheable",
+        "title": "Giriş sayfası önbelleğe alınabiliyor",
+        "impact": "Ortak kullanılan bilgisayarda tarayıcı geçmişinden hassas sayfalar geri açılabilir.",
+        "fix": "Kimlik doğrulama sayfalarına Cache-Control: no-store ekleyin.",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A04:2021 Güvensiz Tasarım",
+        "cwe": "CWE-525",
+        "source": "kb"
+      },
+      "priorityScore": 1.15,
+      "isQuickWin": false
+    },
+    {
+      "key": "auth:common_password_not_blocked",
+      "category": "auth",
+      "rule": "common_password_not_blocked",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:4401/register"
+      ],
+      "evidence": [
+        {
+          "registerUrl": "http://localhost:4401/register",
+          "htmlMinLength": 4,
+          "htmlPattern": null,
+          "statedPolicy": null,
+          "clientValidation": {
+            "12345": {
+              "rejected": false,
+              "message": ""
+            },
+            "abc": {
+              "rejected": true,
+              "message": ""
+            },
+            "password": {
+              "rejected": false,
+              "message": ""
+            }
+          },
+          "note": "'password' gibi yaygın bir parola istemci tarafında engellenmedi (NIST SP 800-63B: yaygın parolalar reddedilmeli)"
+        }
+      ],
+      "confidence": 0.6,
+      "ai": {
+        "rule": "common_password_not_blocked",
+        "title": "Yaygın parolalar engellenmiyor",
+        "impact": "\"password\", \"123456\" gibi parolalar ilk denenen değerlerdir.",
+        "fix": "Kayıt ve parola değişiminde parolayı sızmış parola listelerine (ör. HIBP k-anonymity API) karşı kontrol edin.",
+        "effort": "orta",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A07:2021 Tanımlama ve Kimlik Doğrulama Hataları",
+        "cwe": "CWE-521",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:missing_referrer_policy",
+      "category": "headers",
+      "rule": "missing_referrer_policy",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:4401/"
+      ],
+      "evidence": [
+        {
+          "header": "referrer-policy",
+          "note": "Referrer-Policy yok — URL'deki token/parametreler üçüncü taraflara sızabilir"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "missing_referrer_policy",
+        "title": "Referrer-Policy eksik",
+        "impact": "URL'de taşınan token veya kişisel veriler dış sitelere Referer başlığıyla sızabilir.",
+        "fix": "Referrer-Policy: strict-origin-when-cross-origin ekleyin.",
+        "codeSnippet": "add_header Referrer-Policy \"strict-origin-when-cross-origin\" always;",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "owasp:developer_comments_in_source",
+      "category": "owasp",
+      "rule": "developer_comments_in_source",
+      "severity": "minor",
+      "pages": [
+        "http://localhost:4401/"
+      ],
+      "evidence": [
+        {
+          "count": 1,
+          "samples": [
+            "<!-- TODO: admin şifresi geçici olarak admin123 -->"
+          ]
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "developer_comments_in_source",
+        "title": "Kaynak kodda geliştirici notları",
+        "impact": "HTML yorumları iç bilgiler (parola ipuçları, yönetici yolları) içerebilir.",
+        "fix": "Derleme sırasında HTML yorumlarını temizleyin.",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "cwe": "CWE-615",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:missing_permissions_policy",
+      "category": "headers",
+      "rule": "missing_permissions_policy",
+      "severity": "info",
+      "pages": [
+        "http://localhost:4401/"
+      ],
+      "evidence": [
+        {
+          "header": "permissions-policy",
+          "note": "Permissions-Policy yok — kamera/mikrofon/konum gibi API'ler kısıtlanmamış"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "missing_permissions_policy",
+        "title": "Permissions-Policy eksik",
+        "impact": "Gömülü üçüncü taraf içerik kamera, mikrofon gibi tarayıcı özelliklerini isteyebilir.",
+        "fix": "Kullanılmayan özellikleri Permissions-Policy ile kapatın.",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "owasp:missing_security_txt",
+      "category": "owasp",
+      "rule": "missing_security_txt",
+      "severity": "info",
+      "pages": [
+        "http://localhost:4401/.well-known/security.txt"
+      ],
+      "evidence": [
+        {
+          "note": "Güvenlik bildirimi iletişim dosyası (RFC 9116) yok"
+        }
+      ],
+      "confidence": 1,
+      "ai": {
+        "rule": "missing_security_txt",
+        "title": "security.txt yok",
+        "impact": "Açık bulan araştırmacılar size nasıl ulaşacağını bilemez.",
+        "fix": "/.well-known/security.txt dosyası oluşturun (RFC 9116).",
+        "codeSnippet": "Contact: mailto:guvenlik@ornek.com\nExpires: 2027-12-31T23:59:59Z",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "cookies:cookie_inventory",
+      "category": "cookies",
+      "rule": "cookie_inventory",
+      "severity": "info",
+      "pages": [
+        "http://localhost:4401"
+      ],
+      "evidence": [
+        {
+          "cookies": [
+            {
+              "name": "sessionid",
+              "secure": false,
+              "httpOnly": false,
+              "sameSite": "(yok)",
+              "session": true
+            }
+          ]
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    }
+  ],
+  "audit": [
+    {
+      "at": "2026-11-19T10:34:30.826Z",
+      "check": "headers/cors",
+      "method": "GET",
+      "url": "http://localhost:4401/",
+      "purpose": "CORS: sahte Origin yansıtılıyor mu?",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:34:30.946Z",
+      "check": "headers/cors",
+      "method": "GET",
+      "url": "http://localhost:4401/api/items",
+      "purpose": "CORS: sahte Origin yansıtılıyor mu?",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:34:31.066Z",
+      "check": "errors/probe",
+      "method": "GET",
+      "url": "http://localhost:4401/wqa-not-found-fc5rty",
+      "purpose": "Var olmayan yol: 404 sayfası genel mi?",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:34:31.186Z",
+      "check": "errors/probe",
+      "method": "GET",
+      "url": "http://localhost:4401/wqa-fc5rty/%E0%A4%A",
+      "purpose": "Bozuk URL kodlaması: hata sayfası ayrıntı veriyor mu?",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:34:31.307Z",
+      "check": "errors/probe",
+      "method": "GET",
+      "url": "http://localhost:4401/?wqa='%22%3C%3E%7B%7B",
+      "purpose": "Beklenmeyen karakterler: hata sayfası ayrıntı veriyor mu?",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:34:31.427Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:4401/.env",
+      "purpose": "Hassas yol açıkta mı: /.env",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:34:31.548Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:4401/.git/HEAD",
+      "purpose": "Hassas yol açıkta mı: /.git/HEAD",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:34:31.669Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:4401/backup.zip",
+      "purpose": "Hassas yol açıkta mı: /backup.zip",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:34:31.789Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:4401/phpinfo.php",
+      "purpose": "Hassas yol açıkta mı: /phpinfo.php",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:34:31.909Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:4401/server-status",
+      "purpose": "Hassas yol açıkta mı: /server-status",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:34:32.030Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:4401/ftp/",
+      "purpose": "Hassas yol açıkta mı: /ftp/",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:34:32.151Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:4401/uploads/",
+      "purpose": "Hassas yol açıkta mı: /uploads/",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:34:32.272Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:4401/backup/",
+      "purpose": "Hassas yol açıkta mı: /backup/",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:34:32.392Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:4401/actuator/env",
+      "purpose": "Hassas yol açıkta mı: /actuator/env",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:34:32.511Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:4401/api-docs",
+      "purpose": "Hassas yol açıkta mı: /api-docs",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:34:32.632Z",
+      "check": "owasp/sensitive-path",
+      "method": "GET",
+      "url": "http://localhost:4401/.well-known/security.txt",
+      "purpose": "Hassas yol açıkta mı: /.well-known/security.txt",
+      "status": 404
+    },
+    {
+      "at": "2026-11-19T10:34:32.752Z",
+      "check": "owasp/baseline",
+      "method": "GET",
+      "url": "http://localhost:4401/api/items?q=a",
+      "purpose": "Temel yanıt: q",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:34:32.873Z",
+      "check": "owasp/reflected-xss",
+      "method": "GET",
+      "url": "http://localhost:4401/api/items?q=wqa3x3vt%22%3Cwqa3x3vt%3E",
+      "purpose": "Yansıyan XSS işaretçisi: q",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:34:32.994Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:4401/api/items?q=a%27",
+      "purpose": "SQL hata imzası ('): q",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:34:33.114Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:4401/api/items?q=a%27%29",
+      "purpose": "SQL hata imzası (')): q",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:34:33.234Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:4401/api/items?q=a%22%27",
+      "purpose": "SQL hata imzası (\"'): q",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:34:33.354Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:4401/api/items?q=a%22",
+      "purpose": "SQL hata imzası (\"): q",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:34:33.474Z",
+      "check": "owasp/baseline",
+      "method": "GET",
+      "url": "http://localhost:4401/search?q=kitap",
+      "purpose": "Temel yanıt: q",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:34:33.594Z",
+      "check": "owasp/reflected-xss",
+      "method": "GET",
+      "url": "http://localhost:4401/search?q=wqakxnm0%22%3Cwqakxnm0%3E",
+      "purpose": "Yansıyan XSS işaretçisi: q",
+      "status": 200
+    },
+    {
+      "at": "2026-11-19T10:34:33.714Z",
+      "check": "owasp/sqli-error",
+      "method": "GET",
+      "url": "http://localhost:4401/search?q=kitap%27",
+      "purpose": "SQL hata imzası ('): q",
+      "status": 500
+    },
+    {
+      "at": "2026-11-19T10:34:33.834Z",
+      "check": "owasp/open-redirect",
+      "method": "GET",
+      "url": "http://localhost:4401/go?url=https%3A%2F%2Fwqa-redirect.invalid%2F",
+      "purpose": "Açık yönlendirme: url",
+      "status": 302
+    },
+    {
+      "at": "2026-11-19T10:34:35.045Z",
+      "check": "auth/password-policy",
+      "method": "TYPE",
+      "url": "http://localhost:4401/register",
+      "purpose": "Kayıt formuna zayıf parola yazıp istemci doğrulamasını okuma (gönderim yok)"
+    },
+    {
+      "at": "2026-11-19T10:34:36.920Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:4401/login",
+      "purpose": "Başarısız giriş denemesi #1 (kullanıcı: wqa-probe-akokqk@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:34:37.823Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:4401/login",
+      "purpose": "Başarısız giriş denemesi #2 (kullanıcı: wqa-probe-tyxj9w@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:34:38.742Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:4401/login",
+      "purpose": "Başarısız giriş denemesi #3 (kullanıcı: wqa-probe-hsqijj@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:34:39.652Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:4401/login",
+      "purpose": "Başarısız giriş denemesi #4 (kullanıcı: wqa-probe-afxaqd@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:34:40.556Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:4401/login",
+      "purpose": "Başarısız giriş denemesi #5 (kullanıcı: wqa-probe-3ldrsr@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:34:41.461Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:4401/login",
+      "purpose": "Başarısız giriş denemesi #6 (kullanıcı: wqa-probe-ezyqw8@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:34:42.368Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:4401/login",
+      "purpose": "Başarısız giriş denemesi #7 (kullanıcı: wqa-probe-e619i3@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:34:43.279Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:4401/login",
+      "purpose": "Başarısız giriş denemesi #8 (kullanıcı: wqa-probe-qpypy5@invalid.example)"
+    },
+    {
+      "at": "2026-11-19T10:34:44.196Z",
+      "check": "auth/login-probe",
+      "method": "POST",
+      "url": "http://localhost:4401/login",
+      "purpose": "Başarısız giriş denemesi #9 (kullanıcı: alice)"
+    }
+  ],
+  "pagesScanned": [
+    "http://localhost:4401/",
+    "http://localhost:4401/login",
+    "http://localhost:4401/register",
+    "http://localhost:4401/search?q=kitap"
+  ]
+}

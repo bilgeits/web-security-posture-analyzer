@@ -1,0 +1,15 @@
+Konu: Web uygulaması güvenlik değerlendirme sonuçları
+
+Merhaba [MÜŞTERİ],
+
+Yetkilendirilmiş kapsamda uygulamanızın güvenlik durum değerlendirmesini tamamladık. Genel durum: kritik derecede zayıf (27/100).
+
+Öncelikli konular:
+- .env dosyası herkese açık
+- CORS her kökene izin veriyor
+- Giriş denemelerinde hız sınırlaması yok
+
+Ayrıntılı bulgular, kanıtlar ve düzeltme önerileri ekteki raporda. Düzeltmeler sonrası yeniden test öneririz.
+
+İyi çalışmalar,
+Proje Ekibi

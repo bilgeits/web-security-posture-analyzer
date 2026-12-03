@@ -1,0 +1,10 @@
+Konu: Web uygulaması güvenlik değerlendirme sonuçları
+
+Merhaba [MÜŞTERİ],
+
+Yetkilendirilmiş kapsamda uygulamanızın güvenlik durum değerlendirmesini tamamladık. Genel durum: güçlü (100/100).
+
+Ayrıntılı bulgular, kanıtlar ve düzeltme önerileri ekteki raporda. Düzeltmeler sonrası yeniden test öneririz.
+
+İyi çalışmalar,
+Proje Ekibi

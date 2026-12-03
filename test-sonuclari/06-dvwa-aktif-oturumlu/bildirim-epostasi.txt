@@ -1,0 +1,15 @@
+Konu: Web uygulaması güvenlik değerlendirme sonuçları
+
+Merhaba [MÜŞTERİ],
+
+Yetkilendirilmiş kapsamda uygulamanızın güvenlik durum değerlendirmesini tamamladık. Genel durum: kritik derecede zayıf (33/100).
+
+Öncelikli konular:
+- Parola URL içinde gönderiliyor
+- Giriş denemelerinde hız sınırlaması yok
+- Oturum çerezi JavaScript ile okunabiliyor
+
+Ayrıntılı bulgular, kanıtlar ve düzeltme önerileri ekteki raporda. Düzeltmeler sonrası yeniden test öneririz.
+
+İyi çalışmalar,
+Proje Ekibi

@@ -1,0 +1,29 @@
+id,kontrol,owasp,mod,durum,kanit
+TLS-01,"Uygulama yalnızca HTTPS üzerinden sunuluyor",A02,pasif,FAIL,site_not_https credentials_over_http
+TLS-02,"Geçerli ve güvenilir TLS sertifikası",A02,pasif,N/A,
+TLS-03,"Yalnızca TLS 1.2+ protokolleri",A02,pasif,N/A,
+TLS-04,"HSTS etkin ve yeterli süreli",A05,pasif,N/A,
+TLS-05,"Karışık içerik (mixed content) yok",A02,pasif,N/A,
+HDR-01,"Content-Security-Policy tanımlı ve güçlü",A05,pasif,FAIL,missing_csp
+HDR-02,"Clickjacking koruması (XFO / frame-ancestors)",A05,pasif,FAIL,missing_frame_protection
+HDR-03,"X-Content-Type-Options: nosniff",A05,pasif,WARN,missing_nosniff
+HDR-04,"Referrer-Policy / Permissions-Policy",A05,pasif,WARN,missing_referrer_policy missing_permissions_policy
+HDR-05,"Sunucu/çerçeve sürüm bilgisi gizli",A05,pasif,WARN,version_disclosure
+HDR-06,"CORS politikası kısıtlı",A05,aktif,FAIL,cors_origin_reflected
+CK-01,"Çerezlerde Secure bayrağı",A05,pasif,FAIL,cookie_missing_secure
+CK-02,"Oturum çerezlerinde HttpOnly",A05,pasif,FAIL,cookie_missing_httponly
+CK-03,"Çerezlerde SameSite özniteliği",A01,pasif,WARN,cookie_missing_samesite
+AUTH-01,"Çok faktörlü kimlik doğrulama (MFA) mevcut",A07,pasif,FAIL,mfa_not_detected
+AUTH-02,"Parola politikası (min. 8 karakter, yaygın parola engeli)",A07,pasif,FAIL,weak_password_min_length common_password_not_blocked
+AUTH-03,"Giriş denemelerinde hız sınırlaması (rate limiting)",A07,aktif,FAIL,no_login_rate_limiting
+AUTH-04,"Genel giriş hata mesajı (kullanıcı numaralandırma yok)",A07,aktif,FAIL,login_error_reveals_account
+AUTH-05,"Kimlik bilgileri güvenli taşınıyor (POST + HTTPS)",A04,pasif,FAIL,credentials_over_http
+ERR-01,"Hata mesajları genel (stack trace / iç yol yok)",A05,aktif,FAIL,verbose_error_message
+OWA-01,"SQL enjeksiyonu (hata tabanlı) yok",A03,aktif,FAIL,sql_injection_error_based
+OWA-02,"Yansıyan XSS yok",A03,aktif,FAIL,reflected_xss
+OWA-03,"Açık yönlendirme yok",A01,aktif,FAIL,open_redirect
+OWA-04,"Hassas dosya/dizin açıkta değil, dizin listeleme kapalı",A05,aktif,FAIL,exposed_env_file directory_listing
+OWA-05,"Kaynak kodda sır/anahtar yok",A02,pasif,WARN,developer_comments_in_source
+OWA-06,"Bilinen açıklı istemci kütüphanesi yok",A06,pasif,FAIL,vulnerable_js_library
+OWA-07,"Üçüncü taraf script bütünlüğü (SRI)",A08,pasif,WARN,third_party_script_without_sri
+OWA-08,"Formlarda CSRF koruması",A01,pasif,WARN,form_without_csrf_token

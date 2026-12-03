@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>localhost — Web Güvenlik Durum Raporu</title>
+<style>
+  :root {
+    --brand: #2563eb;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --bg-soft: #f8fafc;
+  }
+  @page { size: A4; margin: 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 14px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    background: #fff;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 32px 24px 64px; }
+
+  header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+    border-bottom: 3px solid var(--brand); padding-bottom: 20px; margin-bottom: 28px;
+  }
+  .logo { max-height: 48px; max-width: 200px; }
+  .agency-name { font-size: 18px; font-weight: 700; color: var(--brand); }
+  h1 { font-size: 22px; margin: 10px 0 4px; }
+  .meta { font-size: 12.5px; color: var(--muted); }
+  .meta a { color: var(--muted); }
+
+  .scorebox { text-align: center; flex-shrink: 0; }
+  .score { font-size: 56px; font-weight: 800; line-height: 1; color: #16a34a; }
+  .grade {
+    display: inline-block; margin-top: 6px; padding: 2px 12px; border-radius: 999px;
+    background: #16a34a; color: #fff; font-weight: 700; font-size: 13px;
+  }
+
+  .summary {
+    background: var(--bg-soft); border-left: 4px solid var(--brand);
+    padding: 18px 22px; border-radius: 0 8px 8px 0; margin-bottom: 28px; font-size: 14.5px;
+  }
+
+  .counts { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+  .count-card {
+    flex: 1; min-width: 96px; border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px; text-align: center;
+  }
+  .count-card .n { font-size: 24px; font-weight: 700; line-height: 1.2; }
+  .count-card .l { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; }
+
+  h2 {
+    font-size: 16px; margin: 34px 0 14px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--line); page-break-after: avoid;
+  }
+  h3 { font-size: 14px; margin: 0 0 8px; }
+
+  .priorities { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 16px 20px; }
+  .priorities ol { margin: 8px 0 0; padding-left: 20px; }
+  .priorities li { margin-bottom: 6px; }
+
+  .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .bar-label { flex: 0 0 42%; color: var(--muted); }
+  .bar-track { flex: 1; height: 7px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; }
+  .bar-value { flex: 0 0 34px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+  .item {
+    border: 1px solid var(--line); border-left-width: 4px; border-radius: 8px;
+    padding: 16px 18px; margin-bottom: 14px; page-break-inside: avoid;
+  }
+  .item-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .badge {
+    color: #fff; font-size: 10px; font-weight: 700; padding: 3px 9px;
+    border-radius: 999px; letter-spacing: .5px; white-space: nowrap;
+  }
+  .tag {
+    font-size: 11px; color: var(--muted); background: var(--bg-soft);
+    padding: 2px 8px; border-radius: 4px;
+  }
+  .impact { margin: 0 0 12px; }
+  .fix {
+    background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 6px;
+    padding: 11px 14px; font-size: 13.5px;
+  }
+  .fix strong { color: #15803d; }
+  pre {
+    background: #0f172a; color: #e2e8f0; padding: 12px 14px; border-radius: 6px;
+    font-size: 12px; overflow-x: auto; margin: 10px 0 0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .pages { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .pages code { background: var(--bg-soft); padding: 1px 5px; border-radius: 3px; font-size: 11.5px; }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; font-size: 12.5px; color: var(--muted); }
+  .evidence {
+    background: var(--bg-soft); border-radius: 6px; padding: 10px 12px; margin-top: 8px;
+    font-size: 11.5px; font-family: ui-monospace, monospace; white-space: pre-wrap;
+    word-break: break-word; max-height: 260px; overflow: auto;
+  }
+
+  .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .diff-card { border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+  .diff-card .n { font-size: 22px; font-weight: 700; }
+
+  .note {
+    font-size: 12.5px; color: var(--muted); background: var(--bg-soft);
+    padding: 12px 14px; border-radius: 6px; margin-top: 10px;
+  }
+
+  table.cl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  table.cl th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--line); padding: 6px 8px; }
+  table.cl td { border-bottom: 1px solid var(--line); padding: 6px 8px; vertical-align: top; }
+  table.cl tr { page-break-inside: avoid; }
+  table.audit td.url { font-family: ui-monospace, monospace; font-size: 11px; word-break: break-all; }
+  .st { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+
+  footer {
+    margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line);
+    font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between;
+  }
+
+  @media print {
+    .wrap { padding: 0; max-width: none; }
+    details { display: none; }
+  }
+  @media (max-width: 640px) {
+    .bars { grid-template-columns: 1fr; }
+    .diff-grid { grid-template-columns: 1fr; }
+    header { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="agency-name">Proje Ekibi</div>
+      <h1>Web Güvenlik Durum Raporu</h1>
+      <div class="meta">
+        <strong>localhost</strong><br>
+        https://localhost:4402<br>
+        19 Kasım 2026 13:35 · 4 sayfa · Aktif Güvenlik Değerlendirmesi (yetkili hedef)
+      </div>
+    </div>
+    <div class="scorebox">
+      <div class="score">100</div>
+      <div class="meta">/ 100</div>
+      <div class="grade">A</div>
+    </div>
+  </header>
+
+  <div class="summary">4 sayfa üzerinde yapılan değerlendirmede uygulamanın güvenlik durumu güçlü (100/100). Güvenlik kontrol listesinde 28 kontrol geçti, 0 kontrol başarısız, 0 kontrol uyarı verdi. Engelleyici veya kritik seviyede bulgu tespit edilmedi. Aktif testler yetkili kapsamda çalıştırıldı (29 istek).</div>
+
+  <div class="counts">
+    <div class="count-card">
+          <div class="n" style="color:#7f1d1d">0</div>
+          <div class="l">Engelleyici</div>
+        </div><div class="count-card">
+          <div class="n" style="color:#dc2626">0</div>
+          <div class="l">Kritik</div>
+        </div><div class="count-card">
+          <div class="n" style="color:#ea580c">0</div>
+          <div class="l">Önemli</div>
+        </div><div class="count-card">
+          <div class="n" style="color:#ca8a04">0</div>
+          <div class="l">Küçük</div>
+        </div>
+  </div>
+
+  
+
+  
+
+  <h2>Kapsam ve yetki</h2>
+  <div class="note" style="margin-top:0">
+    <strong>Mod:</strong> AKTİF (yetkili hedef) ·
+    <strong>Hedef:</strong> https://localhost:4402 ·
+    <strong>Aktif istek sayısı:</strong> 29<br>
+    Lab/yerel hedef (localhost) — aktif testler yetkili.<br>
+    Bu değerlendirme savunma amaçlıdır; yalnızca sahibi olunan veya yazılı izin alınmış / lab ortamındaki
+    uygulamalarda yapılmalıdır. Aktif testlerde veri değiştiren işlem yapılmaz, form gönderimi (giriş
+    denemeleri hariç) yapılmaz, istek sayısı bütçe ile sınırlıdır.
+  </div>
+
+  <h2>Güvenlik kontrol listesi (28 kontrol)</h2>
+  <div class="counts">
+    <div class="count-card"><div class="n" style="color:#166534">28</div><div class="l">GEÇTİ</div></div><div class="count-card"><div class="n" style="color:#991b1b">0</div><div class="l">BAŞARISIZ</div></div><div class="count-card"><div class="n" style="color:#854d0e">0</div><div class="l">UYARI</div></div><div class="count-card"><div class="n" style="color:#3730a3">0</div><div class="l">MANUEL</div></div><div class="count-card"><div class="n" style="color:#475569">0</div><div class="l">UYGULANAMAZ</div></div><div class="count-card"><div class="n" style="color:#94a3b8">0</div><div class="l">TEST EDİLMEDİ</div></div>
+  </div>
+  <p class="note" style="margin-top:0">Uygulanabilir 28 kontrolün 28'i geçti
+   (%100).</p>
+  <table class="cl">
+    <thead><tr><th>ID</th><th>Kontrol</th><th>OWASP</th><th>Mod</th><th>Durum</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><code>TLS-01</code></td>
+        <td>Uygulama yalnızca HTTPS üzerinden sunuluyor</td>
+        <td title="Kriptografik Hatalar">A02</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>TLS-02</code></td>
+        <td>Geçerli ve güvenilir TLS sertifikası</td>
+        <td title="Kriptografik Hatalar">A02</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>TLS-03</code></td>
+        <td>Yalnızca TLS 1.2+ protokolleri</td>
+        <td title="Kriptografik Hatalar">A02</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>TLS-04</code></td>
+        <td>HSTS etkin ve yeterli süreli</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>TLS-05</code></td>
+        <td>Karışık içerik (mixed content) yok</td>
+        <td title="Kriptografik Hatalar">A02</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>HDR-01</code></td>
+        <td>Content-Security-Policy tanımlı ve güçlü</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>HDR-02</code></td>
+        <td>Clickjacking koruması (XFO / frame-ancestors)</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>HDR-03</code></td>
+        <td>X-Content-Type-Options: nosniff</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>HDR-04</code></td>
+        <td>Referrer-Policy / Permissions-Policy</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>HDR-05</code></td>
+        <td>Sunucu/çerçeve sürüm bilgisi gizli</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>HDR-06</code></td>
+        <td>CORS politikası kısıtlı</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td>aktif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>CK-01</code></td>
+        <td>Çerezlerde Secure bayrağı</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>CK-02</code></td>
+        <td>Oturum çerezlerinde HttpOnly</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>CK-03</code></td>
+        <td>Çerezlerde SameSite özniteliği</td>
+        <td title="Erişim Kontrolü Zafiyetleri">A01</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>AUTH-01</code></td>
+        <td>Çok faktörlü kimlik doğrulama (MFA) mevcut</td>
+        <td title="Kimlik Doğrulama Hataları">A07</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>AUTH-02</code></td>
+        <td>Parola politikası (min. 8 karakter, yaygın parola engeli)</td>
+        <td title="Kimlik Doğrulama Hataları">A07</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>AUTH-03</code></td>
+        <td>Giriş denemelerinde hız sınırlaması (rate limiting)</td>
+        <td title="Kimlik Doğrulama Hataları">A07</td>
+        <td>aktif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>AUTH-04</code></td>
+        <td>Genel giriş hata mesajı (kullanıcı numaralandırma yok)</td>
+        <td title="Kimlik Doğrulama Hataları">A07</td>
+        <td>aktif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>AUTH-05</code></td>
+        <td>Kimlik bilgileri güvenli taşınıyor (POST + HTTPS)</td>
+        <td title="Güvensiz Tasarım">A04</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>ERR-01</code></td>
+        <td>Hata mesajları genel (stack trace / iç yol yok)</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td>aktif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>OWA-01</code></td>
+        <td>SQL enjeksiyonu (hata tabanlı) yok</td>
+        <td title="Enjeksiyon">A03</td>
+        <td>aktif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>OWA-02</code></td>
+        <td>Yansıyan XSS yok</td>
+        <td title="Enjeksiyon">A03</td>
+        <td>aktif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>OWA-03</code></td>
+        <td>Açık yönlendirme yok</td>
+        <td title="Erişim Kontrolü Zafiyetleri">A01</td>
+        <td>aktif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>OWA-04</code></td>
+        <td>Hassas dosya/dizin açıkta değil, dizin listeleme kapalı</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td>aktif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>OWA-05</code></td>
+        <td>Kaynak kodda sır/anahtar yok</td>
+        <td title="Kriptografik Hatalar">A02</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>OWA-06</code></td>
+        <td>Bilinen açıklı istemci kütüphanesi yok</td>
+        <td title="Zafiyetli/Eski Bileşenler">A06</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>OWA-07</code></td>
+        <td>Üçüncü taraf script bütünlüğü (SRI)</td>
+        <td title="Yazılım/Veri Bütünlüğü">A08</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr><tr>
+        <td><code>OWA-08</code></td>
+        <td>Formlarda CSRF koruması</td>
+        <td title="Erişim Kontrolü Zafiyetleri">A01</td>
+        <td>pasif</td>
+        <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Alan bazlı güvenlik skoru</h2>
+  <div class="bars">
+    <div class="bar-row">
+          <div class="bar-label">HTTPS / TLS</div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:#16a34a"></div></div>
+          <div class="bar-value">100</div>
+        </div><div class="bar-row">
+          <div class="bar-label">Güvenlik Başlıkları</div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:#16a34a"></div></div>
+          <div class="bar-value">100</div>
+        </div><div class="bar-row">
+          <div class="bar-label">Çerez Güvenliği</div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:#16a34a"></div></div>
+          <div class="bar-value">100</div>
+        </div><div class="bar-row">
+          <div class="bar-label">Kimlik Doğrulama</div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:#16a34a"></div></div>
+          <div class="bar-value">100</div>
+        </div><div class="bar-row">
+          <div class="bar-label">Hata Yönetimi</div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:#16a34a"></div></div>
+          <div class="bar-value">100</div>
+        </div><div class="bar-row">
+          <div class="bar-label">OWASP Zayıflıkları</div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:#16a34a"></div></div>
+          <div class="bar-value">100</div>
+        </div>
+  </div>
+
+  <h2>Bulgular (0)</h2>
+  <p class="note">Bu kategoride bulgu yok. Tebrikler.</p>
+  
+
+  
+
+  <h2>Teknik envanter ve olumlu gözlemler</h2><div class="item" style="border-left-color:#64748b">
+    <div class="item-head">
+      <h3 style="margin:0">MFA izleri bulundu</h3>
+      <span class="tag">Kimlik Doğrulama</span>
+    </div>
+    <div class="evidence">{
+  &quot;indicators&quot;: [
+    &quot;metin: \&quot;2FA\&quot; (https://localhost:4402/login)&quot;,
+    &quot;OTP alanı (https://localhost:4402/login)&quot;,
+    &quot;giriş sayfası metni: \&quot;2FA\&quot;&quot;,
+    &quot;giriş sayfasında one-time-code alanı&quot;
+  ],
+  &quot;note&quot;: &quot;MFA desteğine işaret eden izler bulundu&quot;
+}</div>
+  </div><div class="item" style="border-left-color:#64748b">
+    <div class="item-head">
+      <h3 style="margin:0">Gözlenen parola politikası</h3>
+      <span class="tag">Kimlik Doğrulama</span>
+    </div>
+    <div class="evidence">{
+  &quot;registerUrl&quot;: &quot;https://localhost:4402/register&quot;,
+  &quot;htmlMinLength&quot;: 12,
+  &quot;htmlPattern&quot;: null,
+  &quot;statedPolicy&quot;: &quot;en az 12 karakter&quot;,
+  &quot;clientValidation&quot;: {
+    &quot;12345&quot;: {
+      &quot;rejected&quot;: true,
+      &quot;message&quot;: &quot;&quot;
+    },
+    &quot;abc&quot;: {
+      &quot;rejected&quot;: true,
+      &quot;message&quot;: &quot;&quot;
+    },
+    &quot;password&quot;: {
+      &quot;rejected&quot;: true,
+      &quot;message&quot;: &quot;&quot;
+    }
+  },
+  &quot;observedMinLength&quot;: 12
+}</div>
+  </div><div class="item" style="border-left-color:#64748b">
+    <div class="item-head">
+      <h3 style="margin:0">Giriş hız sınırlaması tespit edildi</h3>
+      <span class="tag">Kimlik Doğrulama</span>
+    </div>
+    <div class="evidence">{
+  &quot;afterAttempts&quot;: 6,
+  &quot;signal&quot;: &quot;HTTP 429&quot;,
+  &quot;note&quot;: &quot;Başarısız giriş denemeleri sonrası sınırlama/kilitleme gözlendi&quot;
+}</div>
+  </div><div class="item" style="border-left-color:#64748b">
+    <div class="item-head">
+      <h3 style="margin:0">Giriş hata mesajı genel</h3>
+      <span class="tag">Kimlik Doğrulama</span>
+    </div>
+    <div class="evidence">{
+  &quot;message&quot;: &quot;Kullanıcı adı veya parola hatalı.&quot;,
+  &quot;comparedWithKnownUser&quot;: false
+}</div>
+  </div><div class="item" style="border-left-color:#64748b">
+    <div class="item-head">
+      <h3 style="margin:0">Çerez envanteri</h3>
+      <span class="tag">Çerez Güvenliği</span>
+    </div>
+    <div class="evidence">{
+  &quot;cookies&quot;: [
+    {
+      &quot;name&quot;: &quot;sid&quot;,
+      &quot;secure&quot;: true,
+      &quot;httpOnly&quot;: true,
+      &quot;sameSite&quot;: &quot;Strict&quot;,
+      &quot;session&quot;: true
+    }
+  ]
+}</div>
+  </div><div class="item" style="border-left-color:#64748b">
+    <div class="item-head">
+      <h3 style="margin:0">TLS bağlantı bilgisi</h3>
+      <span class="tag">HTTPS / TLS</span>
+    </div>
+    <div class="evidence">{
+  &quot;protocol&quot;: &quot;TLSv1.3&quot;,
+  &quot;cipher&quot;: &quot;TLS_AES_256_GCM_SHA384&quot;,
+  &quot;issuer&quot;: &quot;WQA Lab CA&quot;,
+  &quot;validTo&quot;: &quot;2027-11-19&quot;,
+  &quot;daysLeft&quot;: 364,
+  &quot;trusted&quot;: true
+}</div>
+  </div>
+
+  <h2>Aktif test denetim kaydı (29 istek)</h2>
+  <p class="note" style="margin-top:0">Hedefe gönderilen her aktif istek aşağıdadır. Bu kayıt, testin kapsam içinde
+  ve ölçülü kaldığının kanıtıdır.</p>
+  <table class="cl audit">
+    <thead><tr><th>#</th><th>Kontrol</th><th>Yöntem</th><th>URL</th><th>Amaç</th><th>Durum</th></tr></thead>
+    <tbody><tr><td>1</td><td><code>headers/cors</code></td><td>GET</td>
+        <td class="url">/</td><td>CORS: sahte Origin yansıtılıyor mu?</td><td>200</td></tr><tr><td>2</td><td><code>errors/probe</code></td><td>GET</td>
+        <td class="url">/wqa-not-found-kvlmps</td><td>Var olmayan yol: 404 sayfası genel mi?</td><td>404</td></tr><tr><td>3</td><td><code>errors/probe</code></td><td>GET</td>
+        <td class="url">/wqa-kvlmps/%E0%A4%A</td><td>Bozuk URL kodlaması: hata sayfası ayrıntı veriyor mu?</td><td>404</td></tr><tr><td>4</td><td><code>errors/probe</code></td><td>GET</td>
+        <td class="url">/?wqa=%27%22%3C%3E%7B%7B</td><td>Beklenmeyen karakterler: hata sayfası ayrıntı veriyor mu?</td><td>200</td></tr><tr><td>5</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
+        <td class="url">/.env</td><td>Hassas yol açıkta mı: /.env</td><td>404</td></tr><tr><td>6</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
+        <td class="url">/.git/HEAD</td><td>Hassas yol açıkta mı: /.git/HEAD</td><td>404</td></tr><tr><td>7</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
+        <td class="url">/backup.zip</td><td>Hassas yol açıkta mı: /backup.zip</td><td>404</td></tr><tr><td>8</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
+        <td class="url">/phpinfo.php</td><td>Hassas yol açıkta mı: /phpinfo.php</td><td>404</td></tr><tr><td>9</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
+        <td class="url">/server-status</td><td>Hassas yol açıkta mı: /server-status</td><td>404</td></tr><tr><td>10</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
+        <td class="url">/ftp/</td><td>Hassas yol açıkta mı: /ftp/</td><td>404</td></tr><tr><td>11</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
+        <td class="url">/uploads/</td><td>Hassas yol açıkta mı: /uploads/</td><td>404</td></tr><tr><td>12</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
+        <td class="url">/backup/</td><td>Hassas yol açıkta mı: /backup/</td><td>404</td></tr><tr><td>13</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
+        <td class="url">/actuator/env</td><td>Hassas yol açıkta mı: /actuator/env</td><td>404</td></tr><tr><td>14</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
+        <td class="url">/api-docs</td><td>Hassas yol açıkta mı: /api-docs</td><td>404</td></tr><tr><td>15</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
+        <td class="url">/.well-known/security.txt</td><td>Hassas yol açıkta mı: /.well-known/security.txt</td><td>200</td></tr><tr><td>16</td><td><code>owasp/baseline</code></td><td>GET</td>
+        <td class="url">/search?q=kitap</td><td>Temel yanıt: q</td><td>200</td></tr><tr><td>17</td><td><code>owasp/reflected-xss</code></td><td>GET</td>
+        <td class="url">/search?q=wqaugjp3%22%3Cwqaugjp3%3E</td><td>Yansıyan XSS işaretçisi: q</td><td>200</td></tr><tr><td>18</td><td><code>owasp/sqli-error</code></td><td>GET</td>
+        <td class="url">/search?q=kitap%27</td><td>SQL hata imzası (&#39;): q</td><td>200</td></tr><tr><td>19</td><td><code>owasp/sqli-error</code></td><td>GET</td>
+        <td class="url">/search?q=kitap%27%29</td><td>SQL hata imzası (&#39;)): q</td><td>200</td></tr><tr><td>20</td><td><code>owasp/sqli-error</code></td><td>GET</td>
+        <td class="url">/search?q=kitap%22%27</td><td>SQL hata imzası (&quot;&#39;): q</td><td>200</td></tr><tr><td>21</td><td><code>owasp/sqli-error</code></td><td>GET</td>
+        <td class="url">/search?q=kitap%22</td><td>SQL hata imzası (&quot;): q</td><td>200</td></tr><tr><td>22</td><td><code>owasp/open-redirect</code></td><td>GET</td>
+        <td class="url">/go?url=https%3A%2F%2Fwqa-redirect.invalid%2F</td><td>Açık yönlendirme: url</td><td>302</td></tr><tr><td>23</td><td><code>auth/password-policy</code></td><td>TYPE</td>
+        <td class="url">/register</td><td>Kayıt formuna zayıf parola yazıp istemci doğrulamasını okuma (gönderim yok)</td><td>—</td></tr><tr><td>24</td><td><code>auth/login-probe</code></td><td>POST</td>
+        <td class="url">/login</td><td>Başarısız giriş denemesi #1 (kullanıcı: wqa-probe-gubcm0@invalid.example)</td><td>—</td></tr><tr><td>25</td><td><code>auth/login-probe</code></td><td>POST</td>
+        <td class="url">/login</td><td>Başarısız giriş denemesi #2 (kullanıcı: wqa-probe-ixurfu@invalid.example)</td><td>—</td></tr><tr><td>26</td><td><code>auth/login-probe</code></td><td>POST</td>
+        <td class="url">/login</td><td>Başarısız giriş denemesi #3 (kullanıcı: wqa-probe-rxqov6@invalid.example)</td><td>—</td></tr><tr><td>27</td><td><code>auth/login-probe</code></td><td>POST</td>
+        <td class="url">/login</td><td>Başarısız giriş denemesi #4 (kullanıcı: wqa-probe-d6ln6x@invalid.example)</td><td>—</td></tr><tr><td>28</td><td><code>auth/login-probe</code></td><td>POST</td>
+        <td class="url">/login</td><td>Başarısız giriş denemesi #5 (kullanıcı: wqa-probe-d6u4rx@invalid.example)</td><td>—</td></tr><tr><td>29</td><td><code>auth/login-probe</code></td><td>POST</td>
+        <td class="url">/login</td><td>Başarısız giriş denemesi #6 (kullanıcı: wqa-probe-ue7ltm@invalid.example)</td><td>—</td></tr></tbody>
+  </table>
+  
+
+  <h2>Kısıtlamalar</h2>
+  <ul class="note" style="margin-top:0;padding-left:28px">
+    <li>Araç dışarıdan (kara kutu) çalışır; oturum açıldıktan sonraki sayfalar, yetkilendirme (IDOR) ve iş mantığı hataları test edilmez.</li>
+    <li>MFA ve parola politikası dışarıdan görülebilen izlerle değerlendirilir; sunucu tarafı kural doğrulanmaz, kesin sonuç için manuel test gerekir.</li>
+    <li>Rate limiting sınırlı sayıda (varsayılan 8) deneme ile ölçülür; daha yüksek eşikli sınırlamalar "yok" olarak görünebilir.</li>
+    <li>XSS/SQLi testleri yalnızca GET parametrelerinde, hata/yansıma tabanlıdır; kör (blind) ve depolanan (stored) türler kapsam dışıdır. Bulgu yokluğu açık yokluğu anlamına gelmez.</li>
+    <li>TLS eski protokol testi istemci OpenSSL derlemesine bağlıdır; TLS 1.0/1.1 istemcide kapalıysa yanlış negatif oluşabilir.</li>
+    <li>LLM tarafından üretilen açıklamalar kanıta dayalıdır ancak hatalı olabilir; düzeltme uygulanmadan önce bir geliştirici tarafından gözden geçirilmelidir.</li>
+    <li>Skor, göreli bir önceliklendirme göstergesidir; resmi bir sızma testi veya uyumluluk sertifikası yerine geçmez.</li>
+  </ul>
+
+  <footer>
+    <div>Bu rapor <strong>Proje Ekibi</strong> tarafından hazırlanmıştır.</div>
+    <div>Tarama süresi: 15 sn</div>
+  </footer>
+
+</div>
+</body>
+</html>

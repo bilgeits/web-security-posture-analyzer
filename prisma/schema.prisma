@@ -1,0 +1,253 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Ürünün müşterisi: web ajansı
+model Agency {
+  id        String    @id @default(cuid())
+  name      String
+  email     String    @unique
+  apiKey    String    @unique
+  /// White-label rapor için marka ayarları
+  logoUrl   String?
+  brandHex  String    @default("#2563eb")
+  website   String?
+  plan      Plan      @default(TRIAL)
+  /// Paket limitleri
+  maxSites  Int       @default(3)
+  maxScansPerMonth Int @default(10)
+  projects  Project[]
+  users     User[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([apiKey])
+}
+
+enum Plan {
+  TRIAL
+  SINGLE
+  STARTER
+  AGENCY
+  ENTERPRISE
+}
+
+/// Panele giriş yapan kullanıcı hesabı. Bir ajansa (şirkete) bağlıdır.
+model User {
+  id           String    @id @default(cuid())
+  agencyId     String
+  agency       Agency    @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  email        String    @unique
+  name         String
+  passwordHash String
+  role         UserRole  @default(MEMBER)
+  sessions     Session[]
+  createdAt    DateTime  @default(now())
+  lastLoginAt  DateTime?
+
+  @@index([agencyId])
+}
+
+enum UserRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+/// Tarayıcı oturumu — httpOnly çerezdeki token bu kayda bakar.
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([token])
+}
+
+/// Ajansın izlediği bir müşteri sitesi
+model Project {
+  id          String   @id @default(cuid())
+  agencyId    String
+  agency      Agency   @relation(fields: [agencyId], references: [id], onDelete: Cascade)
+  name        String
+  baseUrl     String
+  /// Müşterinin adı — rapor metinlerinde kullanılır
+  clientName  String?
+  /// Varsayılan tarama profili
+  profile     String   @default("passive")
+  language    String   @default("tr")
+  /// Zamanlanmış tarama: null | "daily" | "weekly" | "monthly"
+  schedule    String?
+  /// Bu önem derecesi ve üstündeki bulgular alarm üretir
+  alertMinSeverity String @default("critical")
+  /// Alan adı sahipliği doğrulandı mı
+  verified    Boolean  @default(false)
+  verifyToken String   @default(cuid())
+  scans       Scan[]
+  recipients  Recipient[]
+  alerts      Alert[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([agencyId])
+}
+
+/// Bir proje için alarm e-postalarını alacak kişi.
+model Recipient {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  email     String
+  name      String?
+  /// Bu kişiye yalnızca şu önem derecesi ve üstü gönderilir
+  minSeverity String @default("critical")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@unique([projectId, email])
+  @@index([projectId])
+}
+
+/// Bir taramada eşiği aşan bulgulardan üretilen alarm.
+model Alert {
+  id           String      @id @default(cuid())
+  projectId    String
+  project      Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  scanId       String
+  severity     String
+  title        String
+  /// Alarmı tetikleyen bulguların özeti
+  summary      String      @db.Text
+  findingCount Int         @default(1)
+  status       AlertStatus @default(NEW)
+  /// Kaç kişiye e-posta gönderildi
+  notifiedCount Int        @default(0)
+  acknowledgedAt DateTime?
+  acknowledgedBy String?
+  createdAt    DateTime    @default(now())
+
+  emails       SentEmail[]
+
+  @@index([projectId, status])
+  @@index([scanId])
+}
+
+enum AlertStatus {
+  NEW        // yeni düştü, henüz kimse bakmadı
+  NOTIFIED   // e-posta gönderildi
+  ACKNOWLEDGED // ilgili kişi gördü/kapattı
+  RESOLVED   // sonraki taramada çözülmüş
+}
+
+/// Gönderilen (veya kuyruğa alınan) her e-postanın denetim kaydı.
+model SentEmail {
+  id        String   @id @default(cuid())
+  alertId   String?
+  alert     Alert?   @relation(fields: [alertId], references: [id], onDelete: SetNull)
+  to        String
+  subject   String
+  body      String   @db.Text
+  status    String   @default("queued") // queued | sent | failed
+  driver    String   @default("log")
+  error     String?
+  createdAt DateTime @default(now())
+  sentAt    DateTime?
+
+  @@index([alertId])
+  @@index([status])
+}
+
+model Scan {
+  id           String     @id @default(cuid())
+  projectId    String
+  project      Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  status       ScanStatus @default(QUEUED)
+  profile      String
+  /// 0-100 genel sağlık skoru
+  score        Int?
+  grade        String?
+  /// Kategori bazlı skorlar { "seo": 82, "perf": 45, ... }
+  categoryScores Json?
+  pagesScanned Int        @default(0)
+  progress     Int        @default(0)
+  stage        String?
+  /// Tespit edilen teknoloji parmak izi
+  tech         Json?
+  durationMs   Int?
+  error        String?
+  /// Görsel regresyon için karşılaştırılan önceki tarama
+  baselineScanId String?
+  findings     Finding[]
+  report       Report?
+  createdAt    DateTime   @default(now())
+  startedAt    DateTime?
+  finishedAt   DateTime?
+
+  @@index([projectId, createdAt])
+  @@index([status])
+}
+
+enum ScanStatus {
+  QUEUED
+  RUNNING
+  DONE
+  FAILED
+}
+
+model Finding {
+  id         String   @id @default(cuid())
+  scanId     String
+  scan       Scan     @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  category   String
+  rule       String
+  severity   String
+  /// Bu kuralın görüldüğü sayfalar
+  pages      String[]
+  /// Ham teknik kanıt
+  evidence   Json
+  confidence Float    @default(1)
+
+  /// --- AI zenginleştirme ---
+  aiTitle     String?
+  aiImpact    String?  @db.Text
+  aiFix       String?  @db.Text
+  aiSnippet   String?  @db.Text
+  effort      String?
+  businessImpact Int?
+  priorityScore  Float?
+  isQuickWin  Boolean  @default(false)
+
+  screenshot String?
+  createdAt  DateTime @default(now())
+
+  @@index([scanId, severity])
+  @@unique([scanId, category, rule])
+}
+
+model Report {
+  id            String   @id @default(cuid())
+  scanId        String   @unique
+  scan          Scan     @relation(fields: [scanId], references: [id], onDelete: Cascade)
+  /// Paylaşılabilir genel link anahtarı
+  publicKey     String   @unique @default(cuid())
+  summary       String   @db.Text
+  /// Ajansın kopyalayıp göndereceği hazır e-posta
+  clientEmail   String   @db.Text
+  emailSubject  String?
+  topPriorities String[]
+  pdfUrl        String?
+  htmlUrl       String?
+  /// Genel link ile erişim açık mı
+  isPublic      Boolean  @default(true)
+  viewCount     Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  @@index([publicKey])
+}
