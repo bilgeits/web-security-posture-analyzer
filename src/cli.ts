@@ -1,10 +1,7 @@
 #!/usr/bin/env node
-import { mkdir, writeFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
 import { PROFILES } from "./checks/index.js";
 import { logger } from "./logger.js";
-import { renderReportHtml } from "./report/render.js";
-import { renderReportPdf } from "./report/pdf.js";
+import { writeReportFiles } from "./report/write.js";
 import { CATEGORY_LABELS, SEVERITY_LABELS } from "./scoring.js";
 import { checklistStats } from "./security/controls.js";
 import type { Category, ScanProfile, Severity } from "./types.js";
@@ -239,86 +236,20 @@ async function main(): Promise<void> {
   }
 
   /* --- Rapor dosyaları --- */
-  const outDir = resolve(args.out);
-  await mkdir(outDir, { recursive: true });
-
-  const reportData = {
-    agency: { name: args.agency, logoUrl: args.logo ?? null, brandHex: args.brand, website: null },
-    project: { name: hostnameOf(args.url), clientName: args.client ?? null, baseUrl: args.url },
-    scan: {
-      id: "cli",
+  const files = await writeReportFiles(
+    result,
+    {
+      url: args.url,
       profileLabel: profileConfig.label,
-      scannedAt: new Intl.DateTimeFormat("tr-TR", {
-        dateStyle: "long",
-        timeStyle: "short",
-        timeZone: "Europe/Istanbul",
-      }).format(new Date()),
-      pagesScanned: result.pagesScanned.length,
-      durationMs: result.durationMs,
+      allowIntrusive: args.allowIntrusive,
+      agency: args.agency,
+      logo: args.logo,
+      brand: args.brand,
+      client: args.client,
     },
-    score,
-    grade,
-    categoryScores,
-    counts,
-    summary: result.summary.summary,
-    topPriorities: result.summary.topPriorities,
-    groups: result.groups,
-    tech: result.tech,
-    diff: null,
-    checklist: result.checklist,
-    scope: result.scope,
-    audit: result.audit,
-    categoriesRun: result.categoriesRun,
-    mode: args.allowIntrusive && result.scope.allowed ? ("active" as const) : ("passive" as const),
-  };
-
-  const htmlPath = `${outDir}/guvenlik-raporu.html`;
-  await writeFile(htmlPath, renderReportHtml(reportData), "utf8");
-
-  let pdfPath: string | null = null;
-  try {
-    const pdf = await renderReportPdf(reportData);
-    pdfPath = `${outDir}/guvenlik-raporu.pdf`;
-    await writeFile(pdfPath, pdf);
-  } catch (err) {
-    logger.warn({ err: String(err) }, "PDF üretilemedi");
-  }
-
-  const emailPath = `${outDir}/bildirim-epostasi.txt`;
-  await writeFile(
-    emailPath,
-    `Konu: ${result.summary.emailSubject}\n\n` +
-      result.summary.clientEmail.replace(/\[AJANS\]/g, args.agency).replace(/\[MÜŞTERİ\]/g, args.client ?? "[MÜŞTERİ]"),
-    "utf8",
+    args.out,
   );
-
-  if (args.json) {
-    await writeFile(
-      `${outDir}/sonuc.json`,
-      JSON.stringify(
-        {
-          target: args.url,
-          scannedAt: new Date().toISOString(),
-          mode: reportData.mode,
-          scope: result.scope,
-          score: result.score,
-          checklist: result.checklist.map((c) => ({ id: c.id, title: c.title, owasp: c.owasp, mode: c.mode, status: c.status, evidenceRules: c.evidenceRules })),
-          groups: result.groups,
-          audit: result.audit,
-          pagesScanned: result.pagesScanned,
-        },
-        null,
-        2,
-      ),
-      "utf8",
-    );
-    await writeFile(
-      `${outDir}/kontrol-listesi.csv`,
-      "id,kontrol,owasp,mod,durum,kanit\n" +
-        result.checklist.map((c) => [c.id, `"${c.title}"`, c.owasp, c.mode, c.status, c.evidenceRules.join(" ")].join(",")).join("\n") + "\n",
-      "utf8",
-    );
-  }
+  const { htmlPath, pdfPath, emailPath, outDir } = files;
 
   console.log("\n  Çıktılar:");
   console.log(`    ${htmlPath}`);
@@ -327,14 +258,6 @@ async function main(): Promise<void> {
   console.log(`    ${outDir}/sonuc.json`);
   console.log(`    ${outDir}/kontrol-listesi.csv`);
   console.log(`\n  Toplam: ${Math.round((Date.now() - started) / 1000)} sn\n`);
-}
-
-function hostnameOf(url: string): string {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return url;
-  }
 }
 
 main().catch((err) => {

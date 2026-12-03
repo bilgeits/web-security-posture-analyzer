@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Güvenlik Analizörü</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --text: #18202b; --muted: #5b6573; --line: #e2e6eb;
+    --accent: #2457d6; --accent-ink: #ffffff; --soft: #eef2fb;
+    --pass: #157f3b; --pass-bg: #e6f4ea; --fail: #b42318; --fail-bg: #fdecea;
+    --warn: #a15c07; --warn-bg: #fff4e0; --na: #5b6573; --na-bg: #eef0f3;
+    --nt: #6941c6; --nt-bg: #f1edfb; --manual: #0e7490; --manual-bg: #e3f4f7;
+    --code: #f0f2f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1318; --panel: #171c23; --text: #e6e9ee; --muted: #9aa4b2; --line: #2a313b;
+      --accent: #6d95ff; --accent-ink: #0b1020; --soft: #1c2433;
+      --pass: #4ade80; --pass-bg: #12301d; --fail: #f97066; --fail-bg: #3a1714;
+      --warn: #fdb022; --warn-bg: #3a2a0c; --na: #9aa4b2; --na-bg: #232a33;
+      --nt: #b692f6; --nt-bg: #2a2140; --manual: #67e3f9; --manual-bg: #12303a;
+      --code: #222934;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 16px 64px; }
+  header h1 { font-size: 22px; margin: 0 0 4px; }
+  header p { margin: 0; color: var(--muted); }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-top: 18px; }
+  h2 { font-size: 17px; margin: 0 0 12px; }
+  h3 { font-size: 15px; margin: 0 0 6px; }
+  label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+  input[type=text], input[type=number] {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--bg); color: var(--text); font: inherit;
+  }
+  input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .row { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+  .grow { flex: 1 1 320px; }
+  .pages { width: 120px; }
+  button, .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel);
+    color: var(--text); font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; white-space: nowrap;
+  }
+  button.primary, .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .small { padding: 6px 10px; font-size: 13px; }
+  .check { display: flex; gap: 8px; align-items: flex-start; margin-top: 12px; }
+  .check input { margin-top: 4px; }
+  .check span { font-size: 14px; }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+  .targets { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .card { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14px; }
+  .card .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+  .on { background: var(--pass-bg); color: var(--pass); }
+  .off { background: var(--na-bg); color: var(--na); }
+  .kind { background: var(--soft); color: var(--accent); }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 13px; }
+  .cmd { display: flex; gap: 6px; align-items: center; background: var(--code); border-radius: 6px; padding: 6px 8px; }
+  .cmd code { flex: 1; overflow-x: auto; white-space: nowrap; }
+  .bar { height: 10px; background: var(--code); border-radius: 999px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+  ol.log { margin: 12px 0 0; padding-left: 32px; color: var(--muted); font-size: 14px; max-height: 260px; overflow: auto; }
+  ol.log li.cur { color: var(--text); font-weight: 600; }
+  .scorebox { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+  .score { font-size: 44px; font-weight: 800; line-height: 1; }
+  .grade { font-size: 22px; font-weight: 800; padding: 6px 14px; border-radius: 8px; background: var(--soft); color: var(--accent); }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 18px 0 12px; flex-wrap: wrap; }
+  .tab { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 8px 12px; color: var(--muted); }
+  .tab.active { color: var(--text); border-bottom-color: var(--accent); }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  .st { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+  .st-PASS { background: var(--pass-bg); color: var(--pass); }
+  .st-FAIL { background: var(--fail-bg); color: var(--fail); }
+  .st-WARN { background: var(--warn-bg); color: var(--warn); }
+  .st-MANUAL { background: var(--manual-bg); color: var(--manual); }
+  .st-NA { background: var(--na-bg); color: var(--na); }
+  .st-NOT_TESTED { background: var(--nt-bg); color: var(--nt); }
+  .sev-blocker, .sev-critical { color: var(--fail); font-weight: 700; }
+  .sev-major { color: var(--warn); font-weight: 700; }
+  .sev-minor { color: var(--muted); font-weight: 600; }
+  .note { background: var(--soft); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  .err { background: var(--fail-bg); color: var(--fail); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+  .hidden { display: none !important; }
+  a { color: var(--accent); }
+  .url { word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Web Security Posture Analyzer</h1>
+    <p>Adresi yapıştır, taramayı başlat, raporu al. Bu sayfa yalnızca kendi bilgisayarında çalışır.</p>
+  </header>
+
+  <section>
+    <h2>Yeni tarama</h2>
+    <form id="scanForm" autocomplete="off">
+      <div class="row">
+        <div class="grow">
+          <label for="url">Site adresi</label>
+          <input type="text" id="url" placeholder="https://www.python.org" required>
+        </div>
+        <div class="pages">
+          <label for="maxPages">En fazla sayfa</label>
+          <input type="number" id="maxPages" min="1" max="40" value="8">
+        </div>
+        <button type="submit" class="primary" id="scanBtn">Taramayı başlat</button>
+      </div>
+      <div class="check">
+        <input type="checkbox" id="authorized" disabled>
+        <span id="authLabel"><strong>Aktif test:</strong> Bu hedefi test etmeye yetkiliyim (yalnızca lab / localhost adreslerinde açılır).</span>
+      </div>
+      <div class="hint" id="modeHint">Gerçek sitelerde yalnızca pasif tarama yapılır: siteye normal bir ziyaretçinin göreceği sayfalar dışında istek gönderilmez.</div>
+      <details id="adv">
+        <summary>Gelişmiş ayarlar (lab hedefleri için)</summary>
+        <div class="grid2">
+          <div><label for="knownUser">Var olduğu bilinen kullanıcı</label><input type="text" id="knownUser" placeholder="alice"></div>
+          <div><label for="loginUrl">Giriş sayfası</label><input type="text" id="loginUrl" placeholder="http://localhost:3000/#/login"></div>
+          <div><label for="registerUrl">Kayıt sayfası</label><input type="text" id="registerUrl"></div>
+          <div><label for="cookie">Oturum çerezi (DVWA için)</label><input type="text" id="cookie" placeholder="PHPSESSID=...; security=low"></div>
+        </div>
+        <div class="check"><input type="checkbox" id="ignoreRobots"><span>robots.txt'yi yok say (yalnızca aktif testte, DVWA için gerekli)</span></div>
+      </details>
+    </form>
+  </section>
+
+  <section id="progressSec" class="hidden">
+    <h2 id="progressTitle">Tarama sürüyor</h2>
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="hint" id="progressPct">0%</div>
+    <ol class="log" id="log"></ol>
+  </section>
+
+  <section id="resultSec" class="hidden">
+    <div class="scorebox">
+      <div><div class="score" id="score">–</div><div class="hint">/ 100</div></div>
+      <div class="grade" id="grade">–</div>
+      <div style="flex:1;min-width:220px">
+        <div class="url mono" id="resTarget"></div>
+        <div class="hint" id="resScope"></div>
+        <div class="stats" id="resStats" style="margin-top:8px"></div>
+      </div>
+      <div class="actions" style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn primary" id="openHtml" target="_blank" rel="noopener">Raporu aç</a>
+        <a class="btn" id="openPdf" target="_blank" rel="noopener">PDF</a>
+      </div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="checklist">Yapılan testler (kontrol listesi)</button>
+      <button class="tab" data-tab="findings">Bulgular</button>
+      <button class="tab" data-tab="audit">Aktif istekler</button>
+      <button class="tab" data-tab="pages">Taranan sayfalar</button>
+    </div>
+    <div class="tabpanel" id="tab-checklist"></div>
+    <div class="tabpanel hidden" id="tab-findings"></div>
+    <div class="tabpanel hidden" id="tab-audit"></div>
+    <div class="tabpanel hidden" id="tab-pages"></div>
+  </section>
+
+  <section>
+    <h2>Test ortamları</h2>
+    <p class="hint" style="margin-top:-6px">"Misafir olarak aç" sitenin normal ziyaretçi görünümünü yeni sekmede açar. "Tara" formu bu hedef için doldurur.</p>
+    <div class="targets" id="targets"><div class="hint">Yükleniyor…</div></div>
+  </section>
+
+  <section>
+    <h2>Raporlar</h2>
+    <div id="reports" class="tablewrap"><div class="hint">Yükleniyor…</div></div>
+  </section>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const STATUS_TR = { PASS: "GEÇTİ", FAIL: "BAŞARISIZ", WARN: "UYARI", MANUAL: "MANUEL", "N/A": "UYGULANAMAZ", NOT_TESTED: "TEST EDİLMEDİ" };
+const SEV_TR = { blocker: "Engelleyici", critical: "Kritik", major: "Önemli", minor: "Küçük" };
+let targetsCache = [];
+let followingId = null;
+
+function isLocal(raw) {
+  try {
+    const u = new URL(/^https?:\/\//i.test(raw.trim()) ? raw.trim() : "https://" + raw.trim());
+    return ["localhost", "127.0.0.1", "::1"].includes(u.hostname) || u.hostname.endsWith(".local") || u.hostname.endsWith(".test");
+  } catch { return false; }
+}
+
+function syncMode() {
+  const local = isLocal($("url").value);
+  $("authorized").disabled = !local;
+  if (!local) $("authorized").checked = false;
+  $("modeHint").textContent = local
+    ? ($("authorized").checked
+        ? "Aktif test açık: SQLi/XSS işaretçileri, hassas dosya denemeleri ve giriş denemesi sınırı testi yapılır. Her istek 'Aktif istekler' sekmesinde listelenir."
+        : "Yerel hedef. Aktif testleri çalıştırmak için kutuyu işaretle.")
+    : "Gerçek sitelerde yalnızca pasif tarama yapılır: siteye normal bir ziyaretçinin göreceği sayfalar dışında istek gönderilmez.";
+}
+$("url").addEventListener("input", syncMode);
+$("authorized").addEventListener("change", syncMode);
+
+function fillFrom(t) {
+  $("url").value = t.url;
+  $("maxPages").value = t.options.maxPages ?? 8;
+  $("knownUser").value = t.options.knownUser ?? "";
+  $("loginUrl").value = t.options.loginUrl ?? "";
+  $("registerUrl").value = t.options.registerUrl ?? "";
+  $("cookie").value = "";
+  $("ignoreRobots").checked = Boolean(t.options.ignoreRobots);
+  syncMode();
+  $("authorized").checked = t.active && !$("authorized").disabled;
+  syncMode();
+  if (t.options.needsCookie) {
+    $("adv").open = true;
+    $("cookie").focus();
+  }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function loadTargets() {
+  const r = await fetch("/api/targets").then((x) => x.json());
+  targetsCache = r.targets;
+  $("targets").innerHTML = r.targets.map((t, i) => `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+        <h3 style="margin:0">${esc(t.name)}</h3>
+        <span class="badge ${t.kind === "real" ? "kind" : t.online ? "on" : "off"}">${t.kind === "real" ? "Gerçek site · pasif" : t.online ? "Çalışıyor" : "Kapalı"}</span>
+      </div>
+      <div class="mono url">${esc(t.url)}</div>
+      <p>${esc(t.description)}</p>
+      ${t.guestNote ? `<p>${esc(t.guestNote)}</p>` : ""}
+      ${!t.online && t.howToStart ? `<div class="cmd"><code>${esc(t.howToStart)}</code><button class="small" data-copy="${esc(t.howToStart)}">Kopyala</button></div><p>Docker Desktop açıkken bu komutu bir kez çalıştır, sonra sayfayı yenile.</p>` : ""}
+      <div class="actions">
+        <a class="btn small" href="${esc(t.guestUrl)}" target="_blank" rel="noopener">Misafir olarak aç</a>
+        <button class="small primary" data-fill="${i}" ${t.online ? "" : "disabled"}>Tara</button>
+      </div>
+    </div>`).join("");
+  document.querySelectorAll("[data-fill]").forEach((b) => b.addEventListener("click", () => fillFrom(targetsCache[Number(b.dataset.fill)])));
+  document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Kopyalandı"; } catch { b.textContent = "Elle kopyala"; }
+  }));
+  if (r.running && r.running.id !== followingId) follow(r.running.id, r.running.url);
+}
+
+function reportRows(list, empty) {
+  if (!list.length) return `<div class="hint">${empty}</div>`;
+  return `<table><thead><tr><th>Hedef</th><th>Mod</th><th>Skor</th><th>Tarih</th><th></th></tr></thead><tbody>${list.map((r) => `
+    <tr><td class="mono url">${esc(r.target)}</td><td>${r.mode === "active" ? "Aktif" : "Pasif"}</td>
+    <td><strong>${esc(r.score)}</strong> (${esc(r.grade)})</td>
+    <td>${esc(new Date(r.scannedAt).toLocaleString("tr-TR"))}</td>
+    <td style="white-space:nowrap"><a href="/${esc(r.dir)}/guvenlik-raporu.html" target="_blank" rel="noopener">Rapor</a>${r.hasPdf ? ` · <a href="/${esc(r.dir)}/guvenlik-raporu.pdf" target="_blank" rel="noopener">PDF</a>` : ""}</td></tr>`).join("")}</tbody></table>`;
+}
+
+async function loadReports() {
+  const r = await fetch("/api/reports").then((x) => x.json());
+  $("reports").innerHTML = `<h3>Senin taramaların</h3>${reportRows(r.reports, "Henüz tarama yok.")}
+    <h3 style="margin-top:18px">Hazır örnek raporlar (test-sonuclari)</h3>${reportRows(r.examples, "Örnek rapor bulunamadı.")}`;
+}
+
+$("scanForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const body = {
+    url: $("url").value,
+    maxPages: Number($("maxPages").value) || 8,
+    authorized: $("authorized").checked,
+    knownUser: $("knownUser").value.trim(),
+    loginUrl: $("loginUrl").value.trim(),
+    registerUrl: $("registerUrl").value.trim(),
+    cookie: $("cookie").value.trim(),
+    ignoreRobots: $("ignoreRobots").checked,
+  };
+  const res = await fetch("/api/scan", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok) { showError(data.error || "Tarama başlatılamadı"); return; }
+  follow(data.id, data.url);
+});
+
+function showError(msg) {
+  $("progressSec").classList.remove("hidden");
+  $("progressTitle").textContent = "Tarama başarısız";
+  $("log").innerHTML = `<li class="err">${esc(msg)}</li>`;
+}
+
+function follow(id, url) {
+  followingId = id;
+  $("scanBtn").disabled = true;
+  $("resultSec").classList.add("hidden");
+  $("progressSec").classList.remove("hidden");
+  $("progressTitle").textContent = "Taranıyor: " + url;
+  $("log").innerHTML = "";
+  $("barFill").style.width = "0%";
+  const started = Date.now();
+  const es = new EventSource(`/api/scan/${id}/events`);
+  es.addEventListener("progress", (m) => {
+    const ev = JSON.parse(m.data);
+    $("barFill").style.width = ev.percent + "%";
+    $("progressPct").textContent = `${ev.percent}% · ${Math.round((Date.now() - started) / 1000)} sn`;
+    const items = [...$("log").children];
+    const last = items[items.length - 1];
+    if (last && last.dataset.stage === ev.stage) return;
+    items.forEach((li) => li.classList.remove("cur"));
+    const li = document.createElement("li");
+    li.dataset.stage = ev.stage;
+    li.className = "cur";
+    li.textContent = ev.stage;
+    $("log").appendChild(li);
+    $("log").scrollTop = $("log").scrollHeight;
+  });
+  es.addEventListener("done", (m) => {
+    es.close();
+    $("scanBtn").disabled = false;
+    $("progressTitle").textContent = "Tamamlandı: " + url;
+    [...$("log").children].forEach((li) => li.classList.remove("cur"));
+    showResult(JSON.parse(m.data), url);
+    loadReports();
+  });
+  es.addEventListener("fail", (m) => {
+    es.close();
+    $("scanBtn").disabled = false;
+    showError(JSON.parse(m.data).error);
+  });
+  es.onerror = () => { /* tarayıcı otomatik yeniden bağlanır */ };
+}
+
+function showResult(r, url) {
+  $("resultSec").classList.remove("hidden");
+  $("score").textContent = r.score;
+  $("grade").textContent = r.grade;
+  $("resTarget").textContent = url;
+  $("resScope").textContent = `${r.scope.allowed ? "Aktif test yapıldı" : "Pasif tarama"} · ${r.pagesScanned.length} sayfa · ${Math.round(r.durationMs / 1000)} sn · ${r.scope.reason}`;
+  const s = r.checklistStats;
+  $("resStats").innerHTML = ["PASS", "FAIL", "WARN", "MANUAL", "N/A", "NOT_TESTED"].filter((k) => s[k])
+    .map((k) => `<span class="st st-${k === "N/A" ? "NA" : k}">${STATUS_TR[k]} ${s[k]}</span>`).join(" ");
+  $("openHtml").href = r.reportHtml;
+  $("openPdf").href = r.reportPdf;
+
+  $("tab-checklist").innerHTML = `<div class="tablewrap"><table><thead><tr><th>Kod</th><th>Kontrol</th><th>OWASP</th><th>Tür</th><th>Sonuç</th><th>Kanıt (kural)</th></tr></thead><tbody>${
+    r.checklist.map((c) => `<tr><td class="mono">${esc(c.id)}</td><td>${esc(c.title)}</td><td>${esc(c.owasp)}</td><td>${esc(c.mode)}</td>
+      <td><span class="st st-${c.status === "N/A" ? "NA" : c.status}">${STATUS_TR[c.status] ?? c.status}</span></td>
+      <td class="mono">${esc(c.evidenceRules.join(", "))}</td></tr>`).join("")}</tbody></table></div>`;
+
+  $("tab-findings").innerHTML = r.findings.length ? `<div class="tablewrap"><table><thead><tr><th>Önem</th><th>Bulgu</th><th>OWASP / CWE</th><th>Sayfa</th></tr></thead><tbody>${
+    r.findings.map((f) => `<tr><td class="sev-${esc(f.severity)}">${SEV_TR[f.severity] ?? f.severity}</td><td>${esc(f.title)}<div class="hint mono">${esc(f.rule)}${f.confidence < 0.6 ? " · düşük güven" : ""}</div></td>
+      <td>${esc((f.owasp || "").split(" ")[0])}${f.cwe ? " · " + esc(f.cwe) : ""}</td><td>${f.pages}</td></tr>`).join("")}</tbody></table></div>` : `<div class="note">Bulgu yok.</div>`;
+
+  $("tab-audit").innerHTML = r.audit.length ? `<p class="hint">Aktif testlerde hedefe gönderilen her istek (${r.audit.length} istek):</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Test</th><th>Amaç</th><th>İstek</th><th>Yanıt</th></tr></thead><tbody>${
+    r.audit.map((a, i) => `<tr><td>${i + 1}</td><td class="mono">${esc(a.check)}</td><td>${esc(a.purpose)}</td><td class="mono url">${esc(a.method)} ${esc(a.url)}</td><td>${esc(a.status ?? "–")}</td></tr>`).join("")}</tbody></table></div>`
+    : `<div class="note">Bu taramada aktif istek gönderilmedi (pasif mod). Sadece normal sayfa ziyaretleri yapıldı.</div>`;
+
+  $("tab-pages").innerHTML = `<ol>${r.pagesScanned.map((p) => `<li class="mono url">${esc(p)}</li>`).join("")}</ol>`;
+  $("resultSec").scrollIntoView({ behavior: "smooth" });
+}
+
+document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === t));
+  document.querySelectorAll(".tabpanel").forEach((p) => p.classList.toggle("hidden", p.id !== "tab-" + t.dataset.tab));
+}));
+
+syncMode();
+loadTargets();
+loadReports();
+setInterval(loadTargets, 15000);
+</script>
+</body>
+</html>

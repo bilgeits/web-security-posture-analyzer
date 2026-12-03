@@ -23,7 +23,28 @@ URL → crawler (Playwright) → pasif kontroller ──┐
                       HTML + PDF rapor · JSON · kontrol-listesi.csv · bildirim e-postası
 ```
 
-## Hızlı başlangıç
+## Arayüz ile kullanım (önerilen)
+
+Windows'ta proje klasöründeki **`arayuz-baslat.bat`** dosyasına çift tıklayın
+(ilk açılışta paketleri kendisi kurar) ya da terminalde:
+
+```bash
+npm run arayuz               # http://localhost:4500 tarayıcıda açılır
+```
+
+- Site adresini yapıştırıp **Taramayı başlat**: ilerleme canlı görünür, bitince
+  skor, 28 satırlık kontrol listesi, bulgular ve (aktif modda) hedefe gönderilen
+  her istek sekmelerde listelenir; **Raporu aç / PDF** ile rapor açılır.
+- Zayıf lab (:4401) ve sağlam lab (:4402) arayüzle birlikte otomatik başlar.
+  Juice Shop (:3000) ve DVWA (:8080) Docker ile çalıştırılır; arayüz açık olup
+  olmadıklarını ve başlatma komutunu gösterir.
+- "Misafir olarak aç" her test ortamını normal ziyaretçi görünümünde açar.
+- Aktif test kutusu yalnızca localhost/lab adreslerinde açılır; sunucu tarafında
+  da aynı kapsam kuralı uygulanır (gerçek sitede kutu işaretlense bile 0 aktif istek).
+- Raporlar `./raporlar/<hedef>-<tarih>/` altına yazılır ve arayüzde listelenir.
+  Windows'ta Git ile gelen OpenSSL otomatik bulunur (sağlam lab HTTPS için).
+
+## Hızlı başlangıç (komut satırı)
 
 ```bash
 npm install && npx playwright install chromium
@@ -83,6 +104,19 @@ Ayrıntılı kontrol listesi: [docs/guvenlik-kontrol-listesi.md](docs/guvenlik-k
 | OWASP Juice Shop | pasif | 66 (C) | 12 / 3 / 1 |
 | OWASP Juice Shop | aktif | 49 (D) | 12 / 7 / 2 |
 | DVWA (oturumlu, security=low) | aktif | 33 (F) | 5 / 11 / 7 |
+
+**Gerçek siteler (yalnızca pasif, `--authorized` yok):**
+
+| Site | Skor | Geçti / Başarısız / Uyarı |
+|---|---|---|
+| www.mozilla.org | 94 (A) | 12 / 0 / 4 |
+| www.bbc.com | 92 (A) | 12 / 1 / 2 |
+| www.amazon.com.tr | 91 (A) | 13 / 0 / 4 |
+| tr.wikipedia.org | 89 (B) | 17 / 1 / 3 |
+| www.turkiye.gov.tr | 85 (B) | 13 / 2 / 3 |
+| www.itu.edu.tr | 80 (B) | 10 / 2 / 4 |
+| www.ntv.com.tr | 80 (B) | 12 / 3 / 3 |
+| www.python.org | 76 (B) | 14 / 3 / 4 |
 
 Ayrıntılar, yakalanan/kaçırılan zafiyetler ve yeniden üretme adımları:
 [docs/test-sonuclari.md](docs/test-sonuclari.md) ·
