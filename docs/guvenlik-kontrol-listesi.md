@@ -1,16 +1,17 @@
 # Güvenlik Kontrol Listesi
 
 Aracın değerlendirdiği 28 kontrol. Kaynak: `src/security/controls.ts`
-(kurallar) ve `src/security/remediation.ts` (düzeltme + OWASP/CWE eşlemesi).
+(kurallar) ve `src/security/remediation.ts` (düzeltme + OWASP/CWE/CVSS eşlemesi).
+OWASP kodları güncel **OWASP Top 10:2025** sürümüne göredir (her satırın 2021 karşılığı raporda ayrı sütunda gösterilir).
 
-**Durumlar:** GEÇTİ (PASS) · BAŞARISIZ (FAIL: engelleyici/kritik/önemli ve güven ≥ %60) ·
-UYARI (WARN: yalnızca küçük veya düşük güvenli bulgu) · MANUEL · UYGULANAMAZ (N/A: hedefte ilgili
+**Durumlar:** GEÇTİ (PASS) · BAŞARISIZ (FAIL: CVSS ≥ 4,0, yani Orta/Yüksek/Kritik ve güven ≥ %60) ·
+UYARI (WARN: yalnızca Düşük (CVSS < 4,0) veya düşük güvenli bulgu) · MANUEL · UYGULANAMAZ (N/A: hedefte ilgili
 yüzey yok, ör. HTTP sitede HSTS) · TEST EDİLMEDİ (kategori çalışmadı veya aktif mod kapalı).
 
 **Mod:** *pasif* = normal ziyaretçinin gördüğü veriler okunur · *aktif* = yalnızca yetkili hedefte,
 bütçeli ve denetim kayıtlı istekler.
 
-## HTTPS / TLS — OWASP A02 Kriptografik Hatalar
+## HTTPS / TLS — OWASP A04:2025 Kriptografik Hatalar (TLS-02: A07, TLS-05: A06)
 
 | ID | Kontrol | Mod | Yöntem | Başarısız sayılan kurallar |
 |---|---|---|---|---|
@@ -20,7 +21,7 @@ bütçeli ve denetim kayıtlı istekler.
 | TLS-04 | HSTS etkin ve yeterli süreli | pasif | `Strict-Transport-Security` var mı, `max-age ≥ 15552000` | `missing_hsts`, `weak_hsts` |
 | TLS-05 | Karışık içerik yok | pasif | HTTPS sayfada `http://` script/stil/iframe/form hedefi | `mixed_content` |
 
-## Güvenlik başlıkları — OWASP A05 Güvenlik Yanlış Yapılandırması
+## Güvenlik başlıkları — OWASP A06:2025 Güvensiz Tasarım (CWE-693 koruma mekanizması eksikliği) ve A02:2025 Güvenlik Yanlış Yapılandırması
 
 | ID | Kontrol | Mod | Yöntem | Kurallar |
 |---|---|---|---|---|
@@ -31,7 +32,7 @@ bütçeli ve denetim kayıtlı istekler.
 | HDR-05 | Sürüm bilgisi gizli | pasif | `Server`, `X-Powered-By`, `X-AspNet-Version`; varsayılan hata sayfası imzası | `version_disclosure`, `default_error_page_version` |
 | HDR-06 | CORS politikası kısıtlı | aktif (+pasif) | Ana sayfa ve API uç noktalarına `Origin: https://wqa-cors-probe.invalid` → yansıtılıyor mu, `credentials: true` var mı | `cors_origin_reflected`, `cors_wildcard_with_credentials`, `cors_wildcard` |
 
-## Çerezler — OWASP A05 / A01
+## Çerezler — OWASP A02:2025 / A01:2025
 
 | ID | Kontrol | Mod | Yöntem | Kurallar |
 |---|---|---|---|---|
@@ -39,7 +40,7 @@ bütçeli ve denetim kayıtlı istekler.
 | CK-02 | Oturum çerezlerinde HttpOnly | pasif | Ad desenine göre oturum çerezi (`sess`, `sid`, `token`, `PHPSESSID`, `JSESSIONID`…) | `cookie_missing_httponly` |
 | CK-03 | SameSite özniteliği | pasif | `SameSite` var mı | `cookie_missing_samesite` |
 
-## Kimlik doğrulama — OWASP A07 Tanımlama ve Kimlik Doğrulama Hataları
+## Kimlik doğrulama — OWASP A07:2025 Kimlik Doğrulama Hataları
 
 | ID | Kontrol | Mod | Yöntem | Kurallar |
 |---|---|---|---|---|
@@ -49,7 +50,7 @@ bütçeli ve denetim kayıtlı istekler.
 | AUTH-04 | Genel giriş hata mesajı | aktif | İlk denemenin mesajı “kullanıcı bulunamadı / parola yanlış” deseni içeriyor mu; `--known-user` verilirse var olan kullanıcı + yanlış parola yanıtı ile mesaj ve durum kodu karşılaştırılır | `login_error_reveals_account`, `user_enumeration_login` |
 | AUTH-05 | Kimlik bilgileri güvenli taşınıyor | pasif | Parola formu `method=get` mi, `action` HTTP mi | `password_form_uses_get`, `credentials_over_http` |
 
-## Hata yönetimi — OWASP A05 (CWE-209)
+## Hata yönetimi — OWASP A10:2025 İstisnai Durumların Yanlış Ele Alınması (CWE-209)
 
 | ID | Kontrol | Mod | Yöntem | Kurallar |
 |---|---|---|---|---|
@@ -57,14 +58,14 @@ bütçeli ve denetim kayıtlı istekler.
 
 ## Seçili OWASP Top 10 zayıflıkları
 
-| ID | Kontrol | OWASP | Mod | Yöntem | Kurallar |
+| ID | Kontrol | OWASP 2025 | Mod | Yöntem | Kurallar |
 |---|---|---|---|---|---|
-| OWA-01 | SQL enjeksiyonu (hata tabanlı) yok | A03 | aktif | GET parametresine `'`, `')`, `"'`, `"` eklenir; temel yanıtta olmayan veritabanı hata imzası aranır | `sql_injection_error_based`, `input_causes_server_error` |
-| OWA-02 | Yansıyan XSS yok | A03 | aktif | Parametreye zararsız `wqaXXXX"<wqaXXXX>` konur; HTML yanıtta `<wqaXXXX>` kaçışsız dönüyor mu | `reflected_xss` |
+| OWA-01 | SQL enjeksiyonu (hata tabanlı) yok | A05 | aktif | GET parametresine `'`, `')`, `"'`, `"` eklenir; temel yanıtta olmayan veritabanı hata imzası aranır | `sql_injection_error_based`, `input_causes_server_error` |
+| OWA-02 | Yansıyan XSS yok | A05 | aktif | Parametreye zararsız `wqaXXXX"<wqaXXXX>` konur; HTML yanıtta `<wqaXXXX>` kaçışsız dönüyor mu | `reflected_xss` |
 | OWA-03 | Açık yönlendirme yok | A01 | aktif | `redirect/next/url/to/return…` parametrelerine `https://wqa-redirect.invalid/` → `Location` dış alana gidiyor mu | `open_redirect` |
-| OWA-04 | Hassas dosya/dizin açıkta değil | A05 | aktif (+pasif) | `/.env`, `/.git/HEAD`, `/backup.zip`, `/phpinfo.php`, `/server-status`, `/actuator/env`, `/ftp/`, `/uploads/`, `/backup/` — içerik imzasıyla doğrulanır (SPA'nın her yola 200 dönmesi yanlış pozitif üretmez) | `exposed_env_file`, `exposed_git_dir`, `exposed_backup`, `exposed_phpinfo`, `exposed_server_status`, `exposed_actuator`, `directory_listing` |
-| OWA-05 | Kaynak kodda sır yok | A02 | pasif | AWS/Google/Stripe/Slack anahtarı, PEM özel anahtar desenleri (raporda maskelenir); hassas HTML yorumları | `exposed_secret`, `developer_comments_in_source` |
-| OWA-06 | Bilinen açıklı kütüphane yok | A06 | pasif | Tarayıcıda `jQuery.fn.jquery`, `angular.version`, Bootstrap, Lodash sürümü + script adındaki sürüm | `vulnerable_js_library` |
+| OWA-04 | Hassas dosya/dizin açıkta değil | A01 | aktif (+pasif) | `/.env`, `/.git/HEAD`, `/backup.zip`, `/phpinfo.php`, `/server-status`, `/actuator/env`, `/ftp/`, `/uploads/`, `/backup/` — içerik imzasıyla doğrulanır (SPA'nın her yola 200 dönmesi yanlış pozitif üretmez) | `exposed_env_file`, `exposed_git_dir`, `exposed_backup`, `exposed_phpinfo`, `exposed_server_status`, `exposed_actuator`, `directory_listing` |
+| OWA-05 | Kaynak kodda sır yok | A07 | pasif | AWS/Google/Stripe/Slack anahtarı, PEM özel anahtar desenleri (raporda maskelenir); hassas HTML yorumları | `exposed_secret`, `developer_comments_in_source` |
+| OWA-06 | Bilinen açıklı kütüphane yok | A03 | pasif | Tarayıcıda `jQuery.fn.jquery`, `angular.version`, Bootstrap, Lodash sürümü + script adındaki sürüm; sürüm OSV.dev API'sinde sorgulanır, CVE kimlikleri ve CVSS puanı kayıttan alınır | `vulnerable_js_library` |
 | OWA-07 | Üçüncü taraf script bütünlüğü | A08 | pasif | Farklı kökenli `<script src>` için `integrity` özniteliği | `third_party_script_without_sri` |
 | OWA-08 | Formlarda CSRF koruması | A01 | pasif | POST formlarında `csrf/xsrf/token/authenticity` adlı gizli alan | `form_without_csrf_token` (güven %60) |
 

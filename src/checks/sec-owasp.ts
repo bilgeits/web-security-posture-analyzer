@@ -4,14 +4,19 @@ import { findingFactory, sample, truncate } from "./helpers.js";
 import { errorSignatures } from "./sec-errors.js";
 import { findExposedSecrets } from "./security.js";
 import { UNSAFE_LINK } from "../crawler/index.js";
+import { cvss3BaseScore, ratingOf } from "../security/cvss.js";
+import { KB } from "../security/remediation.js";
+import { lookupOsv, worstScore } from "../security/osv.js";
 
 /**
- * Seçili OWASP Top 10 (2021) zayıflıkları.
+ * Seçili OWASP Top 10:2025 zayıflıkları (https://owasp.org/Top10/2025/).
+ * Kuralların kategori ve CVSS eşlemesi: src/security/remediation.ts
  *
  *  PASİF:
  *   A02  Kaynak kodda sızmış anahtar
  *   A05  Dizin listeleme, geliştirici yorumları
- *   A06  Eski/zafiyetli istemci kütüphaneleri (jQuery, AngularJS, Bootstrap, Lodash)
+ *   A03  Tedarik zinciri: zafiyetli istemci kütüphaneleri (jQuery, AngularJS, Bootstrap,
+ *        Lodash). Açıklar ve CVSS puanları OSV.dev'den canlı alınır.
  *   A08  Üçüncü taraf script'lerde SRI (integrity) eksikliği
  *   A01  POST formlarında CSRF token eksikliği
  *  AKTİF (yalnızca yetkili hedef, bütçeli):
@@ -66,10 +71,8 @@ export const owaspPageCheck: PageCheck = {
       out.push(add("third_party_script_without_sri", "minor", { scripts: sample(missingSri, 5), note: "Üçüncü taraf script'te Subresource Integrity yok — CDN ele geçirilirse kod değiştirilebilir" }));
     }
 
-    const vulnerable = outdatedLibraries(ctx.libraries, $("script[src]").map((_, el) => $(el).attr("src") ?? "").get());
-    for (const v of vulnerable) {
-      out.push(add("vulnerable_js_library", v.severity, { library: v.name, version: v.version, reason: v.reason }));
-    }
+    const scriptSrcs = $("script[src]").map((_, el) => $(el).attr("src") ?? "").get();
+    out.push(...(await libraryFindings(ctx.url, ctx.libraries, scriptSrcs)));
 
     const csrfLess = $("form")
       .filter((_, el) => ($(el).attr("method") ?? "get").toLowerCase() === "post")
@@ -265,10 +268,8 @@ function cmp(a: string, b: string): number {
   return 0;
 }
 
-export function outdatedLibraries(
-  detected: Array<{ name: string; version: string }>,
-  scriptSrcs: string[],
-): Array<{ name: string; version: string; severity: Severity; reason: string }> {
+/** Sayfada bulunan kütüphane adı → sürüm (çalışma anında okunan sürüm öncelikli). */
+export function detectLibraries(detected: Array<{ name: string; version: string }>, scriptSrcs: string[]): Map<string, string> {
   const libs = new Map<string, string>();
   for (const d of detected) libs.set(d.name, d.version);
   for (const src of scriptSrcs) {
@@ -277,6 +278,66 @@ export function outdatedLibraries(
     const b = /bootstrap[-.@/]?(\d+\.\d+\.\d+)/i.exec(src);
     if (b && !libs.has("bootstrap")) libs.set("bootstrap", b[1]!);
   }
+  return libs;
+}
+
+/**
+ * A03:2025 bulguları. Her kütüphane için önce OSV.dev sorgulanır:
+ *  - OSV açık döndürürse: bulgu, tüm CVE/GHSA kimlikleri ve en yüksek CVSS ile.
+ *  - OSV "açık yok" derse: bulgu yok.
+ *  - OSV'ye ulaşılamazsa: aşağıdaki yerel yedek liste (outdatedLibraries).
+ */
+async function libraryFindings(
+  pageUrl: string,
+  detected: Array<{ name: string; version: string }>,
+  scriptSrcs: string[],
+): Promise<Finding[]> {
+  const add = findingFactory("owasp", pageUrl);
+  const out: Finding[] = [];
+  const libs = detectLibraries(detected, scriptSrcs);
+  const fallback = new Map(outdatedLibraries(detected, scriptSrcs).map((v) => [v.name, v]));
+
+  for (const [name, version] of libs) {
+    const osv = await lookupOsv(name, version);
+    if (osv) {
+      if (osv.vulns.length === 0) continue;
+      const w = worstScore(osv);
+      const cves = [...new Set(osv.vulns.flatMap((v) => v.cves))].sort();
+      const f = add("vulnerable_js_library", "major", {
+        library: name,
+        version,
+        source: "OSV.dev (GitHub Advisory Database)",
+        vulnerabilityCount: osv.vulns.length,
+        cves,
+        worst: { id: osv.worst?.id, cves: osv.worst?.cves, cvss: w.score, vector: w.vector, summary: osv.worst?.summary },
+        advisories: osv.vulns.slice(0, 10).map((v) => ({ id: v.id, cves: v.cves, cvss: v.cvss?.score ?? null, summary: v.summary, url: v.url })),
+      });
+      f.cvss = {
+        score: w.score,
+        vector: w.vector,
+        rating: ratingOf(w.score),
+        source: "osv",
+        ids: [osv.worst?.id, ...(osv.worst?.cves ?? [])].filter((x): x is string => !!x),
+      };
+      out.push(f);
+      continue;
+    }
+    const fb = fallback.get(name);
+    if (!fb) continue;
+    const kb = KB.vulnerable_js_library ? cvss3BaseScore(KB.vulnerable_js_library.cvss) : null;
+    const f = add("vulnerable_js_library", fb.severity, { library: name, version, reason: fb.reason, source: "yerel yedek liste (OSV'ye ulaşılamadı)" });
+    if (kb) f.cvss = { score: kb.score, vector: kb.vector, rating: kb.rating, source: "yerel-liste", ids: fb.reason.match(/CVE-\d{4}-\d+/g) ?? [] };
+    out.push(f);
+  }
+  return out;
+}
+
+/** Yerel yedek liste: yalnızca OSV.dev'e ulaşılamadığında kullanılır. */
+export function outdatedLibraries(
+  detected: Array<{ name: string; version: string }>,
+  scriptSrcs: string[],
+): Array<{ name: string; version: string; severity: Severity; reason: string }> {
+  const libs = detectLibraries(detected, scriptSrcs);
   const out: Array<{ name: string; version: string; severity: Severity; reason: string }> = [];
   for (const [name, version] of libs) {
     if (name === "jquery" && cmp(version, "3.5.0") < 0) out.push({ name, version, severity: "major", reason: "jQuery < 3.5.0: XSS açıkları (CVE-2020-11022, CVE-2020-11023)" });

@@ -7,7 +7,7 @@ import { findingFactory, sample, truncate } from "./helpers.js";
 import { errorSignatures } from "./sec-errors.js";
 
 /**
- * Kimlik doğrulama kontrolleri — OWASP A07:2021 Tanımlama ve Kimlik
+ * Kimlik doğrulama kontrolleri — OWASP A07:2025 Tanımlama ve Kimlik
  * Doğrulama Hataları.
  *
  *  PASİF  : giriş/kayıt formu keşfi, MFA izleri, istemci tarafı parola kuralları

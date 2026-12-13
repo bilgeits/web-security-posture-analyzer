@@ -1,0 +1,609 @@
+{
+  "target": "https://tr.wikipedia.org",
+  "scannedAt": "2026-12-09T12:08:52.194Z",
+  "mode": "passive",
+  "scope": {
+    "allowed": false,
+    "reason": "Pasif mod: aktif testler için açık yetki beyanı verilmedi."
+  },
+  "score": {
+    "score": 84,
+    "grade": "B",
+    "categoryScores": {
+      "tls": 100,
+      "headers": 78,
+      "cookies": 93,
+      "auth": 100,
+      "errors": 100,
+      "owasp": 100,
+      "links": 100,
+      "forms": 100,
+      "mobile": 100,
+      "seo": 100,
+      "perf": 100,
+      "spelling": 100,
+      "a11y": 100,
+      "security": 100,
+      "content": 100,
+      "legal": 100,
+      "analytics": 100,
+      "launch": 100,
+      "cms": 100,
+      "visual": 100
+    },
+    "counts": {
+      "blocker": 0,
+      "critical": 0,
+      "major": 2,
+      "minor": 2,
+      "info": 0
+    }
+  },
+  "checklist": [
+    {
+      "id": "TLS-01",
+      "title": "Uygulama yalnızca HTTPS üzerinden sunuluyor",
+      "owasp": "A04",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-02",
+      "title": "Geçerli ve güvenilir TLS sertifikası",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-03",
+      "title": "Yalnızca TLS 1.2+ protokolleri",
+      "owasp": "A04",
+      "mode": "pasif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-04",
+      "title": "HSTS etkin ve yeterli süreli",
+      "owasp": "A04",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-05",
+      "title": "Karışık içerik (mixed content) yok",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "HDR-01",
+      "title": "Content-Security-Policy tanımlı ve güçlü",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "weak_csp"
+      ]
+    },
+    {
+      "id": "HDR-02",
+      "title": "Clickjacking koruması (XFO / frame-ancestors)",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "missing_frame_protection"
+      ]
+    },
+    {
+      "id": "HDR-03",
+      "title": "X-Content-Type-Options: nosniff",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "HDR-04",
+      "title": "Referrer-Policy / Permissions-Policy",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "missing_referrer_policy",
+        "missing_permissions_policy"
+      ]
+    },
+    {
+      "id": "HDR-05",
+      "title": "Sunucu/çerçeve sürüm bilgisi gizli",
+      "owasp": "A01",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "HDR-06",
+      "title": "CORS politikası kısıtlı",
+      "owasp": "A02",
+      "mode": "aktif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "CK-01",
+      "title": "Çerezlerde Secure bayrağı",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "CK-02",
+      "title": "Oturum çerezlerinde HttpOnly",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "CK-03",
+      "title": "Çerezlerde SameSite özniteliği",
+      "owasp": "A01",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "cookie_missing_samesite"
+      ]
+    },
+    {
+      "id": "AUTH-01",
+      "title": "Çok faktörlü kimlik doğrulama (MFA) mevcut",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-02",
+      "title": "Parola politikası (min. 8 karakter, yaygın parola engeli)",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-03",
+      "title": "Giriş denemelerinde hız sınırlaması (rate limiting)",
+      "owasp": "A07",
+      "mode": "aktif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-04",
+      "title": "Genel giriş hata mesajı (kullanıcı numaralandırma yok)",
+      "owasp": "A07",
+      "mode": "aktif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-05",
+      "title": "Kimlik bilgileri güvenli taşınıyor (POST + HTTPS)",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "ERR-01",
+      "title": "Hata mesajları genel (stack trace / iç yol yok)",
+      "owasp": "A10",
+      "mode": "aktif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-01",
+      "title": "SQL enjeksiyonu (hata tabanlı) yok",
+      "owasp": "A05",
+      "mode": "aktif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-02",
+      "title": "Yansıyan XSS yok",
+      "owasp": "A05",
+      "mode": "aktif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-03",
+      "title": "Açık yönlendirme yok",
+      "owasp": "A01",
+      "mode": "aktif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-04",
+      "title": "Hassas dosya/dizin açıkta değil, dizin listeleme kapalı",
+      "owasp": "A01",
+      "mode": "aktif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-05",
+      "title": "Kaynak kodda sır/anahtar yok",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-06",
+      "title": "Bilinen açıklı istemci kütüphanesi yok",
+      "owasp": "A03",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-07",
+      "title": "Üçüncü taraf script bütünlüğü (SRI)",
+      "owasp": "A08",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-08",
+      "title": "Formlarda CSRF koruması",
+      "owasp": "A01",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    }
+  ],
+  "groups": [
+    {
+      "key": "headers:missing_frame_protection",
+      "category": "headers",
+      "rule": "missing_frame_protection",
+      "severity": "major",
+      "pages": [
+        "https://tr.wikipedia.org/wiki/Anasayfa"
+      ],
+      "evidence": [
+        {
+          "header": "x-frame-options",
+          "note": "Sayfa başka sitelerde iframe içine gömülebilir (clickjacking)"
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 4.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "missing_frame_protection",
+        "title": "Clickjacking koruması yok",
+        "impact": "Uygulama görünmez bir iframe içine gömülerek kullanıcıya fark ettirmeden tıklama yaptırılabilir (ör. ayar değiştirme).",
+        "fix": "X-Frame-Options: DENY ya da CSP frame-ancestors 'none' ekleyin.",
+        "codeSnippet": "add_header X-Frame-Options \"DENY\" always;",
+        "effort": "dusuk",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A06:2025 Insecure Design",
+        "cwe": "CWE-1021",
+        "source": "kb"
+      },
+      "priorityScore": 3,
+      "isQuickWin": true
+    },
+    {
+      "key": "cookies:cookie_missing_samesite",
+      "category": "cookies",
+      "rule": "cookie_missing_samesite",
+      "severity": "minor",
+      "pages": [
+        "https://tr.wikipedia.org"
+      ],
+      "evidence": [
+        {
+          "cookies": [
+            "WMF-Last-Access",
+            "WMF-Last-Access-Global",
+            "WMF-DP",
+            "GeoIP"
+          ],
+          "note": "SameSite özniteliği yok — CSRF'e karşı tarayıcı korumasına güveniliyor (varsayılan Lax)"
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 3.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "rating": "Düşük",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "cookie_missing_samesite",
+        "title": "Çerezlerde SameSite özniteliği yok",
+        "impact": "Siteler arası istek sahteciliğine (CSRF) karşı tarayıcı korumasına açıkça başvurulmuyor.",
+        "fix": "Çerezlere SameSite=Lax (veya mümkünse Strict) ekleyin.",
+        "effort": "dusuk",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A01:2025 Broken Access Control",
+        "cwe": "CWE-1275",
+        "source": "kb"
+      },
+      "priorityScore": 2,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:weak_csp",
+      "category": "headers",
+      "rule": "weak_csp",
+      "severity": "major",
+      "pages": [
+        "https://tr.wikipedia.org/wiki/Anasayfa"
+      ],
+      "evidence": [
+        {
+          "csp": "script-src 'unsafe-eval' blob: 'self' meta.wikimedia.org *.wikimedia.org *.wikipedia.org *.wikinews.org *.wiktionary.org *.wikibooks.org *.wikiversity.org *.wikisource.org wikisource.org *.wikiquote.org *.wikidata.org *.wikifunctions.org *.wikivoyage.org *.mediawiki.org mediawiki.org wikimedia.org *",
+          "issues": [
+            "script-src 'unsafe-inline' içeriyor",
+            "script-src 'unsafe-eval' içeriyor",
+            "base-uri tanımlı değil"
+          ]
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 4.2,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "weak_csp",
+        "title": "CSP var ama zayıf",
+        "impact": "'unsafe-inline', 'unsafe-eval' veya joker kaynaklar CSP'nin XSS'e karşı korumasını büyük ölçüde etkisizleştirir.",
+        "fix": "Satır içi script'leri nonce/hash ile işaretleyin, 'unsafe-*' ifadelerini kaldırın, object-src 'none' ve base-uri 'self' ekleyin.",
+        "effort": "orta",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A06:2025 Insecure Design",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:missing_referrer_policy",
+      "category": "headers",
+      "rule": "missing_referrer_policy",
+      "severity": "minor",
+      "pages": [
+        "https://tr.wikipedia.org/wiki/Anasayfa"
+      ],
+      "evidence": [
+        {
+          "header": "referrer-policy",
+          "note": "Referrer-Policy yok — URL'deki token/parametreler üçüncü taraflara sızabilir"
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 3.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "rating": "Düşük",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "missing_referrer_policy",
+        "title": "Referrer-Policy eksik",
+        "impact": "URL'de taşınan token veya kişisel veriler dış sitelere Referer başlığıyla sızabilir.",
+        "fix": "Referrer-Policy: strict-origin-when-cross-origin ekleyin.",
+        "codeSnippet": "add_header Referrer-Policy \"strict-origin-when-cross-origin\" always;",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A02:2025 Security Misconfiguration",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:missing_permissions_policy",
+      "category": "headers",
+      "rule": "missing_permissions_policy",
+      "severity": "info",
+      "pages": [
+        "https://tr.wikipedia.org/wiki/Anasayfa"
+      ],
+      "evidence": [
+        {
+          "header": "permissions-policy",
+          "note": "Permissions-Policy yok — kamera/mikrofon/konum gibi API'ler kısıtlanmamış"
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 0,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:N",
+        "rating": "Yok",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "missing_permissions_policy",
+        "title": "Permissions-Policy eksik",
+        "impact": "Gömülü üçüncü taraf içerik kamera, mikrofon gibi tarayıcı özelliklerini isteyebilir.",
+        "fix": "Kullanılmayan özellikleri Permissions-Policy ile kapatın.",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A02:2025 Security Misconfiguration",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "auth:mfa_indicators_found",
+      "category": "auth",
+      "rule": "mfa_indicators_found",
+      "severity": "info",
+      "pages": [
+        "https://tr.wikipedia.org"
+      ],
+      "evidence": [
+        {
+          "indicators": [
+            "JS paketi (load.php?lang=tr&modules=startup&only=scripts&raw=1&skin=vector-2022): \"totp\""
+          ],
+          "note": "MFA desteğine işaret eden izler bulundu"
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "auth:login_form_not_found",
+      "category": "auth",
+      "rule": "login_form_not_found",
+      "severity": "info",
+      "pages": [
+        "https://tr.wikipedia.org"
+      ],
+      "evidence": [
+        {
+          "note": "Giriş formu bulunamadı — kimlik doğrulama testleri uygulanamadı"
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "auth:registration_form_not_found",
+      "category": "auth",
+      "rule": "registration_form_not_found",
+      "severity": "info",
+      "pages": [
+        "https://tr.wikipedia.org"
+      ],
+      "evidence": [
+        {
+          "note": "Kayıt formu bulunamadı — parola politikası dışarıdan doğrulanamadı"
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "cookies:cookie_inventory",
+      "category": "cookies",
+      "rule": "cookie_inventory",
+      "severity": "info",
+      "pages": [
+        "https://tr.wikipedia.org"
+      ],
+      "evidence": [
+        {
+          "cookies": [
+            {
+              "name": "WMF-Last-Access",
+              "secure": true,
+              "httpOnly": true,
+              "sameSite": "(yok)",
+              "session": false
+            },
+            {
+              "name": "WMF-Last-Access-Global",
+              "secure": true,
+              "httpOnly": true,
+              "sameSite": "(yok)",
+              "session": false
+            },
+            {
+              "name": "WMF-DP",
+              "secure": true,
+              "httpOnly": true,
+              "sameSite": "(yok)",
+              "session": false
+            },
+            {
+              "name": "GeoIP",
+              "secure": true,
+              "httpOnly": false,
+              "sameSite": "(yok)",
+              "session": false
+            },
+            {
+              "name": "NetworkProbeLimit",
+              "secure": true,
+              "httpOnly": false,
+              "sameSite": "None",
+              "session": false
+            },
+            {
+              "name": "WMF-Uniq",
+              "secure": true,
+              "httpOnly": true,
+              "sameSite": "None",
+              "session": false
+            }
+          ]
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "tls:tls_measurement_unavailable",
+      "category": "tls",
+      "rule": "tls_measurement_unavailable",
+      "severity": "info",
+      "pages": [
+        "https://tr.wikipedia.org"
+      ],
+      "evidence": [
+        {
+          "note": "Tarama bir HTTPS vekili üzerinden yapıldı; vekil TLS'i yeniden sonlandırdığı için sertifika, protokol sürümü ve HTTP→HTTPS yönlendirmesi ölçülemedi (TLS-02/03 TEST EDİLMEDİ). HSTS başlığı yine de değerlendirildi."
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    }
+  ],
+  "audit": [],
+  "pagesScanned": [
+    "https://tr.wikipedia.org/wiki/Anasayfa",
+    "https://tr.wikipedia.org/wiki/Vikipedi:Hakk%C4%B1nda",
+    "https://tr.wikipedia.org/wiki/Vikipedi:G%C3%B6z_at",
+    "https://tr.wikipedia.org/wiki/Listerine",
+    "https://tr.wikipedia.org/wiki/Vikipedi:Se%C3%A7kin_i%C3%A7erik",
+    "https://tr.wikipedia.org/wiki/%C3%96zel:Yak%C4%B1n%C4%B1mdakiler",
+    "https://tr.wikipedia.org/wiki/Vikipedi:Deneme_tahtas%C4%B1",
+    "https://tr.wikipedia.org/wiki/Vikipedi:K%C3%B6y_%C3%A7e%C5%9Fmesi"
+  ]
+}

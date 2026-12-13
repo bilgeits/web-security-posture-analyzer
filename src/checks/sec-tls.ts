@@ -1,10 +1,12 @@
+import { goesThroughProxy } from "../util/egress.js";
 import { readFileSync } from "node:fs";
 import type { Finding, PageCheck, PageContext, ScanOptions, SiteCheck, SiteContext } from "../types.js";
 import { config } from "../config.js";
 import { findingFactory, sample } from "./helpers.js";
 
 /**
- * HTTPS / TLS kontrolleri — OWASP A02:2021 Kriptografik Hatalar.
+ * HTTPS / TLS kontrolleri — OWASP A04:2025 Kriptografik Hatalar
+ * (2021 karşılığı A02). Kural bazında kategori ve CVSS: src/security/remediation.ts
  *
  * Hepsi PASİF: siteye normal bir tarayıcının yaptığı bağlantılar kurulur,
  * sertifika ve el sıkışma bilgisi okunur.
@@ -72,6 +74,16 @@ export const tlsSiteCheck: SiteCheck = {
       return out;
     }
 
+    /* Vekil TLS'i yeniden sonlandırıyorsa sertifika/protokol hedefe ait olmaz */
+    if (goesThroughProxy(ctx.origin)) {
+      out.push(
+        add("tls_measurement_unavailable", "info", {
+          note:
+            "Tarama bir HTTPS vekili üzerinden yapıldı; vekil TLS'i yeniden sonlandırdığı için sertifika, " +
+            "protokol sürümü ve HTTP→HTTPS yönlendirmesi ölçülemedi (TLS-02/03 TEST EDİLMEDİ). HSTS başlığı yine de değerlendirildi.",
+        }),
+      );
+    } else {
     /* 1) HTTP → HTTPS yönlendirmesi */
     const httpUrl = ctx.origin.replace("https://", "http://");
     try {
@@ -133,6 +145,8 @@ export const tlsSiteCheck: SiteCheck = {
           note: "Sunucu kullanımdan kaldırılmış TLS sürümlerini kabul ediyor (RFC 8996)",
         }),
       );
+    }
+
     }
 
     /* 4) HSTS kalitesi */

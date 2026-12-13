@@ -273,7 +273,7 @@ function summarize(r: PipelineResult, reportDir: string) {
     pagesScanned: r.pagesScanned,
     scope: r.scope,
     checklistStats: checklistStats(r.checklist),
-    checklist: r.checklist.map((c) => ({ id: c.id, title: c.title, owasp: c.owasp, mode: c.mode, status: c.status, evidenceRules: c.evidenceRules })),
+    checklist: r.checklist.map((c) => ({ id: c.id, title: c.title, owasp: c.owasp, owasp2021: c.owasp2021, mode: c.mode, status: c.status, evidenceRules: c.evidenceRules })),
     findings: r.groups
       .filter((g) => g.severity !== "info")
       .map((g) => ({
@@ -284,6 +284,7 @@ function summarize(r: PipelineResult, reportDir: string) {
         pages: g.pages.length,
         owasp: g.ai?.owasp,
         cwe: g.ai?.cwe,
+        cvss: g.cvss ? { score: g.cvss.score, vector: g.cvss.vector, rating: g.cvss.rating, source: g.cvss.source, ids: g.cvss.ids } : null,
         confidence: g.confidence,
       })),
     audit: r.audit.map((a) => ({ check: a.check, method: a.method, url: a.url, purpose: a.purpose, status: a.status })),
@@ -511,11 +512,8 @@ const notes = await startLabs();
 
 server.on("error", (err: NodeJS.ErrnoException) => {
   if (err.code === "EADDRINUSE") {
-    const url = `http://localhost:${PORT}`;
-    console.error(`\n  ${PORT} portu kullanımda. Arayüz zaten açık; tarayıcıda açılıyor: ${url}\n`);
-    openBrowser(url);
-    setTimeout(() => process.exit(0), 1500);
-    return;
+    console.error(`\n  ${PORT} portu kullanımda. Arayüz zaten açık olabilir: http://localhost:${PORT}\n`);
+    process.exit(1);
   }
   throw err;
 });

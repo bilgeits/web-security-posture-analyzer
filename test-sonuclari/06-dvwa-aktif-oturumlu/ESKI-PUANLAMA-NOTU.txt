@@ -1,0 +1,2 @@
+Bu klasördeki rapor 19 Kasım 2026 taramasından, ESKİ (CVSS öncesi, OWASP 2021) puanlamayla üretilmiştir.
+Juice Shop/DVWA Docker gerektirdiği için yeniden taranmadı. Güncel puanlama için docs/test-sonuclari.md bölüm 5 deki komutla yeniden tarayın.

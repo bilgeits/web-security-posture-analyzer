@@ -2,7 +2,9 @@ import type { Finding, Severity, SiteCheck, SiteContext } from "../types.js";
 import { findingFactory, sample } from "./helpers.js";
 
 /**
- * HTTP güvenlik başlıkları — OWASP A05:2021 Güvenlik Yanlış Yapılandırması.
+ * HTTP güvenlik başlıkları — OWASP A02:2025 Güvenlik Yanlış Yapılandırması
+ * (CSP/XFO/nosniff gibi koruma mekanizması eksikleri CWE-693 üzerinden A06:2025).
+ * Kural bazında kategori ve CVSS: src/security/remediation.ts
  *
  * Pasif kısım: taranan sayfaların yanıt başlıkları okunur.
  * Aktif kısım (yalnızca yetkili hedefte): CORS politikası sahte bir Origin

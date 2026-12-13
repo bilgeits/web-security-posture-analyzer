@@ -107,6 +107,9 @@
   .diff-card { border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
   .diff-card .n { font-size: 22px; font-weight: 700; }
 
+  .cvss { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 12px; margin:8px 0; font-size:13px; }
+  .cvss code { font-size:12px; }
+  .adv { margin:6px 0 0; padding-left:18px; font-size:12px; }
   .note {
     font-size: 12.5px; color: var(--muted); background: var(--bg-soft);
     padding: 12px 14px; border-radius: 6px; margin-top: 10px;
@@ -140,12 +143,12 @@
 
   <header>
     <div>
-      <div class="agency-name">Proje Ekibi</div>
+      <div class="agency-name">Web Security Posture Analyzer</div>
       <h1>Web Güvenlik Durum Raporu</h1>
       <div class="meta">
         <strong>localhost</strong><br>
         https://localhost:4402<br>
-        19 Kasım 2026 13:35 · 4 sayfa · Aktif Güvenlik Değerlendirmesi (yetkili hedef)
+        9 Aralık 2026 15:08 · 4 sayfa · Aktif Güvenlik Değerlendirmesi (yetkili hedef)
       </div>
     </div>
     <div class="scorebox">
@@ -160,16 +163,16 @@
   <div class="counts">
     <div class="count-card">
           <div class="n" style="color:#7f1d1d">0</div>
-          <div class="l">Engelleyici</div>
-        </div><div class="count-card">
-          <div class="n" style="color:#dc2626">0</div>
           <div class="l">Kritik</div>
         </div><div class="count-card">
+          <div class="n" style="color:#dc2626">0</div>
+          <div class="l">Yüksek</div>
+        </div><div class="count-card">
           <div class="n" style="color:#ea580c">0</div>
-          <div class="l">Önemli</div>
+          <div class="l">Orta</div>
         </div><div class="count-card">
           <div class="n" style="color:#ca8a04">0</div>
-          <div class="l">Küçük</div>
+          <div class="l">Düşük</div>
         </div>
   </div>
 
@@ -195,179 +198,209 @@
   <p class="note" style="margin-top:0">Uygulanabilir 28 kontrolün 28'i geçti
    (%100).</p>
   <table class="cl">
-    <thead><tr><th>ID</th><th>Kontrol</th><th>OWASP</th><th>Mod</th><th>Durum</th></tr></thead>
+    <thead><tr><th>ID</th><th>Kontrol</th><th>OWASP 2025</th><th>2021 karşılığı</th><th>Mod</th><th>Durum</th></tr></thead>
     <tbody>
       <tr>
         <td><code>TLS-01</code></td>
         <td>Uygulama yalnızca HTTPS üzerinden sunuluyor</td>
-        <td title="Kriptografik Hatalar">A02</td>
+        <td title="Kriptografik Hatalar">A04:2025<div class="pages">Kriptografik Hatalar</div></td>
+        <td title="Cryptographic Failures" style="color:#64748b">A02:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>TLS-02</code></td>
         <td>Geçerli ve güvenilir TLS sertifikası</td>
-        <td title="Kriptografik Hatalar">A02</td>
+        <td title="Kimlik Doğrulama Hataları">A07:2025<div class="pages">Kimlik Doğrulama Hataları</div></td>
+        <td title="Cryptographic Failures" style="color:#64748b">A02:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>TLS-03</code></td>
         <td>Yalnızca TLS 1.2+ protokolleri</td>
-        <td title="Kriptografik Hatalar">A02</td>
+        <td title="Kriptografik Hatalar">A04:2025<div class="pages">Kriptografik Hatalar</div></td>
+        <td title="Cryptographic Failures" style="color:#64748b">A02:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>TLS-04</code></td>
         <td>HSTS etkin ve yeterli süreli</td>
-        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td title="Kriptografik Hatalar">A04:2025<div class="pages">Kriptografik Hatalar</div></td>
+        <td title="Security Misconfiguration" style="color:#64748b">A05:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>TLS-05</code></td>
         <td>Karışık içerik (mixed content) yok</td>
-        <td title="Kriptografik Hatalar">A02</td>
+        <td title="Güvensiz Tasarım">A06:2025<div class="pages">Güvensiz Tasarım</div></td>
+        <td title="Cryptographic Failures" style="color:#64748b">A02:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>HDR-01</code></td>
         <td>Content-Security-Policy tanımlı ve güçlü</td>
-        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td title="Güvensiz Tasarım">A06:2025<div class="pages">Güvensiz Tasarım</div></td>
+        <td title="Security Misconfiguration" style="color:#64748b">A05:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>HDR-02</code></td>
         <td>Clickjacking koruması (XFO / frame-ancestors)</td>
-        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td title="Güvensiz Tasarım">A06:2025<div class="pages">Güvensiz Tasarım</div></td>
+        <td title="Security Misconfiguration" style="color:#64748b">A05:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>HDR-03</code></td>
         <td>X-Content-Type-Options: nosniff</td>
-        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td title="Güvensiz Tasarım">A06:2025<div class="pages">Güvensiz Tasarım</div></td>
+        <td title="Security Misconfiguration" style="color:#64748b">A05:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>HDR-04</code></td>
         <td>Referrer-Policy / Permissions-Policy</td>
-        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A02:2025<div class="pages">Güvenlik Yanlış Yapılandırması</div></td>
+        <td title="Security Misconfiguration" style="color:#64748b">A05:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>HDR-05</code></td>
         <td>Sunucu/çerçeve sürüm bilgisi gizli</td>
-        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td title="Erişim Kontrolü Hataları">A01:2025<div class="pages">Erişim Kontrolü Hataları</div></td>
+        <td title="Security Misconfiguration" style="color:#64748b">A05:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>HDR-06</code></td>
         <td>CORS politikası kısıtlı</td>
-        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A02:2025<div class="pages">Güvenlik Yanlış Yapılandırması</div></td>
+        <td title="Security Misconfiguration" style="color:#64748b">A05:2021</td>
         <td>aktif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>CK-01</code></td>
         <td>Çerezlerde Secure bayrağı</td>
-        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A02:2025<div class="pages">Güvenlik Yanlış Yapılandırması</div></td>
+        <td title="Security Misconfiguration" style="color:#64748b">A05:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>CK-02</code></td>
         <td>Oturum çerezlerinde HttpOnly</td>
-        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td title="Güvenlik Yanlış Yapılandırması">A02:2025<div class="pages">Güvenlik Yanlış Yapılandırması</div></td>
+        <td title="Security Misconfiguration" style="color:#64748b">A05:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>CK-03</code></td>
         <td>Çerezlerde SameSite özniteliği</td>
-        <td title="Erişim Kontrolü Zafiyetleri">A01</td>
+        <td title="Erişim Kontrolü Hataları">A01:2025<div class="pages">Erişim Kontrolü Hataları</div></td>
+        <td title="Broken Access Control" style="color:#64748b">A01:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>AUTH-01</code></td>
         <td>Çok faktörlü kimlik doğrulama (MFA) mevcut</td>
-        <td title="Kimlik Doğrulama Hataları">A07</td>
+        <td title="Kimlik Doğrulama Hataları">A07:2025<div class="pages">Kimlik Doğrulama Hataları</div></td>
+        <td title="Identification and Authentication Failures" style="color:#64748b">A07:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>AUTH-02</code></td>
         <td>Parola politikası (min. 8 karakter, yaygın parola engeli)</td>
-        <td title="Kimlik Doğrulama Hataları">A07</td>
+        <td title="Kimlik Doğrulama Hataları">A07:2025<div class="pages">Kimlik Doğrulama Hataları</div></td>
+        <td title="Identification and Authentication Failures" style="color:#64748b">A07:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>AUTH-03</code></td>
         <td>Giriş denemelerinde hız sınırlaması (rate limiting)</td>
-        <td title="Kimlik Doğrulama Hataları">A07</td>
+        <td title="Kimlik Doğrulama Hataları">A07:2025<div class="pages">Kimlik Doğrulama Hataları</div></td>
+        <td title="Identification and Authentication Failures" style="color:#64748b">A07:2021</td>
         <td>aktif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>AUTH-04</code></td>
         <td>Genel giriş hata mesajı (kullanıcı numaralandırma yok)</td>
-        <td title="Kimlik Doğrulama Hataları">A07</td>
+        <td title="Kimlik Doğrulama Hataları">A07:2025<div class="pages">Kimlik Doğrulama Hataları</div></td>
+        <td title="Identification and Authentication Failures" style="color:#64748b">A07:2021</td>
         <td>aktif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>AUTH-05</code></td>
         <td>Kimlik bilgileri güvenli taşınıyor (POST + HTTPS)</td>
-        <td title="Güvensiz Tasarım">A04</td>
+        <td title="Güvensiz Tasarım">A06:2025<div class="pages">Güvensiz Tasarım</div></td>
+        <td title="Insecure Design" style="color:#64748b">A04:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>ERR-01</code></td>
         <td>Hata mesajları genel (stack trace / iç yol yok)</td>
-        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td title="İstisnai Durumların Yanlış Ele Alınması">A10:2025<div class="pages">İstisnai Durumların Yanlış Ele Alınması</div></td>
+        <td title="Security Misconfiguration" style="color:#64748b">A05:2021</td>
         <td>aktif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>OWA-01</code></td>
         <td>SQL enjeksiyonu (hata tabanlı) yok</td>
-        <td title="Enjeksiyon">A03</td>
+        <td title="Enjeksiyon">A05:2025<div class="pages">Enjeksiyon</div></td>
+        <td title="Injection" style="color:#64748b">A03:2021</td>
         <td>aktif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>OWA-02</code></td>
         <td>Yansıyan XSS yok</td>
-        <td title="Enjeksiyon">A03</td>
+        <td title="Enjeksiyon">A05:2025<div class="pages">Enjeksiyon</div></td>
+        <td title="Injection" style="color:#64748b">A03:2021</td>
         <td>aktif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>OWA-03</code></td>
         <td>Açık yönlendirme yok</td>
-        <td title="Erişim Kontrolü Zafiyetleri">A01</td>
+        <td title="Erişim Kontrolü Hataları">A01:2025<div class="pages">Erişim Kontrolü Hataları</div></td>
+        <td title="Broken Access Control" style="color:#64748b">A01:2021</td>
         <td>aktif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>OWA-04</code></td>
         <td>Hassas dosya/dizin açıkta değil, dizin listeleme kapalı</td>
-        <td title="Güvenlik Yanlış Yapılandırması">A05</td>
+        <td title="Erişim Kontrolü Hataları">A01:2025<div class="pages">Erişim Kontrolü Hataları</div></td>
+        <td title="Security Misconfiguration" style="color:#64748b">A05:2021</td>
         <td>aktif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>OWA-05</code></td>
         <td>Kaynak kodda sır/anahtar yok</td>
-        <td title="Kriptografik Hatalar">A02</td>
+        <td title="Kimlik Doğrulama Hataları">A07:2025<div class="pages">Kimlik Doğrulama Hataları</div></td>
+        <td title="Cryptographic Failures" style="color:#64748b">A02:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>OWA-06</code></td>
         <td>Bilinen açıklı istemci kütüphanesi yok</td>
-        <td title="Zafiyetli/Eski Bileşenler">A06</td>
+        <td title="Yazılım Tedarik Zinciri Hataları">A03:2025<div class="pages">Yazılım Tedarik Zinciri Hataları</div></td>
+        <td title="Vulnerable and Outdated Components" style="color:#64748b">A06:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>OWA-07</code></td>
         <td>Üçüncü taraf script bütünlüğü (SRI)</td>
-        <td title="Yazılım/Veri Bütünlüğü">A08</td>
+        <td title="Yazılım veya Veri Bütünlüğü Hataları">A08:2025<div class="pages">Yazılım veya Veri Bütünlüğü Hataları</div></td>
+        <td title="Software and Data Integrity Failures" style="color:#64748b">A08:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr><tr>
         <td><code>OWA-08</code></td>
         <td>Formlarda CSRF koruması</td>
-        <td title="Erişim Kontrolü Zafiyetleri">A01</td>
+        <td title="Erişim Kontrolü Hataları">A01:2025<div class="pages">Erişim Kontrolü Hataları</div></td>
+        <td title="Broken Access Control" style="color:#64748b">A01:2021</td>
         <td>pasif</td>
         <td><span class="st" style="background:#dcfce7;color:#166534">GEÇTİ</span></td>
       </tr>
     </tbody>
   </table>
+  <p class="note">OWASP sütunu güncel <a href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener">OWASP Top 10:2025</a>
+  sürümüne göredir; "2021 karşılığı" yalnızca eski kaynaklarla karşılaştırma içindir.</p>
 
   <h2>Alan bazlı güvenlik skoru</h2>
   <div class="bars">
@@ -488,7 +521,7 @@
   &quot;protocol&quot;: &quot;TLSv1.3&quot;,
   &quot;cipher&quot;: &quot;TLS_AES_256_GCM_SHA384&quot;,
   &quot;issuer&quot;: &quot;WQA Lab CA&quot;,
-  &quot;validTo&quot;: &quot;2027-11-19&quot;,
+  &quot;validTo&quot;: &quot;2027-12-09&quot;,
   &quot;daysLeft&quot;: 364,
   &quot;trusted&quot;: true
 }</div>
@@ -501,8 +534,8 @@
     <thead><tr><th>#</th><th>Kontrol</th><th>Yöntem</th><th>URL</th><th>Amaç</th><th>Durum</th></tr></thead>
     <tbody><tr><td>1</td><td><code>headers/cors</code></td><td>GET</td>
         <td class="url">/</td><td>CORS: sahte Origin yansıtılıyor mu?</td><td>200</td></tr><tr><td>2</td><td><code>errors/probe</code></td><td>GET</td>
-        <td class="url">/wqa-not-found-kvlmps</td><td>Var olmayan yol: 404 sayfası genel mi?</td><td>404</td></tr><tr><td>3</td><td><code>errors/probe</code></td><td>GET</td>
-        <td class="url">/wqa-kvlmps/%E0%A4%A</td><td>Bozuk URL kodlaması: hata sayfası ayrıntı veriyor mu?</td><td>404</td></tr><tr><td>4</td><td><code>errors/probe</code></td><td>GET</td>
+        <td class="url">/wqa-not-found-38qw6g</td><td>Var olmayan yol: 404 sayfası genel mi?</td><td>404</td></tr><tr><td>3</td><td><code>errors/probe</code></td><td>GET</td>
+        <td class="url">/wqa-38qw6g/%E0%A4%A</td><td>Bozuk URL kodlaması: hata sayfası ayrıntı veriyor mu?</td><td>404</td></tr><tr><td>4</td><td><code>errors/probe</code></td><td>GET</td>
         <td class="url">/?wqa=%27%22%3C%3E%7B%7B</td><td>Beklenmeyen karakterler: hata sayfası ayrıntı veriyor mu?</td><td>200</td></tr><tr><td>5</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
         <td class="url">/.env</td><td>Hassas yol açıkta mı: /.env</td><td>404</td></tr><tr><td>6</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
         <td class="url">/.git/HEAD</td><td>Hassas yol açıkta mı: /.git/HEAD</td><td>404</td></tr><tr><td>7</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
@@ -516,22 +549,59 @@
         <td class="url">/api-docs</td><td>Hassas yol açıkta mı: /api-docs</td><td>404</td></tr><tr><td>15</td><td><code>owasp/sensitive-path</code></td><td>GET</td>
         <td class="url">/.well-known/security.txt</td><td>Hassas yol açıkta mı: /.well-known/security.txt</td><td>200</td></tr><tr><td>16</td><td><code>owasp/baseline</code></td><td>GET</td>
         <td class="url">/search?q=kitap</td><td>Temel yanıt: q</td><td>200</td></tr><tr><td>17</td><td><code>owasp/reflected-xss</code></td><td>GET</td>
-        <td class="url">/search?q=wqaugjp3%22%3Cwqaugjp3%3E</td><td>Yansıyan XSS işaretçisi: q</td><td>200</td></tr><tr><td>18</td><td><code>owasp/sqli-error</code></td><td>GET</td>
+        <td class="url">/search?q=wqab5k0k%22%3Cwqab5k0k%3E</td><td>Yansıyan XSS işaretçisi: q</td><td>200</td></tr><tr><td>18</td><td><code>owasp/sqli-error</code></td><td>GET</td>
         <td class="url">/search?q=kitap%27</td><td>SQL hata imzası (&#39;): q</td><td>200</td></tr><tr><td>19</td><td><code>owasp/sqli-error</code></td><td>GET</td>
         <td class="url">/search?q=kitap%27%29</td><td>SQL hata imzası (&#39;)): q</td><td>200</td></tr><tr><td>20</td><td><code>owasp/sqli-error</code></td><td>GET</td>
         <td class="url">/search?q=kitap%22%27</td><td>SQL hata imzası (&quot;&#39;): q</td><td>200</td></tr><tr><td>21</td><td><code>owasp/sqli-error</code></td><td>GET</td>
         <td class="url">/search?q=kitap%22</td><td>SQL hata imzası (&quot;): q</td><td>200</td></tr><tr><td>22</td><td><code>owasp/open-redirect</code></td><td>GET</td>
         <td class="url">/go?url=https%3A%2F%2Fwqa-redirect.invalid%2F</td><td>Açık yönlendirme: url</td><td>302</td></tr><tr><td>23</td><td><code>auth/password-policy</code></td><td>TYPE</td>
         <td class="url">/register</td><td>Kayıt formuna zayıf parola yazıp istemci doğrulamasını okuma (gönderim yok)</td><td>—</td></tr><tr><td>24</td><td><code>auth/login-probe</code></td><td>POST</td>
-        <td class="url">/login</td><td>Başarısız giriş denemesi #1 (kullanıcı: wqa-probe-gubcm0@invalid.example)</td><td>—</td></tr><tr><td>25</td><td><code>auth/login-probe</code></td><td>POST</td>
-        <td class="url">/login</td><td>Başarısız giriş denemesi #2 (kullanıcı: wqa-probe-ixurfu@invalid.example)</td><td>—</td></tr><tr><td>26</td><td><code>auth/login-probe</code></td><td>POST</td>
-        <td class="url">/login</td><td>Başarısız giriş denemesi #3 (kullanıcı: wqa-probe-rxqov6@invalid.example)</td><td>—</td></tr><tr><td>27</td><td><code>auth/login-probe</code></td><td>POST</td>
-        <td class="url">/login</td><td>Başarısız giriş denemesi #4 (kullanıcı: wqa-probe-d6ln6x@invalid.example)</td><td>—</td></tr><tr><td>28</td><td><code>auth/login-probe</code></td><td>POST</td>
-        <td class="url">/login</td><td>Başarısız giriş denemesi #5 (kullanıcı: wqa-probe-d6u4rx@invalid.example)</td><td>—</td></tr><tr><td>29</td><td><code>auth/login-probe</code></td><td>POST</td>
-        <td class="url">/login</td><td>Başarısız giriş denemesi #6 (kullanıcı: wqa-probe-ue7ltm@invalid.example)</td><td>—</td></tr></tbody>
+        <td class="url">/login</td><td>Başarısız giriş denemesi #1 (kullanıcı: wqa-probe-0zd1p9@invalid.example)</td><td>—</td></tr><tr><td>25</td><td><code>auth/login-probe</code></td><td>POST</td>
+        <td class="url">/login</td><td>Başarısız giriş denemesi #2 (kullanıcı: wqa-probe-n6coy9@invalid.example)</td><td>—</td></tr><tr><td>26</td><td><code>auth/login-probe</code></td><td>POST</td>
+        <td class="url">/login</td><td>Başarısız giriş denemesi #3 (kullanıcı: wqa-probe-vd3ybi@invalid.example)</td><td>—</td></tr><tr><td>27</td><td><code>auth/login-probe</code></td><td>POST</td>
+        <td class="url">/login</td><td>Başarısız giriş denemesi #4 (kullanıcı: wqa-probe-eq2wfk@invalid.example)</td><td>—</td></tr><tr><td>28</td><td><code>auth/login-probe</code></td><td>POST</td>
+        <td class="url">/login</td><td>Başarısız giriş denemesi #5 (kullanıcı: wqa-probe-m55nmr@invalid.example)</td><td>—</td></tr><tr><td>29</td><td><code>auth/login-probe</code></td><td>POST</td>
+        <td class="url">/login</td><td>Başarısız giriş denemesi #6 (kullanıcı: wqa-probe-641fbw@invalid.example)</td><td>—</td></tr></tbody>
   </table>
   
 
+  <h2>OWASP Top 10:2025 kapsamı</h2>
+  <table class="cl"><thead><tr><th>Kod</th><th>Kategori</th><th>Bu taramada</th></tr></thead><tbody><tr><td><code>A01:2025</code></td><td>Broken Access Control<div class="pages">Erişim Kontrolü Hataları</div></td>
+        <td>Bulgu yok</td></tr><tr><td><code>A02:2025</code></td><td>Security Misconfiguration<div class="pages">Güvenlik Yanlış Yapılandırması</div></td>
+        <td>Bulgu yok</td></tr><tr><td><code>A03:2025</code></td><td>Software Supply Chain Failures<div class="pages">Yazılım Tedarik Zinciri Hataları</div></td>
+        <td>Bulgu yok</td></tr><tr><td><code>A04:2025</code></td><td>Cryptographic Failures<div class="pages">Kriptografik Hatalar</div></td>
+        <td>Bulgu yok</td></tr><tr><td><code>A05:2025</code></td><td>Injection<div class="pages">Enjeksiyon</div></td>
+        <td>Bulgu yok</td></tr><tr><td><code>A06:2025</code></td><td>Insecure Design<div class="pages">Güvensiz Tasarım</div></td>
+        <td>Bulgu yok</td></tr><tr><td><code>A07:2025</code></td><td>Authentication Failures<div class="pages">Kimlik Doğrulama Hataları</div></td>
+        <td>Bulgu yok</td></tr><tr><td><code>A08:2025</code></td><td>Software or Data Integrity Failures<div class="pages">Yazılım veya Veri Bütünlüğü Hataları</div></td>
+        <td>Bulgu yok</td></tr><tr><td><code>A09:2025</code></td><td>Security Logging and Alerting Failures<div class="pages">Güvenlik Loglama ve Alarm Hataları</div></td>
+        <td>Kapsam dışı<div class="pages">Loglama ve alarm sunucunun içinde gerçekleşir; dışarıdan gönderilen bir istek, saldırının kaydedilip kaydedilmediğini veya birine alarm gidip gitmediğini göremez. Bu kategori yalnızca sunucu/log sistemine erişimle denetlenebilir.</div></td></tr><tr><td><code>A10:2025</code></td><td>Mishandling of Exceptional Conditions<div class="pages">İstisnai Durumların Yanlış Ele Alınması</div></td>
+        <td>Bulgu yok</td></tr></tbody></table>
+  <h2>Puanlama yöntemi</h2>
+  <div class="note" style="margin-top:0">
+    <p>Her bulgunun şiddeti <a href="https://www.first.org/cvss/v3.1/specification-document" target="_blank" rel="noopener">CVSS v3.1</a>
+    (FIRST) taban puanıyla ölçülür. Bu, Qualys ve Tenable gibi ticari tarayıcıların da kullandığı uluslararası ölçektir.
+    Kütüphane açıklarında puan, <a href="https://osv.dev/" target="_blank" rel="noopener">OSV.dev</a> kaydındaki resmi CVSS vektöründen gelir.
+    CVE'si olmayan yapılandırma bulgularında her kural için bir CVSS v3.1 vektörü yazılmış ve gerekçesi bulgu kartında gösterilmiştir.
+    Puanı FIRST'ün resmi formülü hesaplar; vektöre tıklayarak FIRST hesaplayıcısında doğrulanabilir.</p>
+    <p>Önem derecesi CVSS nitel ölçeğidir: 9,0–10 Kritik · 7,0–8,9 Yüksek · 4,0–6,9 Orta · 0,1–3,9 Düşük · 0 Bilgi.</p>
+    <p>Bulgu cezası = CVSS puanı × (1 + log<sub>10</sub>(etkilenen sayfa sayısı)) × güven oranı.
+    Aynı sorunun çok sayfada tekrarı cezayı logaritmik artırır, böylece tek bir şablon hatası skoru tek başına sıfırlamaz.
+    CVSS'i olmayan bulgularda önem derecesinin temsilî puanı kullanılır (Kritik 9.5, Yüksek 8, Orta 5.5, Düşük 2).</p>
+    <p>Genel skor = 100 × K / (K + toplam ceza), K = 80 (alan skorlarında K = 40).
+    Toplam ceza K'ya eşit olduğunda skor 50 olur. Not aralıkları: A ≥ 90, B ≥ 75, C ≥ 60, D ≥ 40, F &lt; 40.</p>
+  </div>
+  <h2>Kaynaklar ve standartlar</h2>
+  <table class="cl"><thead><tr><th>Kaynak</th><th>Yayımlayan</th><th>Sürüm</th><th>Bu raporda kullanımı</th></tr></thead><tbody>
+  <tr><td><a href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener">OWASP Top 10:2025</a></td><td>OWASP Foundation</td>
+    <td>2025 (güncel sürüm)</td><td>Her bulgunun risk kategorisi (A01–A10). Kategori, OWASP&#39;ın her kategori sayfasında yayımladığı CWE eşleme listesine göre atanır.</td></tr><tr><td><a href="https://owasp.org/Top10/2021/" target="_blank" rel="noopener">OWASP Top 10:2021</a></td><td>OWASP Foundation</td>
+    <td>2021</td><td>Yalnızca karşılaştırma: kontrol listesinde her satırın 2021 karşılığı da gösterilir.</td></tr><tr><td><a href="https://cwe.mitre.org/" target="_blank" rel="noopener">Common Weakness Enumeration (CWE)</a></td><td>MITRE Corporation (ABD CISA desteğiyle)</td>
+    <td>CWE List 4.x</td><td>Her kuralın zayıflık türü numarası (ör. CWE-79, CWE-307).</td></tr><tr><td><a href="https://osv.dev/" target="_blank" rel="noopener">OSV — Open Source Vulnerabilities veritabanı</a></td><td>Google / OpenSSF (açık kaynak)</td>
+    <td>Canlı API (api.osv.dev/v1)</td><td>Sitede tespit edilen JavaScript kütüphanesi sürümlerinin bilinen açıkları (CVE/GHSA kimlikleri ve CVSS vektörleri). GitHub Advisory Database ve NVD verilerini birleştirir.</td></tr><tr><td><a href="https://github.com/advisories" target="_blank" rel="noopener">GitHub Advisory Database</a></td><td>GitHub</td>
+    <td>Canlı (OSV üzerinden)</td><td>OSV&#39;nin npm paketleri için kullandığı birincil kaynak; her açığa insan tarafından incelenmiş CVSS vektörü atar.</td></tr><tr><td><a href="https://nvd.nist.gov/" target="_blank" rel="noopener">National Vulnerability Database (NVD)</a></td><td>NIST (ABD Ulusal Standartlar ve Teknoloji Enstitüsü)</td>
+    <td>Canlı</td><td>Raporda her CVE kimliği NVD kaydına bağlanır.</td></tr><tr><td><a href="https://www.first.org/cvss/v3.1/specification-document" target="_blank" rel="noopener">Common Vulnerability Scoring System v3.1</a></td><td>FIRST.org</td>
+    <td>3.1 (Haziran 2019)</td><td>CVE&#39;lerin şiddet puanı. Vektörden puan, spesifikasyonun 7. bölümündeki formülle hesaplanır (src/security/cvss.ts).</td></tr>
+  </tbody></table>
   <h2>Kısıtlamalar</h2>
   <ul class="note" style="margin-top:0;padding-left:28px">
     <li>Araç dışarıdan (kara kutu) çalışır; oturum açıldıktan sonraki sayfalar, yetkilendirme (IDOR) ve iş mantığı hataları test edilmez.</li>
@@ -544,8 +614,8 @@
   </ul>
 
   <footer>
-    <div>Bu rapor <strong>Proje Ekibi</strong> tarafından hazırlanmıştır.</div>
-    <div>Tarama süresi: 15 sn</div>
+    <div>Bu rapor <strong>Web Security Posture Analyzer</strong> tarafından hazırlanmıştır.</div>
+    <div>Tarama süresi: 16 sn</div>
   </footer>
 
 </div>

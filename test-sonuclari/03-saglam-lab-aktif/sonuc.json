@@ -1,6 +1,6 @@
 {
   "target": "https://localhost:4402",
-  "scannedAt": "2026-11-19T10:35:03.846Z",
+  "scannedAt": "2026-12-09T12:08:08.918Z",
   "mode": "active",
   "scope": {
     "allowed": true,
@@ -43,7 +43,7 @@
     {
       "id": "TLS-01",
       "title": "Uygulama yalnızca HTTPS üzerinden sunuluyor",
-      "owasp": "A02",
+      "owasp": "A04",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -51,7 +51,7 @@
     {
       "id": "TLS-02",
       "title": "Geçerli ve güvenilir TLS sertifikası",
-      "owasp": "A02",
+      "owasp": "A07",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -59,7 +59,7 @@
     {
       "id": "TLS-03",
       "title": "Yalnızca TLS 1.2+ protokolleri",
-      "owasp": "A02",
+      "owasp": "A04",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -67,7 +67,7 @@
     {
       "id": "TLS-04",
       "title": "HSTS etkin ve yeterli süreli",
-      "owasp": "A05",
+      "owasp": "A04",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -75,7 +75,7 @@
     {
       "id": "TLS-05",
       "title": "Karışık içerik (mixed content) yok",
-      "owasp": "A02",
+      "owasp": "A06",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -83,7 +83,7 @@
     {
       "id": "HDR-01",
       "title": "Content-Security-Policy tanımlı ve güçlü",
-      "owasp": "A05",
+      "owasp": "A06",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -91,7 +91,7 @@
     {
       "id": "HDR-02",
       "title": "Clickjacking koruması (XFO / frame-ancestors)",
-      "owasp": "A05",
+      "owasp": "A06",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -99,7 +99,7 @@
     {
       "id": "HDR-03",
       "title": "X-Content-Type-Options: nosniff",
-      "owasp": "A05",
+      "owasp": "A06",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -107,7 +107,7 @@
     {
       "id": "HDR-04",
       "title": "Referrer-Policy / Permissions-Policy",
-      "owasp": "A05",
+      "owasp": "A02",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -115,7 +115,7 @@
     {
       "id": "HDR-05",
       "title": "Sunucu/çerçeve sürüm bilgisi gizli",
-      "owasp": "A05",
+      "owasp": "A01",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -123,7 +123,7 @@
     {
       "id": "HDR-06",
       "title": "CORS politikası kısıtlı",
-      "owasp": "A05",
+      "owasp": "A02",
       "mode": "aktif",
       "status": "PASS",
       "evidenceRules": []
@@ -131,7 +131,7 @@
     {
       "id": "CK-01",
       "title": "Çerezlerde Secure bayrağı",
-      "owasp": "A05",
+      "owasp": "A02",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -139,7 +139,7 @@
     {
       "id": "CK-02",
       "title": "Oturum çerezlerinde HttpOnly",
-      "owasp": "A05",
+      "owasp": "A02",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -187,7 +187,7 @@
     {
       "id": "AUTH-05",
       "title": "Kimlik bilgileri güvenli taşınıyor (POST + HTTPS)",
-      "owasp": "A04",
+      "owasp": "A06",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -195,7 +195,7 @@
     {
       "id": "ERR-01",
       "title": "Hata mesajları genel (stack trace / iç yol yok)",
-      "owasp": "A05",
+      "owasp": "A10",
       "mode": "aktif",
       "status": "PASS",
       "evidenceRules": []
@@ -203,7 +203,7 @@
     {
       "id": "OWA-01",
       "title": "SQL enjeksiyonu (hata tabanlı) yok",
-      "owasp": "A03",
+      "owasp": "A05",
       "mode": "aktif",
       "status": "PASS",
       "evidenceRules": []
@@ -211,7 +211,7 @@
     {
       "id": "OWA-02",
       "title": "Yansıyan XSS yok",
-      "owasp": "A03",
+      "owasp": "A05",
       "mode": "aktif",
       "status": "PASS",
       "evidenceRules": []
@@ -227,7 +227,7 @@
     {
       "id": "OWA-04",
       "title": "Hassas dosya/dizin açıkta değil, dizin listeleme kapalı",
-      "owasp": "A05",
+      "owasp": "A01",
       "mode": "aktif",
       "status": "PASS",
       "evidenceRules": []
@@ -235,7 +235,7 @@
     {
       "id": "OWA-05",
       "title": "Kaynak kodda sır/anahtar yok",
-      "owasp": "A02",
+      "owasp": "A07",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -243,7 +243,7 @@
     {
       "id": "OWA-06",
       "title": "Bilinen açıklı istemci kütüphanesi yok",
-      "owasp": "A06",
+      "owasp": "A03",
       "mode": "pasif",
       "status": "PASS",
       "evidenceRules": []
@@ -399,7 +399,7 @@
           "protocol": "TLSv1.3",
           "cipher": "TLS_AES_256_GCM_SHA384",
           "issuer": "WQA Lab CA",
-          "validTo": "2027-11-19",
+          "validTo": "2027-12-09",
           "daysLeft": 364,
           "trusted": true
         }
@@ -411,7 +411,7 @@
   ],
   "audit": [
     {
-      "at": "2026-11-19T10:34:51.863Z",
+      "at": "2026-12-09T12:07:56.617Z",
       "check": "headers/cors",
       "method": "GET",
       "url": "https://localhost:4402/",
@@ -419,23 +419,23 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:51.984Z",
+      "at": "2026-12-09T12:07:56.737Z",
       "check": "errors/probe",
       "method": "GET",
-      "url": "https://localhost:4402/wqa-not-found-kvlmps",
+      "url": "https://localhost:4402/wqa-not-found-38qw6g",
       "purpose": "Var olmayan yol: 404 sayfası genel mi?",
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:52.105Z",
+      "at": "2026-12-09T12:07:56.857Z",
       "check": "errors/probe",
       "method": "GET",
-      "url": "https://localhost:4402/wqa-kvlmps/%E0%A4%A",
+      "url": "https://localhost:4402/wqa-38qw6g/%E0%A4%A",
       "purpose": "Bozuk URL kodlaması: hata sayfası ayrıntı veriyor mu?",
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:52.225Z",
+      "at": "2026-12-09T12:07:56.977Z",
       "check": "errors/probe",
       "method": "GET",
       "url": "https://localhost:4402/?wqa='%22%3C%3E%7B%7B",
@@ -443,7 +443,7 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:52.344Z",
+      "at": "2026-12-09T12:07:57.098Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "https://localhost:4402/.env",
@@ -451,7 +451,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:52.465Z",
+      "at": "2026-12-09T12:07:57.219Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "https://localhost:4402/.git/HEAD",
@@ -459,7 +459,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:52.583Z",
+      "at": "2026-12-09T12:07:57.340Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "https://localhost:4402/backup.zip",
@@ -467,7 +467,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:52.703Z",
+      "at": "2026-12-09T12:07:57.460Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "https://localhost:4402/phpinfo.php",
@@ -475,7 +475,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:52.824Z",
+      "at": "2026-12-09T12:07:57.580Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "https://localhost:4402/server-status",
@@ -483,7 +483,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:52.944Z",
+      "at": "2026-12-09T12:07:57.700Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "https://localhost:4402/ftp/",
@@ -491,7 +491,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:53.064Z",
+      "at": "2026-12-09T12:07:57.821Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "https://localhost:4402/uploads/",
@@ -499,7 +499,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:53.184Z",
+      "at": "2026-12-09T12:07:57.941Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "https://localhost:4402/backup/",
@@ -507,7 +507,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:53.304Z",
+      "at": "2026-12-09T12:07:58.061Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "https://localhost:4402/actuator/env",
@@ -515,7 +515,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:53.425Z",
+      "at": "2026-12-09T12:07:58.182Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "https://localhost:4402/api-docs",
@@ -523,7 +523,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:53.545Z",
+      "at": "2026-12-09T12:07:58.302Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "https://localhost:4402/.well-known/security.txt",
@@ -531,7 +531,7 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:53.665Z",
+      "at": "2026-12-09T12:07:58.422Z",
       "check": "owasp/baseline",
       "method": "GET",
       "url": "https://localhost:4402/search?q=kitap",
@@ -539,15 +539,15 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:53.785Z",
+      "at": "2026-12-09T12:07:58.542Z",
       "check": "owasp/reflected-xss",
       "method": "GET",
-      "url": "https://localhost:4402/search?q=wqaugjp3%22%3Cwqaugjp3%3E",
+      "url": "https://localhost:4402/search?q=wqab5k0k%22%3Cwqab5k0k%3E",
       "purpose": "Yansıyan XSS işaretçisi: q",
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:53.905Z",
+      "at": "2026-12-09T12:07:58.662Z",
       "check": "owasp/sqli-error",
       "method": "GET",
       "url": "https://localhost:4402/search?q=kitap%27",
@@ -555,7 +555,7 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:54.026Z",
+      "at": "2026-12-09T12:07:58.782Z",
       "check": "owasp/sqli-error",
       "method": "GET",
       "url": "https://localhost:4402/search?q=kitap%27%29",
@@ -563,7 +563,7 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:54.146Z",
+      "at": "2026-12-09T12:07:58.903Z",
       "check": "owasp/sqli-error",
       "method": "GET",
       "url": "https://localhost:4402/search?q=kitap%22%27",
@@ -571,7 +571,7 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:54.266Z",
+      "at": "2026-12-09T12:07:59.023Z",
       "check": "owasp/sqli-error",
       "method": "GET",
       "url": "https://localhost:4402/search?q=kitap%22",
@@ -579,7 +579,7 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:54.386Z",
+      "at": "2026-12-09T12:07:59.144Z",
       "check": "owasp/open-redirect",
       "method": "GET",
       "url": "https://localhost:4402/go?url=https%3A%2F%2Fwqa-redirect.invalid%2F",
@@ -587,53 +587,53 @@
       "status": 302
     },
     {
-      "at": "2026-11-19T10:34:55.630Z",
+      "at": "2026-12-09T12:08:00.437Z",
       "check": "auth/password-policy",
       "method": "TYPE",
       "url": "https://localhost:4402/register",
       "purpose": "Kayıt formuna zayıf parola yazıp istemci doğrulamasını okuma (gönderim yok)"
     },
     {
-      "at": "2026-11-19T10:34:57.530Z",
+      "at": "2026-12-09T12:08:02.417Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "https://localhost:4402/login",
-      "purpose": "Başarısız giriş denemesi #1 (kullanıcı: wqa-probe-gubcm0@invalid.example)"
+      "purpose": "Başarısız giriş denemesi #1 (kullanıcı: wqa-probe-0zd1p9@invalid.example)"
     },
     {
-      "at": "2026-11-19T10:34:58.443Z",
+      "at": "2026-12-09T12:08:03.343Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "https://localhost:4402/login",
-      "purpose": "Başarısız giriş denemesi #2 (kullanıcı: wqa-probe-ixurfu@invalid.example)"
+      "purpose": "Başarısız giriş denemesi #2 (kullanıcı: wqa-probe-n6coy9@invalid.example)"
     },
     {
-      "at": "2026-11-19T10:34:59.349Z",
+      "at": "2026-12-09T12:08:04.261Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "https://localhost:4402/login",
-      "purpose": "Başarısız giriş denemesi #3 (kullanıcı: wqa-probe-rxqov6@invalid.example)"
+      "purpose": "Başarısız giriş denemesi #3 (kullanıcı: wqa-probe-vd3ybi@invalid.example)"
     },
     {
-      "at": "2026-11-19T10:35:00.254Z",
+      "at": "2026-12-09T12:08:05.176Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "https://localhost:4402/login",
-      "purpose": "Başarısız giriş denemesi #4 (kullanıcı: wqa-probe-d6ln6x@invalid.example)"
+      "purpose": "Başarısız giriş denemesi #4 (kullanıcı: wqa-probe-eq2wfk@invalid.example)"
     },
     {
-      "at": "2026-11-19T10:35:01.155Z",
+      "at": "2026-12-09T12:08:06.090Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "https://localhost:4402/login",
-      "purpose": "Başarısız giriş denemesi #5 (kullanıcı: wqa-probe-d6u4rx@invalid.example)"
+      "purpose": "Başarısız giriş denemesi #5 (kullanıcı: wqa-probe-m55nmr@invalid.example)"
     },
     {
-      "at": "2026-11-19T10:35:02.056Z",
+      "at": "2026-12-09T12:08:06.998Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "https://localhost:4402/login",
-      "purpose": "Başarısız giriş denemesi #6 (kullanıcı: wqa-probe-ue7ltm@invalid.example)"
+      "purpose": "Başarısız giriş denemesi #6 (kullanıcı: wqa-probe-641fbw@invalid.example)"
     }
   ],
   "pagesScanned": [

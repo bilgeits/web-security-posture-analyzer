@@ -2,6 +2,7 @@ import type { Browser, BrowserContext, BrowserContextOptions, LaunchOptions } fr
 import { chromium } from "playwright";
 import { config } from "./config.js";
 import { logger } from "./logger.js";
+import { playwrightProxy } from "./util/egress.js";
 
 /**
  * Tüm tarayıcı başlatmaları buradan geçer.
@@ -22,6 +23,8 @@ export async function launchBrowser(extra: LaunchOptions = {}): Promise<Browser>
     ],
     ...extra,
   };
+  const proxy = playwrightProxy();
+  if (proxy && !options.proxy) options.proxy = proxy;
 
   if (config.PLAYWRIGHT_EXECUTABLE_PATH) {
     options.executablePath = config.PLAYWRIGHT_EXECUTABLE_PATH;

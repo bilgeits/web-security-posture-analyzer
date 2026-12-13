@@ -1,0 +1,627 @@
+{
+  "target": "https://www.turkiye.gov.tr",
+  "scannedAt": "2026-12-09T12:16:36.735Z",
+  "mode": "passive",
+  "scope": {
+    "allowed": false,
+    "reason": "Pasif mod: aktif testler için açık yetki beyanı verilmedi."
+  },
+  "score": {
+    "score": 79,
+    "grade": "B",
+    "categoryScores": {
+      "tls": 90,
+      "headers": 82,
+      "cookies": 100,
+      "auth": 100,
+      "errors": 100,
+      "owasp": 82,
+      "links": 100,
+      "forms": 100,
+      "mobile": 100,
+      "seo": 100,
+      "perf": 100,
+      "spelling": 100,
+      "a11y": 100,
+      "security": 100,
+      "content": 100,
+      "legal": 100,
+      "analytics": 100,
+      "launch": 100,
+      "cms": 100,
+      "visual": 100
+    },
+    "counts": {
+      "blocker": 0,
+      "critical": 0,
+      "major": 11,
+      "minor": 0,
+      "info": 0
+    }
+  },
+  "checklist": [
+    {
+      "id": "TLS-01",
+      "title": "Uygulama yalnızca HTTPS üzerinden sunuluyor",
+      "owasp": "A04",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-02",
+      "title": "Geçerli ve güvenilir TLS sertifikası",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-03",
+      "title": "Yalnızca TLS 1.2+ protokolleri",
+      "owasp": "A04",
+      "mode": "pasif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-04",
+      "title": "HSTS etkin ve yeterli süreli",
+      "owasp": "A04",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "missing_hsts"
+      ]
+    },
+    {
+      "id": "TLS-05",
+      "title": "Karışık içerik (mixed content) yok",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "HDR-01",
+      "title": "Content-Security-Policy tanımlı ve güçlü",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "weak_csp"
+      ]
+    },
+    {
+      "id": "HDR-02",
+      "title": "Clickjacking koruması (XFO / frame-ancestors)",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "missing_frame_protection"
+      ]
+    },
+    {
+      "id": "HDR-03",
+      "title": "X-Content-Type-Options: nosniff",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "HDR-04",
+      "title": "Referrer-Policy / Permissions-Policy",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "missing_permissions_policy"
+      ]
+    },
+    {
+      "id": "HDR-05",
+      "title": "Sunucu/çerçeve sürüm bilgisi gizli",
+      "owasp": "A01",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "HDR-06",
+      "title": "CORS politikası kısıtlı",
+      "owasp": "A02",
+      "mode": "aktif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "CK-01",
+      "title": "Çerezlerde Secure bayrağı",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "CK-02",
+      "title": "Oturum çerezlerinde HttpOnly",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "CK-03",
+      "title": "Çerezlerde SameSite özniteliği",
+      "owasp": "A01",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-01",
+      "title": "Çok faktörlü kimlik doğrulama (MFA) mevcut",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-02",
+      "title": "Parola politikası (min. 8 karakter, yaygın parola engeli)",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-03",
+      "title": "Giriş denemelerinde hız sınırlaması (rate limiting)",
+      "owasp": "A07",
+      "mode": "aktif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-04",
+      "title": "Genel giriş hata mesajı (kullanıcı numaralandırma yok)",
+      "owasp": "A07",
+      "mode": "aktif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-05",
+      "title": "Kimlik bilgileri güvenli taşınıyor (POST + HTTPS)",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "ERR-01",
+      "title": "Hata mesajları genel (stack trace / iç yol yok)",
+      "owasp": "A10",
+      "mode": "aktif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-01",
+      "title": "SQL enjeksiyonu (hata tabanlı) yok",
+      "owasp": "A05",
+      "mode": "aktif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-02",
+      "title": "Yansıyan XSS yok",
+      "owasp": "A05",
+      "mode": "aktif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-03",
+      "title": "Açık yönlendirme yok",
+      "owasp": "A01",
+      "mode": "aktif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-04",
+      "title": "Hassas dosya/dizin açıkta değil, dizin listeleme kapalı",
+      "owasp": "A01",
+      "mode": "aktif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-05",
+      "title": "Kaynak kodda sır/anahtar yok",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-06",
+      "title": "Bilinen açıklı istemci kütüphanesi yok",
+      "owasp": "A03",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-07",
+      "title": "Üçüncü taraf script bütünlüğü (SRI)",
+      "owasp": "A08",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "third_party_script_without_sri"
+      ]
+    },
+    {
+      "id": "OWA-08",
+      "title": "Formlarda CSRF koruması",
+      "owasp": "A01",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    }
+  ],
+  "groups": [
+    {
+      "key": "headers:missing_frame_protection",
+      "category": "headers",
+      "rule": "missing_frame_protection",
+      "severity": "major",
+      "pages": [
+        "https://www.turkiye.gov.tr/"
+      ],
+      "evidence": [
+        {
+          "header": "x-frame-options",
+          "note": "Sayfa başka sitelerde iframe içine gömülebilir (clickjacking)"
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 4.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "missing_frame_protection",
+        "title": "Clickjacking koruması yok",
+        "impact": "Uygulama görünmez bir iframe içine gömülerek kullanıcıya fark ettirmeden tıklama yaptırılabilir (ör. ayar değiştirme).",
+        "fix": "X-Frame-Options: DENY ya da CSP frame-ancestors 'none' ekleyin.",
+        "codeSnippet": "add_header X-Frame-Options \"DENY\" always;",
+        "effort": "dusuk",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A06:2025 Insecure Design",
+        "cwe": "CWE-1021",
+        "source": "kb"
+      },
+      "priorityScore": 3,
+      "isQuickWin": true
+    },
+    {
+      "key": "tls:missing_hsts",
+      "category": "tls",
+      "rule": "missing_hsts",
+      "severity": "major",
+      "pages": [
+        "https://www.turkiye.gov.tr"
+      ],
+      "evidence": [
+        {
+          "note": "Strict-Transport-Security başlığı yok — SSL stripping saldırısına açık"
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 4.2,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "missing_hsts",
+        "title": "HSTS başlığı yok",
+        "impact": "Tarayıcı ilk bağlantıyı HTTP ile kurabilir; SSL stripping saldırısıyla kullanıcı şifresiz bağlantıya düşürülebilir.",
+        "fix": "Tüm HTTPS yanıtlarına Strict-Transport-Security başlığı ekleyin (en az 1 yıl).",
+        "codeSnippet": "add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;",
+        "effort": "dusuk",
+        "businessImpact": 3,
+        "likelyFalsePositive": false,
+        "owasp": "A04:2025 Cryptographic Failures",
+        "cwe": "CWE-319",
+        "source": "kb"
+      },
+      "priorityScore": 3,
+      "isQuickWin": true
+    },
+    {
+      "key": "owasp:third_party_script_without_sri",
+      "category": "owasp",
+      "rule": "third_party_script_without_sri",
+      "severity": "major",
+      "pages": [
+        "https://www.turkiye.gov.tr/",
+        "https://www.turkiye.gov.tr/bilgilendirme?konu=erisilebilirlik",
+        "https://www.turkiye.gov.tr/arama?aranan=adli+sicil+belgesi",
+        "https://www.turkiye.gov.tr/arama?aranan=%C5%9Fifremi+unuttum",
+        "https://www.turkiye.gov.tr/arama?aranan=cumhurba%C5%9Fkanl%C4%B1%C4%9F%C4%B1",
+        "https://www.turkiye.gov.tr/arama?aranan=ankara",
+        "https://www.turkiye.gov.tr/hizmetler",
+        "https://www.turkiye.gov.tr/kurumlar?kurumHarf=A"
+      ],
+      "evidence": [
+        {
+          "scripts": [
+            "https://cdn.e-devlet.gov.tr/themes/ankara/js/analitik.min.14.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/header.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/es/t.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/es/ajax.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/common.1.9.5.js"
+          ],
+          "note": "Üçüncü taraf script'te Subresource Integrity yok — CDN ele geçirilirse kod değiştirilebilir"
+        },
+        {
+          "scripts": [
+            "https://cdn.e-devlet.gov.tr/themes/ankara/js/analitik.min.14.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/header.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/es/t.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/es/ajax.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/common.1.9.5.js"
+          ],
+          "note": "Üçüncü taraf script'te Subresource Integrity yok — CDN ele geçirilirse kod değiştirilebilir"
+        },
+        {
+          "scripts": [
+            "https://cdn.e-devlet.gov.tr/themes/ankara/js/analitik.min.14.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/header.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/es/t.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/es/ajax.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/common.1.9.5.js"
+          ],
+          "note": "Üçüncü taraf script'te Subresource Integrity yok — CDN ele geçirilirse kod değiştirilebilir"
+        },
+        {
+          "scripts": [
+            "https://cdn.e-devlet.gov.tr/themes/ankara/js/analitik.min.14.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/header.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/es/t.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/es/ajax.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/common.1.9.5.js"
+          ],
+          "note": "Üçüncü taraf script'te Subresource Integrity yok — CDN ele geçirilirse kod değiştirilebilir"
+        },
+        {
+          "scripts": [
+            "https://cdn.e-devlet.gov.tr/themes/ankara/js/analitik.min.14.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/lib/paging-new.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/header.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/es/t.1.9.5.js",
+            "https://cdn.e-devlet.gov.tr/themes/izmir/js/es/ajax.1.9.5.js"
+          ],
+          "note": "Üçüncü taraf script'te Subresource Integrity yok — CDN ele geçirilirse kod değiştirilebilir"
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 4.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "third_party_script_without_sri",
+        "title": "Üçüncü taraf script'lerde bütünlük kontrolü yok",
+        "impact": "CDN ele geçirilirse sitenize zararlı kod enjekte edilebilir (tedarik zinciri saldırısı).",
+        "fix": "Sabit sürümlü dış script'lere integrity ve crossorigin öznitelikleri ekleyin.",
+        "codeSnippet": "<script src=\"https://cdn.example/lib@1.2.3.min.js\" integrity=\"sha384-...\" crossorigin=\"anonymous\"></script>",
+        "effort": "dusuk",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A08:2025 Software or Data Integrity Failures",
+        "cwe": "CWE-353",
+        "source": "kb"
+      },
+      "priorityScore": 2.9,
+      "isQuickWin": true
+    },
+    {
+      "key": "headers:weak_csp",
+      "category": "headers",
+      "rule": "weak_csp",
+      "severity": "major",
+      "pages": [
+        "https://www.turkiye.gov.tr/"
+      ],
+      "evidence": [
+        {
+          "csp": "default-src 'self' blob: wss: data: https:; img-src 'self' data: https:; script-src 'self' 'unsafe-eval' 'unsafe-inline' blob: data: https:; style-src 'self' 'unsafe-inline' data: https:;",
+          "issues": [
+            "script-src 'unsafe-inline' içeriyor",
+            "script-src 'unsafe-eval' içeriyor",
+            "script-src joker/şema kaynağı içeriyor (*, https:, data:)",
+            "object-src 'none' yok",
+            "base-uri tanımlı değil"
+          ]
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 4.2,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "weak_csp",
+        "title": "CSP var ama zayıf",
+        "impact": "'unsafe-inline', 'unsafe-eval' veya joker kaynaklar CSP'nin XSS'e karşı korumasını büyük ölçüde etkisizleştirir.",
+        "fix": "Satır içi script'leri nonce/hash ile işaretleyin, 'unsafe-*' ifadelerini kaldırın, object-src 'none' ve base-uri 'self' ekleyin.",
+        "effort": "orta",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A06:2025 Insecure Design",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:missing_permissions_policy",
+      "category": "headers",
+      "rule": "missing_permissions_policy",
+      "severity": "info",
+      "pages": [
+        "https://www.turkiye.gov.tr/"
+      ],
+      "evidence": [
+        {
+          "header": "permissions-policy",
+          "note": "Permissions-Policy yok — kamera/mikrofon/konum gibi API'ler kısıtlanmamış"
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 0,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:N",
+        "rating": "Yok",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "missing_permissions_policy",
+        "title": "Permissions-Policy eksik",
+        "impact": "Gömülü üçüncü taraf içerik kamera, mikrofon gibi tarayıcı özelliklerini isteyebilir.",
+        "fix": "Kullanılmayan özellikleri Permissions-Policy ile kapatın.",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A02:2025 Security Misconfiguration",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "auth:login_form_not_found",
+      "category": "auth",
+      "rule": "login_form_not_found",
+      "severity": "info",
+      "pages": [
+        "https://www.turkiye.gov.tr"
+      ],
+      "evidence": [
+        {
+          "note": "Giriş formu bulunamadı — kimlik doğrulama testleri uygulanamadı"
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "auth:registration_form_not_found",
+      "category": "auth",
+      "rule": "registration_form_not_found",
+      "severity": "info",
+      "pages": [
+        "https://www.turkiye.gov.tr"
+      ],
+      "evidence": [
+        {
+          "note": "Kayıt formu bulunamadı — parola politikası dışarıdan doğrulanamadı"
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "cookies:cookie_inventory",
+      "category": "cookies",
+      "rule": "cookie_inventory",
+      "severity": "info",
+      "pages": [
+        "https://www.turkiye.gov.tr"
+      ],
+      "evidence": [
+        {
+          "cookies": [
+            {
+              "name": "TURKIYESESSIONID",
+              "secure": true,
+              "httpOnly": true,
+              "sameSite": "none",
+              "session": true
+            },
+            {
+              "name": "language",
+              "secure": true,
+              "httpOnly": true,
+              "sameSite": "None",
+              "session": false
+            },
+            {
+              "name": "theme",
+              "secure": true,
+              "httpOnly": true,
+              "sameSite": "Lax",
+              "session": false
+            },
+            {
+              "name": "TS015d3f68",
+              "secure": true,
+              "httpOnly": true,
+              "sameSite": "None",
+              "session": false
+            }
+          ]
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "tls:tls_measurement_unavailable",
+      "category": "tls",
+      "rule": "tls_measurement_unavailable",
+      "severity": "info",
+      "pages": [
+        "https://www.turkiye.gov.tr"
+      ],
+      "evidence": [
+        {
+          "note": "Tarama bir HTTPS vekili üzerinden yapıldı; vekil TLS'i yeniden sonlandırdığı için sertifika, protokol sürümü ve HTTP→HTTPS yönlendirmesi ölçülemedi (TLS-02/03 TEST EDİLMEDİ). HSTS başlığı yine de değerlendirildi."
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    }
+  ],
+  "audit": [],
+  "pagesScanned": [
+    "https://www.turkiye.gov.tr/",
+    "https://www.turkiye.gov.tr/bilgilendirme?konu=erisilebilirlik",
+    "https://www.turkiye.gov.tr/arama?aranan=adli+sicil+belgesi",
+    "https://www.turkiye.gov.tr/arama?aranan=%C5%9Fifremi+unuttum",
+    "https://www.turkiye.gov.tr/arama?aranan=cumhurba%C5%9Fkanl%C4%B1%C4%9F%C4%B1",
+    "https://www.turkiye.gov.tr/arama?aranan=ankara",
+    "https://www.turkiye.gov.tr/hizmetler",
+    "https://www.turkiye.gov.tr/kurumlar?kurumHarf=A"
+  ]
+}

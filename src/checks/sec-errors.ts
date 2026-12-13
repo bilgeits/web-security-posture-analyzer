@@ -2,8 +2,8 @@ import type { Finding, PageCheck, PageContext, SiteCheck, SiteContext } from "..
 import { findingFactory } from "./helpers.js";
 
 /**
- * Genel (generic) hata mesajları — OWASP A05:2021 / A04 (CWE-209: hata
- * mesajında hassas bilgi).
+ * Genel (generic) hata mesajları — OWASP A10:2025 İstisnai Durumların Yanlış
+ * Ele Alınması (CWE-209: hata mesajında hassas bilgi; 2021 karşılığı A05/A04).
  *
  *  PASİF : taranan sayfaların HTML'inde stack trace / debug sayfası / SQL hatası
  *  AKTİF : var olmayan bir yol ve bozuk kodlanmış bir parametre ile hata

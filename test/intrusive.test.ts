@@ -4,6 +4,9 @@ import type { Server } from "node:http";
 import { runScan } from "../src/worker/pipeline.js";
 import { startFixtureSite } from "./fixture-site.js";
 
+// Testler ağdan bağımsız ve tekrarlanabilir olsun: OSV.dev yerine yerel listeye düş.
+process.env.OSV_OFFLINE ??= "1";
+
 /**
  * Müdahaleci kontrollerin izin kapısına saygı gösterdiğini doğrular.
  *

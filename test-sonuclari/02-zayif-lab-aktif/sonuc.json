@@ -1,21 +1,21 @@
 {
   "target": "http://localhost:4401",
-  "scannedAt": "2026-11-19T10:34:46.097Z",
+  "scannedAt": "2026-12-09T12:16:05.177Z",
   "mode": "active",
   "scope": {
     "allowed": true,
     "reason": "Lab/yerel hedef (localhost) — aktif testler yetkili."
   },
   "score": {
-    "score": 27,
+    "score": 36,
     "grade": "F",
     "categoryScores": {
-      "tls": 40,
-      "headers": 56,
-      "cookies": 78,
-      "auth": 69,
+      "tls": 73,
+      "headers": 53,
+      "cookies": 74,
+      "auth": 64,
       "errors": 84,
-      "owasp": 32,
+      "owasp": 44,
       "links": 100,
       "forms": 100,
       "mobile": 100,
@@ -32,10 +32,10 @@
       "visual": 100
     },
     "counts": {
-      "blocker": 4,
-      "critical": 3,
-      "major": 14,
-      "minor": 11,
+      "blocker": 1,
+      "critical": 4,
+      "major": 23,
+      "minor": 4,
       "info": 0
     }
   },
@@ -43,7 +43,7 @@
     {
       "id": "TLS-01",
       "title": "Uygulama yalnızca HTTPS üzerinden sunuluyor",
-      "owasp": "A02",
+      "owasp": "A04",
       "mode": "pasif",
       "status": "FAIL",
       "evidenceRules": [
@@ -54,7 +54,7 @@
     {
       "id": "TLS-02",
       "title": "Geçerli ve güvenilir TLS sertifikası",
-      "owasp": "A02",
+      "owasp": "A07",
       "mode": "pasif",
       "status": "N/A",
       "evidenceRules": []
@@ -62,7 +62,7 @@
     {
       "id": "TLS-03",
       "title": "Yalnızca TLS 1.2+ protokolleri",
-      "owasp": "A02",
+      "owasp": "A04",
       "mode": "pasif",
       "status": "N/A",
       "evidenceRules": []
@@ -70,7 +70,7 @@
     {
       "id": "TLS-04",
       "title": "HSTS etkin ve yeterli süreli",
-      "owasp": "A05",
+      "owasp": "A04",
       "mode": "pasif",
       "status": "N/A",
       "evidenceRules": []
@@ -78,7 +78,7 @@
     {
       "id": "TLS-05",
       "title": "Karışık içerik (mixed content) yok",
-      "owasp": "A02",
+      "owasp": "A06",
       "mode": "pasif",
       "status": "N/A",
       "evidenceRules": []
@@ -86,7 +86,7 @@
     {
       "id": "HDR-01",
       "title": "Content-Security-Policy tanımlı ve güçlü",
-      "owasp": "A05",
+      "owasp": "A06",
       "mode": "pasif",
       "status": "FAIL",
       "evidenceRules": [
@@ -96,7 +96,7 @@
     {
       "id": "HDR-02",
       "title": "Clickjacking koruması (XFO / frame-ancestors)",
-      "owasp": "A05",
+      "owasp": "A06",
       "mode": "pasif",
       "status": "FAIL",
       "evidenceRules": [
@@ -106,7 +106,7 @@
     {
       "id": "HDR-03",
       "title": "X-Content-Type-Options: nosniff",
-      "owasp": "A05",
+      "owasp": "A06",
       "mode": "pasif",
       "status": "WARN",
       "evidenceRules": [
@@ -116,7 +116,7 @@
     {
       "id": "HDR-04",
       "title": "Referrer-Policy / Permissions-Policy",
-      "owasp": "A05",
+      "owasp": "A02",
       "mode": "pasif",
       "status": "WARN",
       "evidenceRules": [
@@ -127,9 +127,9 @@
     {
       "id": "HDR-05",
       "title": "Sunucu/çerçeve sürüm bilgisi gizli",
-      "owasp": "A05",
+      "owasp": "A01",
       "mode": "pasif",
-      "status": "WARN",
+      "status": "FAIL",
       "evidenceRules": [
         "version_disclosure"
       ]
@@ -137,7 +137,7 @@
     {
       "id": "HDR-06",
       "title": "CORS politikası kısıtlı",
-      "owasp": "A05",
+      "owasp": "A02",
       "mode": "aktif",
       "status": "FAIL",
       "evidenceRules": [
@@ -147,7 +147,7 @@
     {
       "id": "CK-01",
       "title": "Çerezlerde Secure bayrağı",
-      "owasp": "A05",
+      "owasp": "A02",
       "mode": "pasif",
       "status": "FAIL",
       "evidenceRules": [
@@ -157,7 +157,7 @@
     {
       "id": "CK-02",
       "title": "Oturum çerezlerinde HttpOnly",
-      "owasp": "A05",
+      "owasp": "A02",
       "mode": "pasif",
       "status": "FAIL",
       "evidenceRules": [
@@ -218,7 +218,7 @@
     {
       "id": "AUTH-05",
       "title": "Kimlik bilgileri güvenli taşınıyor (POST + HTTPS)",
-      "owasp": "A04",
+      "owasp": "A06",
       "mode": "pasif",
       "status": "FAIL",
       "evidenceRules": [
@@ -228,7 +228,7 @@
     {
       "id": "ERR-01",
       "title": "Hata mesajları genel (stack trace / iç yol yok)",
-      "owasp": "A05",
+      "owasp": "A10",
       "mode": "aktif",
       "status": "FAIL",
       "evidenceRules": [
@@ -238,7 +238,7 @@
     {
       "id": "OWA-01",
       "title": "SQL enjeksiyonu (hata tabanlı) yok",
-      "owasp": "A03",
+      "owasp": "A05",
       "mode": "aktif",
       "status": "FAIL",
       "evidenceRules": [
@@ -248,7 +248,7 @@
     {
       "id": "OWA-02",
       "title": "Yansıyan XSS yok",
-      "owasp": "A03",
+      "owasp": "A05",
       "mode": "aktif",
       "status": "FAIL",
       "evidenceRules": [
@@ -268,7 +268,7 @@
     {
       "id": "OWA-04",
       "title": "Hassas dosya/dizin açıkta değil, dizin listeleme kapalı",
-      "owasp": "A05",
+      "owasp": "A01",
       "mode": "aktif",
       "status": "FAIL",
       "evidenceRules": [
@@ -279,7 +279,7 @@
     {
       "id": "OWA-05",
       "title": "Kaynak kodda sır/anahtar yok",
-      "owasp": "A02",
+      "owasp": "A07",
       "mode": "pasif",
       "status": "WARN",
       "evidenceRules": [
@@ -289,7 +289,7 @@
     {
       "id": "OWA-06",
       "title": "Bilinen açıklı istemci kütüphanesi yok",
-      "owasp": "A06",
+      "owasp": "A03",
       "mode": "pasif",
       "status": "FAIL",
       "evidenceRules": [
@@ -301,7 +301,7 @@
       "title": "Üçüncü taraf script bütünlüğü (SRI)",
       "owasp": "A08",
       "mode": "pasif",
-      "status": "WARN",
+      "status": "FAIL",
       "evidenceRules": [
         "third_party_script_without_sri"
       ]
@@ -311,7 +311,7 @@
       "title": "Formlarda CSRF koruması",
       "owasp": "A01",
       "mode": "pasif",
-      "status": "WARN",
+      "status": "FAIL",
       "evidenceRules": [
         "form_without_csrf_token"
       ]
@@ -322,7 +322,7 @@
       "key": "owasp:exposed_env_file",
       "category": "owasp",
       "rule": "exposed_env_file",
-      "severity": "blocker",
+      "severity": "critical",
       "pages": [
         "http://localhost:4401/.env"
       ],
@@ -334,6 +334,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 7.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "rating": "Yüksek",
+        "source": "kb"
+      },
       "ai": {
         "rule": "exposed_env_file",
         "title": ".env dosyası herkese açık",
@@ -343,7 +349,7 @@
         "effort": "dusuk",
         "businessImpact": 5,
         "likelyFalsePositive": false,
-        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "owasp": "A01:2025 Broken Access Control",
         "cwe": "CWE-538",
         "source": "kb"
       },
@@ -354,7 +360,7 @@
       "key": "headers:cors_origin_reflected",
       "category": "headers",
       "rule": "cors_origin_reflected",
-      "severity": "critical",
+      "severity": "major",
       "pages": [
         "http://localhost:4401/",
         "http://localhost:4401/api/items"
@@ -374,6 +380,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 6.5,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "cors_origin_reflected",
         "title": "CORS her kökene izin veriyor",
@@ -383,7 +395,7 @@
         "effort": "dusuk",
         "businessImpact": 4,
         "likelyFalsePositive": false,
-        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "owasp": "A02:2025 Security Misconfiguration",
         "cwe": "CWE-942",
         "source": "kb"
       },
@@ -394,7 +406,7 @@
       "key": "auth:no_login_rate_limiting",
       "category": "auth",
       "rule": "no_login_rate_limiting",
-      "severity": "major",
+      "severity": "critical",
       "pages": [
         "http://localhost:4401/login"
       ],
@@ -409,6 +421,12 @@
         }
       ],
       "confidence": 0.8,
+      "cvss": {
+        "score": 8.2,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+        "rating": "Yüksek",
+        "source": "kb"
+      },
       "ai": {
         "rule": "no_login_rate_limiting",
         "title": "Giriş denemelerinde hız sınırlaması yok",
@@ -418,7 +436,7 @@
         "effort": "dusuk",
         "businessImpact": 4,
         "likelyFalsePositive": false,
-        "owasp": "A07:2021 Tanımlama ve Kimlik Doğrulama Hataları",
+        "owasp": "A07:2025 Authentication Failures",
         "cwe": "CWE-307",
         "source": "kb"
       },
@@ -442,6 +460,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "cookie_missing_httponly",
         "title": "Oturum çerezi JavaScript ile okunabiliyor",
@@ -451,7 +475,7 @@
         "effort": "dusuk",
         "businessImpact": 4,
         "likelyFalsePositive": false,
-        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "owasp": "A02:2025 Security Misconfiguration",
         "cwe": "CWE-1004",
         "source": "kb"
       },
@@ -464,8 +488,8 @@
       "rule": "verbose_error_message",
       "severity": "major",
       "pages": [
-        "http://localhost:4401/wqa-not-found-fc5rty",
-        "http://localhost:4401/wqa-fc5rty/%E0%A4%A",
+        "http://localhost:4401/wqa-not-found-7y97cl",
+        "http://localhost:4401/wqa-7y97cl/%E0%A4%A",
         "http://localhost:4401/search"
       ],
       "evidence": [
@@ -499,6 +523,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "verbose_error_message",
         "title": "Hata mesajları iç yapıyı ele veriyor",
@@ -508,7 +538,7 @@
         "effort": "dusuk",
         "businessImpact": 3,
         "likelyFalsePositive": false,
-        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "owasp": "A10:2025 Mishandling of Exceptional Conditions",
         "cwe": "CWE-209",
         "source": "kb"
       },
@@ -548,6 +578,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 4.8,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "weak_password_min_length",
         "title": "Minimum parola uzunluğu yetersiz",
@@ -556,7 +592,7 @@
         "effort": "dusuk",
         "businessImpact": 3,
         "likelyFalsePositive": false,
-        "owasp": "A07:2021 Tanımlama ve Kimlik Doğrulama Hataları",
+        "owasp": "A07:2025 Authentication Failures",
         "cwe": "CWE-521",
         "source": "kb"
       },
@@ -578,6 +614,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "login_error_reveals_account",
         "title": "Giriş hata mesajı hesabın varlığını ele veriyor",
@@ -586,7 +628,7 @@
         "effort": "dusuk",
         "businessImpact": 3,
         "likelyFalsePositive": false,
-        "owasp": "A07:2021 Tanımlama ve Kimlik Doğrulama Hataları",
+        "owasp": "A07:2025 Authentication Failures",
         "cwe": "CWE-204",
         "source": "kb"
       },
@@ -610,6 +652,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "cookie_missing_secure",
         "title": "Çerezlerde Secure bayrağı yok",
@@ -619,7 +667,7 @@
         "effort": "dusuk",
         "businessImpact": 3,
         "likelyFalsePositive": false,
-        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "owasp": "A02:2025 Security Misconfiguration",
         "cwe": "CWE-614",
         "source": "kb"
       },
@@ -641,6 +689,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 4.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "missing_frame_protection",
         "title": "Clickjacking koruması yok",
@@ -650,7 +704,7 @@
         "effort": "dusuk",
         "businessImpact": 3,
         "likelyFalsePositive": false,
-        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "owasp": "A06:2025 Insecure Design",
         "cwe": "CWE-1021",
         "source": "kb"
       },
@@ -673,6 +727,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "directory_listing",
         "title": "Dizin listeleme açık",
@@ -682,7 +742,7 @@
         "effort": "dusuk",
         "businessImpact": 3,
         "likelyFalsePositive": false,
-        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "owasp": "A01:2025 Broken Access Control",
         "cwe": "CWE-548",
         "source": "kb"
       },
@@ -705,6 +765,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 6.1,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "open_redirect",
         "title": "Açık yönlendirme",
@@ -713,7 +779,7 @@
         "effort": "dusuk",
         "businessImpact": 3,
         "likelyFalsePositive": false,
-        "owasp": "A01:2021 Erişim Kontrolü Zafiyetleri",
+        "owasp": "A01:2025 Broken Access Control",
         "cwe": "CWE-601",
         "source": "kb"
       },
@@ -739,6 +805,12 @@
         }
       ],
       "confidence": 0.85,
+      "cvss": {
+        "score": 9.8,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        "rating": "Kritik",
+        "source": "kb"
+      },
       "ai": {
         "rule": "sql_injection_error_based",
         "title": "Olası SQL enjeksiyonu",
@@ -748,7 +820,7 @@
         "effort": "orta",
         "businessImpact": 5,
         "likelyFalsePositive": false,
-        "owasp": "A03:2021 Enjeksiyon",
+        "owasp": "A05:2025 Injection",
         "cwe": "CWE-89",
         "source": "kb"
       },
@@ -759,7 +831,7 @@
       "key": "tls:site_not_https",
       "category": "tls",
       "rule": "site_not_https",
-      "severity": "blocker",
+      "severity": "critical",
       "pages": [
         "http://localhost:4401"
       ],
@@ -770,6 +842,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 7.4,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "rating": "Yüksek",
+        "source": "kb"
+      },
       "ai": {
         "rule": "site_not_https",
         "title": "Uygulama HTTPS kullanmıyor",
@@ -779,7 +857,7 @@
         "effort": "orta",
         "businessImpact": 5,
         "likelyFalsePositive": false,
-        "owasp": "A02:2021 Kriptografik Hatalar",
+        "owasp": "A04:2025 Cryptographic Failures",
         "cwe": "CWE-319",
         "source": "kb"
       },
@@ -790,7 +868,7 @@
       "key": "tls:credentials_over_http",
       "category": "tls",
       "rule": "credentials_over_http",
-      "severity": "blocker",
+      "severity": "critical",
       "pages": [
         "http://localhost:4401"
       ],
@@ -804,6 +882,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 7.4,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+        "rating": "Yüksek",
+        "source": "kb"
+      },
       "ai": {
         "rule": "credentials_over_http",
         "title": "Parolalar şifresiz bağlantıyla gönderiliyor",
@@ -812,7 +896,7 @@
         "effort": "orta",
         "businessImpact": 5,
         "likelyFalsePositive": false,
-        "owasp": "A02:2021 Kriptografik Hatalar",
+        "owasp": "A04:2025 Cryptographic Failures",
         "cwe": "CWE-523",
         "source": "kb"
       },
@@ -823,18 +907,24 @@
       "key": "owasp:reflected_xss",
       "category": "owasp",
       "rule": "reflected_xss",
-      "severity": "critical",
+      "severity": "major",
       "pages": [
         "http://localhost:4401/search"
       ],
       "evidence": [
         {
           "param": "q",
-          "marker": "<wqakxnm0>",
+          "marker": "<wqa8gxb0>",
           "note": "Kullanıcı girdisi HTML yanıtına kaçışsız (escape edilmeden) yansıyor"
         }
       ],
       "confidence": 0.8,
+      "cvss": {
+        "score": 6.1,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "reflected_xss",
         "title": "Olası yansıyan XSS",
@@ -843,12 +933,94 @@
         "effort": "orta",
         "businessImpact": 5,
         "likelyFalsePositive": false,
-        "owasp": "A03:2021 Enjeksiyon",
+        "owasp": "A05:2025 Injection",
         "cwe": "CWE-79",
         "source": "kb"
       },
       "priorityScore": 2.5,
       "isQuickWin": false
+    },
+    {
+      "key": "headers:version_disclosure",
+      "category": "headers",
+      "rule": "version_disclosure",
+      "severity": "major",
+      "pages": [
+        "http://localhost:4401/"
+      ],
+      "evidence": [
+        {
+          "header": "server",
+          "value": "nginx/1.14.0",
+          "note": "Sunucu/çerçeve bilgisi yayınlanıyor — saldırgan bilinen açıkları hedefleyebilir (OWASP A06)"
+        },
+        {
+          "header": "x-powered-by",
+          "value": "Express 4.17.1",
+          "note": "Sunucu/çerçeve bilgisi yayınlanıyor — saldırgan bilinen açıkları hedefleyebilir (OWASP A06)"
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 5.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "version_disclosure",
+        "title": "Sunucu yazılımı ve sürümü açıkça görünüyor",
+        "impact": "Saldırgan sürümü bilerek o sürüme ait bilinen açıkları doğrudan hedefleyebilir.",
+        "fix": "Server/X-Powered-By başlıklarını kaldırın veya sürüm bilgisini gizleyin.",
+        "codeSnippet": "# nginx\nserver_tokens off;\n// Express\napp.disable(\"x-powered-by\");",
+        "effort": "dusuk",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A01:2025 Broken Access Control",
+        "cwe": "CWE-200",
+        "source": "kb"
+      },
+      "priorityScore": 2,
+      "isQuickWin": true
+    },
+    {
+      "key": "owasp:third_party_script_without_sri",
+      "category": "owasp",
+      "rule": "third_party_script_without_sri",
+      "severity": "major",
+      "pages": [
+        "http://localhost:4401/"
+      ],
+      "evidence": [
+        {
+          "scripts": [
+            "https://cdn.example.invalid/lib.js"
+          ],
+          "note": "Üçüncü taraf script'te Subresource Integrity yok — CDN ele geçirilirse kod değiştirilebilir"
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 4.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "third_party_script_without_sri",
+        "title": "Üçüncü taraf script'lerde bütünlük kontrolü yok",
+        "impact": "CDN ele geçirilirse sitenize zararlı kod enjekte edilebilir (tedarik zinciri saldırısı).",
+        "fix": "Sabit sürümlü dış script'lere integrity ve crossorigin öznitelikleri ekleyin.",
+        "codeSnippet": "<script src=\"https://cdn.example/lib@1.2.3.min.js\" integrity=\"sha384-...\" crossorigin=\"anonymous\"></script>",
+        "effort": "dusuk",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A08:2025 Software or Data Integrity Failures",
+        "cwe": "CWE-353",
+        "source": "kb"
+      },
+      "priorityScore": 2,
+      "isQuickWin": true
     },
     {
       "key": "cookies:cookie_missing_samesite",
@@ -867,6 +1039,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 3.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "rating": "Düşük",
+        "source": "kb"
+      },
       "ai": {
         "rule": "cookie_missing_samesite",
         "title": "Çerezlerde SameSite özniteliği yok",
@@ -875,7 +1053,7 @@
         "effort": "dusuk",
         "businessImpact": 2,
         "likelyFalsePositive": false,
-        "owasp": "A01:2021 Erişim Kontrolü Zafiyetleri",
+        "owasp": "A01:2025 Broken Access Control",
         "cwe": "CWE-1275",
         "source": "kb"
       },
@@ -897,6 +1075,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 3.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "rating": "Düşük",
+        "source": "kb"
+      },
       "ai": {
         "rule": "missing_nosniff",
         "title": "X-Content-Type-Options eksik",
@@ -906,78 +1090,8 @@
         "effort": "dusuk",
         "businessImpact": 2,
         "likelyFalsePositive": false,
-        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "owasp": "A06:2025 Insecure Design",
         "cwe": "CWE-693",
-        "source": "kb"
-      },
-      "priorityScore": 2,
-      "isQuickWin": false
-    },
-    {
-      "key": "headers:version_disclosure",
-      "category": "headers",
-      "rule": "version_disclosure",
-      "severity": "minor",
-      "pages": [
-        "http://localhost:4401/"
-      ],
-      "evidence": [
-        {
-          "header": "server",
-          "value": "nginx/1.14.0",
-          "note": "Sunucu/çerçeve bilgisi yayınlanıyor — saldırgan bilinen açıkları hedefleyebilir (OWASP A06)"
-        },
-        {
-          "header": "x-powered-by",
-          "value": "Express 4.17.1",
-          "note": "Sunucu/çerçeve bilgisi yayınlanıyor — saldırgan bilinen açıkları hedefleyebilir (OWASP A06)"
-        }
-      ],
-      "confidence": 1,
-      "ai": {
-        "rule": "version_disclosure",
-        "title": "Sunucu yazılımı ve sürümü açıkça görünüyor",
-        "impact": "Saldırgan sürümü bilerek o sürüme ait bilinen açıkları doğrudan hedefleyebilir.",
-        "fix": "Server/X-Powered-By başlıklarını kaldırın veya sürüm bilgisini gizleyin.",
-        "codeSnippet": "# nginx\nserver_tokens off;\n// Express\napp.disable(\"x-powered-by\");",
-        "effort": "dusuk",
-        "businessImpact": 2,
-        "likelyFalsePositive": false,
-        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
-        "cwe": "CWE-200",
-        "source": "kb"
-      },
-      "priorityScore": 2,
-      "isQuickWin": false
-    },
-    {
-      "key": "owasp:third_party_script_without_sri",
-      "category": "owasp",
-      "rule": "third_party_script_without_sri",
-      "severity": "minor",
-      "pages": [
-        "http://localhost:4401/"
-      ],
-      "evidence": [
-        {
-          "scripts": [
-            "https://cdn.example.invalid/lib.js"
-          ],
-          "note": "Üçüncü taraf script'te Subresource Integrity yok — CDN ele geçirilirse kod değiştirilebilir"
-        }
-      ],
-      "confidence": 1,
-      "ai": {
-        "rule": "third_party_script_without_sri",
-        "title": "Üçüncü taraf script'lerde bütünlük kontrolü yok",
-        "impact": "CDN ele geçirilirse sitenize zararlı kod enjekte edilebilir (tedarik zinciri saldırısı).",
-        "fix": "Sabit sürümlü dış script'lere integrity ve crossorigin öznitelikleri ekleyin.",
-        "codeSnippet": "<script src=\"https://cdn.example/lib@1.2.3.min.js\" integrity=\"sha384-...\" crossorigin=\"anonymous\"></script>",
-        "effort": "dusuk",
-        "businessImpact": 2,
-        "likelyFalsePositive": false,
-        "owasp": "A08:2021 Yazılım ve Veri Bütünlüğü Hataları",
-        "cwe": "CWE-353",
         "source": "kb"
       },
       "priorityScore": 2,
@@ -987,7 +1101,7 @@
       "key": "owasp:form_without_csrf_token",
       "category": "owasp",
       "rule": "form_without_csrf_token",
-      "severity": "minor",
+      "severity": "major",
       "pages": [
         "http://localhost:4401/login",
         "http://localhost:4401/register"
@@ -1007,6 +1121,12 @@
         }
       ],
       "confidence": 0.6,
+      "cvss": {
+        "score": 4.3,
+        "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "form_without_csrf_token",
         "title": "Formda CSRF koruması görünmüyor",
@@ -1015,7 +1135,7 @@
         "effort": "orta",
         "businessImpact": 3,
         "likelyFalsePositive": false,
-        "owasp": "A01:2021 Erişim Kontrolü Zafiyetleri",
+        "owasp": "A01:2025 Broken Access Control",
         "cwe": "CWE-352",
         "source": "kb"
       },
@@ -1037,6 +1157,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 4.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "missing_csp",
         "title": "İçerik Güvenlik Politikası (CSP) yok",
@@ -1046,8 +1172,8 @@
         "effort": "orta",
         "businessImpact": 3,
         "likelyFalsePositive": false,
-        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
-        "cwe": "CWE-1021",
+        "owasp": "A06:2025 Insecure Design",
+        "cwe": "CWE-693",
         "source": "kb"
       },
       "priorityScore": 1.5,
@@ -1065,10 +1191,74 @@
         {
           "library": "jquery",
           "version": "1.12.4",
-          "reason": "jQuery < 3.5.0: XSS açıkları (CVE-2020-11022, CVE-2020-11023)"
+          "source": "OSV.dev (GitHub Advisory Database)",
+          "vulnerabilityCount": 4,
+          "cves": [
+            "CVE-2015-9251",
+            "CVE-2019-11358",
+            "CVE-2020-11022",
+            "CVE-2020-11023"
+          ],
+          "worst": {
+            "id": "GHSA-gxr4-xjj5-5px2",
+            "cves": [
+              "CVE-2020-11022"
+            ],
+            "cvss": 6.9,
+            "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N",
+            "summary": "Potential XSS vulnerability in jQuery"
+          },
+          "advisories": [
+            {
+              "id": "GHSA-6c3j-c64m-qhgq",
+              "cves": [
+                "CVE-2019-11358"
+              ],
+              "cvss": 6.1,
+              "summary": "XSS in jQuery as used in Drupal, Backdrop CMS, and other products",
+              "url": "https://osv.dev/vulnerability/GHSA-6c3j-c64m-qhgq"
+            },
+            {
+              "id": "GHSA-gxr4-xjj5-5px2",
+              "cves": [
+                "CVE-2020-11022"
+              ],
+              "cvss": 6.9,
+              "summary": "Potential XSS vulnerability in jQuery",
+              "url": "https://osv.dev/vulnerability/GHSA-gxr4-xjj5-5px2"
+            },
+            {
+              "id": "GHSA-jpcq-cgw6-v4j6",
+              "cves": [
+                "CVE-2020-11023"
+              ],
+              "cvss": 6.9,
+              "summary": "Potential XSS vulnerability in jQuery",
+              "url": "https://osv.dev/vulnerability/GHSA-jpcq-cgw6-v4j6"
+            },
+            {
+              "id": "GHSA-rmxg-73gg-4p98",
+              "cves": [
+                "CVE-2015-9251"
+              ],
+              "cvss": 6.1,
+              "summary": "Cross-Site Scripting (XSS) in jquery",
+              "url": "https://osv.dev/vulnerability/GHSA-rmxg-73gg-4p98"
+            }
+          ]
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 6.9,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:H/I:L/A:N",
+        "rating": "Orta",
+        "source": "osv",
+        "ids": [
+          "GHSA-gxr4-xjj5-5px2",
+          "CVE-2020-11022"
+        ]
+      },
       "ai": {
         "rule": "vulnerable_js_library",
         "title": "Bilinen açığı olan JavaScript kütüphanesi",
@@ -1077,7 +1267,7 @@
         "effort": "orta",
         "businessImpact": 3,
         "likelyFalsePositive": false,
-        "owasp": "A06:2021 Zafiyetli ve Güncel Olmayan Bileşenler",
+        "owasp": "A03:2025 Software Supply Chain Failures",
         "cwe": "CWE-1104",
         "source": "kb"
       },
@@ -1099,6 +1289,12 @@
         }
       ],
       "confidence": 0.6,
+      "cvss": {
+        "score": 4.8,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "mfa_not_detected",
         "title": "Çok faktörlü kimlik doğrulama (MFA) görünmüyor",
@@ -1107,7 +1303,7 @@
         "effort": "yuksek",
         "businessImpact": 4,
         "likelyFalsePositive": false,
-        "owasp": "A07:2021 Tanımlama ve Kimlik Doğrulama Hataları",
+        "owasp": "A07:2025 Authentication Failures",
         "cwe": "CWE-308",
         "source": "kb"
       },
@@ -1118,7 +1314,7 @@
       "key": "headers:auth_page_cacheable",
       "category": "headers",
       "rule": "auth_page_cacheable",
-      "severity": "minor",
+      "severity": "major",
       "pages": [
         "http://localhost:4401/login",
         "http://localhost:4401/register"
@@ -1134,6 +1330,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 4.6,
+        "vector": "CVSS:3.1/AV:P/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "auth_page_cacheable",
         "title": "Giriş sayfası önbelleğe alınabiliyor",
@@ -1142,18 +1344,18 @@
         "effort": "dusuk",
         "businessImpact": 1,
         "likelyFalsePositive": false,
-        "owasp": "A04:2021 Güvensiz Tasarım",
+        "owasp": "A06:2025 Insecure Design",
         "cwe": "CWE-525",
         "source": "kb"
       },
       "priorityScore": 1.15,
-      "isQuickWin": false
+      "isQuickWin": true
     },
     {
       "key": "auth:common_password_not_blocked",
       "category": "auth",
       "rule": "common_password_not_blocked",
-      "severity": "minor",
+      "severity": "major",
       "pages": [
         "http://localhost:4401/register"
       ],
@@ -1181,6 +1383,12 @@
         }
       ],
       "confidence": 0.6,
+      "cvss": {
+        "score": 4.8,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
       "ai": {
         "rule": "common_password_not_blocked",
         "title": "Yaygın parolalar engellenmiyor",
@@ -1189,7 +1397,7 @@
         "effort": "orta",
         "businessImpact": 2,
         "likelyFalsePositive": false,
-        "owasp": "A07:2021 Tanımlama ve Kimlik Doğrulama Hataları",
+        "owasp": "A07:2025 Authentication Failures",
         "cwe": "CWE-521",
         "source": "kb"
       },
@@ -1211,6 +1419,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 3.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "rating": "Düşük",
+        "source": "kb"
+      },
       "ai": {
         "rule": "missing_referrer_policy",
         "title": "Referrer-Policy eksik",
@@ -1220,7 +1434,7 @@
         "effort": "dusuk",
         "businessImpact": 1,
         "likelyFalsePositive": false,
-        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "owasp": "A02:2025 Security Misconfiguration",
         "source": "kb"
       },
       "priorityScore": 1,
@@ -1243,6 +1457,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 3.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "rating": "Düşük",
+        "source": "kb"
+      },
       "ai": {
         "rule": "developer_comments_in_source",
         "title": "Kaynak kodda geliştirici notları",
@@ -1251,7 +1471,7 @@
         "effort": "dusuk",
         "businessImpact": 1,
         "likelyFalsePositive": false,
-        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "owasp": "A01:2025 Broken Access Control",
         "cwe": "CWE-615",
         "source": "kb"
       },
@@ -1273,6 +1493,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 0,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:N",
+        "rating": "Yok",
+        "source": "kb"
+      },
       "ai": {
         "rule": "missing_permissions_policy",
         "title": "Permissions-Policy eksik",
@@ -1281,7 +1507,7 @@
         "effort": "dusuk",
         "businessImpact": 1,
         "likelyFalsePositive": false,
-        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "owasp": "A02:2025 Security Misconfiguration",
         "source": "kb"
       },
       "priorityScore": 1,
@@ -1301,6 +1527,12 @@
         }
       ],
       "confidence": 1,
+      "cvss": {
+        "score": 0,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:N",
+        "rating": "Yok",
+        "source": "kb"
+      },
       "ai": {
         "rule": "missing_security_txt",
         "title": "security.txt yok",
@@ -1310,7 +1542,7 @@
         "effort": "dusuk",
         "businessImpact": 1,
         "likelyFalsePositive": false,
-        "owasp": "A05:2021 Güvenlik Yanlış Yapılandırması",
+        "owasp": "A02:2025 Security Misconfiguration",
         "source": "kb"
       },
       "priorityScore": 1,
@@ -1344,7 +1576,7 @@
   ],
   "audit": [
     {
-      "at": "2026-11-19T10:34:30.826Z",
+      "at": "2026-12-09T12:15:49.256Z",
       "check": "headers/cors",
       "method": "GET",
       "url": "http://localhost:4401/",
@@ -1352,7 +1584,7 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:30.946Z",
+      "at": "2026-12-09T12:15:49.377Z",
       "check": "headers/cors",
       "method": "GET",
       "url": "http://localhost:4401/api/items",
@@ -1360,23 +1592,23 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:31.066Z",
+      "at": "2026-12-09T12:15:49.498Z",
       "check": "errors/probe",
       "method": "GET",
-      "url": "http://localhost:4401/wqa-not-found-fc5rty",
+      "url": "http://localhost:4401/wqa-not-found-7y97cl",
       "purpose": "Var olmayan yol: 404 sayfası genel mi?",
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:31.186Z",
+      "at": "2026-12-09T12:15:49.618Z",
       "check": "errors/probe",
       "method": "GET",
-      "url": "http://localhost:4401/wqa-fc5rty/%E0%A4%A",
+      "url": "http://localhost:4401/wqa-7y97cl/%E0%A4%A",
       "purpose": "Bozuk URL kodlaması: hata sayfası ayrıntı veriyor mu?",
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:31.307Z",
+      "at": "2026-12-09T12:15:49.738Z",
       "check": "errors/probe",
       "method": "GET",
       "url": "http://localhost:4401/?wqa='%22%3C%3E%7B%7B",
@@ -1384,7 +1616,7 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:31.427Z",
+      "at": "2026-12-09T12:15:49.861Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "http://localhost:4401/.env",
@@ -1392,7 +1624,7 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:31.548Z",
+      "at": "2026-12-09T12:15:49.981Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "http://localhost:4401/.git/HEAD",
@@ -1400,7 +1632,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:31.669Z",
+      "at": "2026-12-09T12:15:50.101Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "http://localhost:4401/backup.zip",
@@ -1408,7 +1640,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:31.789Z",
+      "at": "2026-12-09T12:15:50.222Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "http://localhost:4401/phpinfo.php",
@@ -1416,7 +1648,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:31.909Z",
+      "at": "2026-12-09T12:15:50.344Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "http://localhost:4401/server-status",
@@ -1424,7 +1656,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:32.030Z",
+      "at": "2026-12-09T12:15:50.469Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "http://localhost:4401/ftp/",
@@ -1432,7 +1664,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:32.151Z",
+      "at": "2026-12-09T12:15:50.589Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "http://localhost:4401/uploads/",
@@ -1440,7 +1672,7 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:32.272Z",
+      "at": "2026-12-09T12:15:50.711Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "http://localhost:4401/backup/",
@@ -1448,7 +1680,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:32.392Z",
+      "at": "2026-12-09T12:15:50.831Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "http://localhost:4401/actuator/env",
@@ -1456,7 +1688,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:32.511Z",
+      "at": "2026-12-09T12:15:50.952Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "http://localhost:4401/api-docs",
@@ -1464,7 +1696,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:32.632Z",
+      "at": "2026-12-09T12:15:51.072Z",
       "check": "owasp/sensitive-path",
       "method": "GET",
       "url": "http://localhost:4401/.well-known/security.txt",
@@ -1472,7 +1704,7 @@
       "status": 404
     },
     {
-      "at": "2026-11-19T10:34:32.752Z",
+      "at": "2026-12-09T12:15:51.192Z",
       "check": "owasp/baseline",
       "method": "GET",
       "url": "http://localhost:4401/api/items?q=a",
@@ -1480,15 +1712,15 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:32.873Z",
+      "at": "2026-12-09T12:15:51.313Z",
       "check": "owasp/reflected-xss",
       "method": "GET",
-      "url": "http://localhost:4401/api/items?q=wqa3x3vt%22%3Cwqa3x3vt%3E",
+      "url": "http://localhost:4401/api/items?q=wqaj1rwz%22%3Cwqaj1rwz%3E",
       "purpose": "Yansıyan XSS işaretçisi: q",
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:32.994Z",
+      "at": "2026-12-09T12:15:51.433Z",
       "check": "owasp/sqli-error",
       "method": "GET",
       "url": "http://localhost:4401/api/items?q=a%27",
@@ -1496,7 +1728,7 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:33.114Z",
+      "at": "2026-12-09T12:15:51.555Z",
       "check": "owasp/sqli-error",
       "method": "GET",
       "url": "http://localhost:4401/api/items?q=a%27%29",
@@ -1504,7 +1736,7 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:33.234Z",
+      "at": "2026-12-09T12:15:51.676Z",
       "check": "owasp/sqli-error",
       "method": "GET",
       "url": "http://localhost:4401/api/items?q=a%22%27",
@@ -1512,7 +1744,7 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:33.354Z",
+      "at": "2026-12-09T12:15:51.796Z",
       "check": "owasp/sqli-error",
       "method": "GET",
       "url": "http://localhost:4401/api/items?q=a%22",
@@ -1520,7 +1752,7 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:33.474Z",
+      "at": "2026-12-09T12:15:51.916Z",
       "check": "owasp/baseline",
       "method": "GET",
       "url": "http://localhost:4401/search?q=kitap",
@@ -1528,15 +1760,15 @@
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:33.594Z",
+      "at": "2026-12-09T12:15:52.036Z",
       "check": "owasp/reflected-xss",
       "method": "GET",
-      "url": "http://localhost:4401/search?q=wqakxnm0%22%3Cwqakxnm0%3E",
+      "url": "http://localhost:4401/search?q=wqa8gxb0%22%3Cwqa8gxb0%3E",
       "purpose": "Yansıyan XSS işaretçisi: q",
       "status": 200
     },
     {
-      "at": "2026-11-19T10:34:33.714Z",
+      "at": "2026-12-09T12:15:52.156Z",
       "check": "owasp/sqli-error",
       "method": "GET",
       "url": "http://localhost:4401/search?q=kitap%27",
@@ -1544,7 +1776,7 @@
       "status": 500
     },
     {
-      "at": "2026-11-19T10:34:33.834Z",
+      "at": "2026-12-09T12:15:52.276Z",
       "check": "owasp/open-redirect",
       "method": "GET",
       "url": "http://localhost:4401/go?url=https%3A%2F%2Fwqa-redirect.invalid%2F",
@@ -1552,70 +1784,70 @@
       "status": 302
     },
     {
-      "at": "2026-11-19T10:34:35.045Z",
+      "at": "2026-12-09T12:15:53.657Z",
       "check": "auth/password-policy",
       "method": "TYPE",
       "url": "http://localhost:4401/register",
       "purpose": "Kayıt formuna zayıf parola yazıp istemci doğrulamasını okuma (gönderim yok)"
     },
     {
-      "at": "2026-11-19T10:34:36.920Z",
+      "at": "2026-12-09T12:15:55.604Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "http://localhost:4401/login",
-      "purpose": "Başarısız giriş denemesi #1 (kullanıcı: wqa-probe-akokqk@invalid.example)"
+      "purpose": "Başarısız giriş denemesi #1 (kullanıcı: wqa-probe-ki423x@invalid.example)"
     },
     {
-      "at": "2026-11-19T10:34:37.823Z",
+      "at": "2026-12-09T12:15:56.542Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "http://localhost:4401/login",
-      "purpose": "Başarısız giriş denemesi #2 (kullanıcı: wqa-probe-tyxj9w@invalid.example)"
+      "purpose": "Başarısız giriş denemesi #2 (kullanıcı: wqa-probe-v143hy@invalid.example)"
     },
     {
-      "at": "2026-11-19T10:34:38.742Z",
+      "at": "2026-12-09T12:15:57.481Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "http://localhost:4401/login",
-      "purpose": "Başarısız giriş denemesi #3 (kullanıcı: wqa-probe-hsqijj@invalid.example)"
+      "purpose": "Başarısız giriş denemesi #3 (kullanıcı: wqa-probe-wg8q3b@invalid.example)"
     },
     {
-      "at": "2026-11-19T10:34:39.652Z",
+      "at": "2026-12-09T12:15:58.421Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "http://localhost:4401/login",
-      "purpose": "Başarısız giriş denemesi #4 (kullanıcı: wqa-probe-afxaqd@invalid.example)"
+      "purpose": "Başarısız giriş denemesi #4 (kullanıcı: wqa-probe-4pi9ke@invalid.example)"
     },
     {
-      "at": "2026-11-19T10:34:40.556Z",
+      "at": "2026-12-09T12:15:59.346Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "http://localhost:4401/login",
-      "purpose": "Başarısız giriş denemesi #5 (kullanıcı: wqa-probe-3ldrsr@invalid.example)"
+      "purpose": "Başarısız giriş denemesi #5 (kullanıcı: wqa-probe-dhavly@invalid.example)"
     },
     {
-      "at": "2026-11-19T10:34:41.461Z",
+      "at": "2026-12-09T12:16:00.263Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "http://localhost:4401/login",
-      "purpose": "Başarısız giriş denemesi #6 (kullanıcı: wqa-probe-ezyqw8@invalid.example)"
+      "purpose": "Başarısız giriş denemesi #6 (kullanıcı: wqa-probe-jhdi3y@invalid.example)"
     },
     {
-      "at": "2026-11-19T10:34:42.368Z",
+      "at": "2026-12-09T12:16:01.191Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "http://localhost:4401/login",
-      "purpose": "Başarısız giriş denemesi #7 (kullanıcı: wqa-probe-e619i3@invalid.example)"
+      "purpose": "Başarısız giriş denemesi #7 (kullanıcı: wqa-probe-j4v10y@invalid.example)"
     },
     {
-      "at": "2026-11-19T10:34:43.279Z",
+      "at": "2026-12-09T12:16:02.108Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "http://localhost:4401/login",
-      "purpose": "Başarısız giriş denemesi #8 (kullanıcı: wqa-probe-qpypy5@invalid.example)"
+      "purpose": "Başarısız giriş denemesi #8 (kullanıcı: wqa-probe-q8topu@invalid.example)"
     },
     {
-      "at": "2026-11-19T10:34:44.196Z",
+      "at": "2026-12-09T12:16:03.021Z",
       "check": "auth/login-probe",
       "method": "POST",
       "url": "http://localhost:4401/login",

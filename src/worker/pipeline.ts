@@ -1,5 +1,6 @@
 import * as cheerio from "cheerio";
 import type { Browser } from "playwright";
+import { installFetchProxy } from "../util/egress.js";
 import { launchBrowser, newBrowserContext, setSessionCookies } from "../browser.js";
 import { aiAvailable } from "../ai/client.js";
 import { explainFindings } from "../ai/explain.js";
@@ -35,6 +36,7 @@ import { collectSecurityData } from "../security/collect.js";
 import { checklistStats, evaluateChecklist, type ChecklistRow } from "../security/controls.js";
 import { ActiveProber } from "../security/prober.js";
 import { kbExplanation } from "../security/remediation.js";
+import { applyCvss } from "../security/severity.js";
 import { decideActiveScope, isLabHost, type ScopeDecision } from "../security/scope.js";
 
 export interface PipelineInput extends ScanOptions {
@@ -70,6 +72,7 @@ export interface PipelineResult {
  * viewport değişimi yeniden yükleme gerektirir.
  */
 export async function runScan(input: PipelineInput): Promise<PipelineResult> {
+  await installFetchProxy();
   const startedAt = Date.now();
   const progress = async (p: number, stage: string) => {
     logger.debug({ scanId: input.scanId, p, stage }, "ilerleme");
@@ -219,6 +222,8 @@ export async function runScan(input: PipelineInput): Promise<PipelineResult> {
 
     /* ---------------- 5) Skorlama ve gruplama ---------------- */
     await progress(85, "Bulgular değerlendiriliyor");
+    // Önem derecesi = CVSS v3.1 nitel ölçeği (src/security/severity.ts)
+    applyCvss(findings);
     const rawGroups = groupFindings(findings);
     const score = computeScore(rawGroups);
     const checklist = evaluateChecklist(rawGroups, categories, scope.allowed);

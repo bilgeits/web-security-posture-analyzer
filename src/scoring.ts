@@ -1,24 +1,38 @@
 import type { AiExplanation, Category, Finding, FindingGroup, Severity } from "./types.js";
 import { CATEGORIES } from "./types.js";
 
-/** Her bulgunun genel skordan düşürdüğü puan. */
-const SEVERITY_WEIGHT: Record<Severity, number> = {
-  blocker: 30,
-  critical: 12,
-  major: 5,
-  minor: 1.5,
+/**
+ * PUANLAMA YÖNTEMİ (CVSS v3.1 tabanlı)
+ *
+ * Her bulgu grubunun cezası = CVSS v3.1 temel puanı (0–10)
+ *                             × tekrar çarpanı (1 + log10(sayfa sayısı))
+ *                             × güven (0–1)
+ *
+ * CVSS puanı iki kaynaktan gelir (src/security/severity.ts):
+ *   - CVE'li bulgular (zafiyetli kütüphane): OSV.dev / GitHub Advisory kaydındaki
+ *     CVSS vektörü, FIRST formülüyle puanlanır.
+ *   - CVE'siz bulgular (eksik başlık, SQLi, rate limit vb.): bu projenin her
+ *     kural için gerekçesiyle yazdığı CVSS v3.1 vektörü (remediation.ts).
+ *
+ * Bilgi tabanında kaydı olmayan bulgularda (güvenlik dışı kategoriler) CVSS
+ * nitel ölçeğinin temsilci değeri kullanılır.
+ */
+export const FALLBACK_CVSS: Record<Severity, number> = {
+  blocker: 9.5, // Kritik 9.0–10.0
+  critical: 8.0, // Yüksek 7.0–8.9
+  major: 5.5, // Orta 4.0–6.9
+  minor: 2.0, // Düşük 0.1–3.9
   info: 0,
 };
 
 /**
- * Aynı kuralın tekrarı azalan getiriyle cezalandırılır.
- * 40 sayfada eksik meta description = 40 × 5 puan değil.
- * Bu olmadan büyük siteler her zaman 0 alır ve skor anlamsızlaşır.
+ * Aynı kuralın tekrarı azalan getiriyle cezalandırılır: eksik bir başlık
+ * 40 sayfada da tek bir sunucu ayarıyla düzelir, 40 kat ceza anlamsızdır.
  */
-function groupPenalty(severity: Severity, occurrences: number, confidence: number): number {
-  const base = SEVERITY_WEIGHT[severity];
-  const scaled = base * (1 + Math.log10(Math.max(occurrences, 1)));
-  return scaled * confidence;
+function groupPenalty(g: FindingGroup): number {
+  const base = g.cvss?.score ?? FALLBACK_CVSS[g.severity];
+  const scaled = base * (1 + Math.log10(Math.max(g.pages.length, 1)));
+  return scaled * g.confidence;
 }
 
 /**
@@ -36,9 +50,9 @@ function penaltyToScore(penalty: number, halfPoint: number): number {
 }
 
 /** Genel skor için yarılanma noktası — kalibrasyon buradan ayarlanır. */
-const OVERALL_HALF_POINT = 80;
+export const OVERALL_HALF_POINT = 80;
 /** Kategori skorları daha az bulgu içerdiği için daha hassas eşik. */
-const CATEGORY_HALF_POINT = 40;
+export const CATEGORY_HALF_POINT = 40;
 
 export interface ScoreResult {
   score: number;
@@ -60,7 +74,7 @@ export function computeScore(groups: FindingGroup[]): ScoreResult {
 
   for (const g of groups) {
     if (g.severity === "info") continue;
-    const penalty = groupPenalty(g.severity, g.pages.length, g.confidence);
+    const penalty = groupPenalty(g);
     totalPenalty += penalty;
     categoryPenalty[g.category] += penalty;
     categoryHasFindings[g.category] = true;
@@ -112,6 +126,7 @@ export function groupFindings(findings: Finding[]): FindingGroup[] {
       if (existing.evidence.length < 5) existing.evidence.push(f.evidence);
       // En yüksek önem derecesi grubu temsil eder
       if (severityRank(f.severity) > severityRank(existing.severity)) existing.severity = f.severity;
+      if (f.cvss && (!existing.cvss || f.cvss.score > existing.cvss.score)) existing.cvss = f.cvss;
       existing.confidence = Math.max(existing.confidence, f.confidence ?? 1);
     } else {
       map.set(key, {
@@ -122,6 +137,7 @@ export function groupFindings(findings: Finding[]): FindingGroup[] {
         pages: [f.pageUrl],
         evidence: [f.evidence],
         confidence: f.confidence ?? 1,
+        cvss: f.cvss,
       });
     }
   }
@@ -262,10 +278,11 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   visual: "Görsel Değişiklikler",
 };
 
+/** CVSS v3.1 nitel şiddet ölçeği (FIRST): Kritik / Yüksek / Orta / Düşük / Yok */
 export const SEVERITY_LABELS: Record<Severity, string> = {
-  blocker: "Engelleyici",
-  critical: "Kritik",
-  major: "Önemli",
-  minor: "Küçük",
+  blocker: "Kritik",
+  critical: "Yüksek",
+  major: "Orta",
+  minor: "Düşük",
   info: "Bilgi",
 };

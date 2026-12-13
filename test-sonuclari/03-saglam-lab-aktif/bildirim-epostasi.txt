@@ -7,4 +7,4 @@ Yetkilendirilmiş kapsamda uygulamanızın güvenlik durum değerlendirmesini ta
 Ayrıntılı bulgular, kanıtlar ve düzeltme önerileri ekteki raporda. Düzeltmeler sonrası yeniden test öneririz.
 
 İyi çalışmalar,
-Proje Ekibi
+Web Security Posture Analyzer

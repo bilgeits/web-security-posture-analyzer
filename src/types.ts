@@ -50,6 +50,21 @@ export interface Finding {
    * 0.6 altındaki bulgular rapora "gözden geçirin" notuyla girer.
    */
   confidence?: number;
+  /** CVSS v3.1 şiddet puanı (güvenlik bulguları için; src/security/severity.ts atar) */
+  cvss?: CvssInfo;
+}
+
+export interface CvssInfo {
+  /** 0.0–10.0 temel puan */
+  score: number;
+  /** Ör. "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H" */
+  vector: string;
+  /** Yok / Düşük / Orta / Yüksek / Kritik (CVSS v3.1 nitel ölçeği) */
+  rating: string;
+  /** Puanın kaynağı: "osv" = OSV/GitHub Advisory CVE kaydı, "kb" = bu projenin değerlendirici vektörü */
+  source: "osv" | "kb" | "yerel-liste";
+  /** Puanın dayandığı CVE / GHSA kimlikleri (varsa) */
+  ids?: string[];
 }
 
 /* ------------------------------------------------------------------ */
@@ -285,6 +300,8 @@ export interface FindingGroup {
   pages: string[];
   evidence: Record<string, unknown>[];
   confidence: number;
+  /** Gruptaki en yüksek CVSS puanı */
+  cvss?: CvssInfo;
 }
 
 export interface AiExplanation {
@@ -302,7 +319,7 @@ export interface AiExplanation {
   businessImpact: number;
   /** AI bu bulgunun yanlış pozitif olabileceğini düşünüyorsa true */
   likelyFalsePositive: boolean;
-  /** OWASP Top 10 2021 eşlemesi (güvenlik bulguları için) */
+  /** OWASP Top 10:2025 eşlemesi (güvenlik bulguları için) */
   owasp?: string;
   /** İlgili CWE kimliği */
   cwe?: string;

@@ -10,6 +10,9 @@ import { decideActiveScope, isLabHost } from "../src/security/scope.js";
 import { runScan, type PipelineResult } from "../src/worker/pipeline.js";
 import { startHardenedLab, startWeakLab, type Lab } from "./security-labs.js";
 
+// Testler ağdan bağımsız ve tekrarlanabilir olsun: OSV.dev yerine yerel listeye düş.
+process.env.OSV_OFFLINE ??= "1";
+
 /**
  * Güvenlik analizörünün kontrollü hedeflerde doğrulanması.
  *

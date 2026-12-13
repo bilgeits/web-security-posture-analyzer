@@ -5,6 +5,9 @@ import { runScan } from "../src/worker/pipeline.js";
 import type { PipelineResult } from "../src/worker/pipeline.js";
 import { startFixtureSite } from "./fixture-site.js";
 
+// Testler ağdan bağımsız ve tekrarlanabilir olsun: OSV.dev yerine yerel listeye düş.
+process.env.OSV_OFFLINE ??= "1";
+
 /**
  * Uçtan uca doğrulama: kasıtlı hatalarla dolu yerel siteyi tarayıp
  * beklenen bulguların üretildiğini kontrol eder.

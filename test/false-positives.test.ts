@@ -6,6 +6,9 @@ import type { PipelineResult } from "../src/worker/pipeline.js";
 import { isSharedHost, isPreviewHost } from "../src/checks/launch.js";
 import { startFixtureSite } from "./fixture-site.js";
 
+// Testler ağdan bağımsız ve tekrarlanabilir olsun: OSV.dev yerine yerel listeye düş.
+process.env.OSV_OFFLINE ??= "1";
+
 /**
  * decisionai-fawn.vercel.app taramasından çıkan yanlış-pozitifleri kilitleyen
  * regresyon testleri. Her biri gerçek bir hatayı temsil ediyor.

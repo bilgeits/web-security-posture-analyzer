@@ -186,7 +186,8 @@
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const STATUS_TR = { PASS: "GEÇTİ", FAIL: "BAŞARISIZ", WARN: "UYARI", MANUAL: "MANUEL", "N/A": "UYGULANAMAZ", NOT_TESTED: "TEST EDİLMEDİ" };
-const SEV_TR = { blocker: "Engelleyici", critical: "Kritik", major: "Önemli", minor: "Küçük" };
+const SEV_TR = { blocker: "Kritik", critical: "Yüksek", major: "Orta", minor: "Düşük", info: "Bilgi" };
+const CVSS_SRC = { osv: "OSV.dev", kb: "kural vektörü", "yerel-liste": "yerel liste" };
 let targetsCache = [];
 let followingId = null;
 
@@ -345,13 +346,13 @@ function showResult(r, url) {
   $("openHtml").href = r.reportHtml;
   $("openPdf").href = r.reportPdf;
 
-  $("tab-checklist").innerHTML = `<div class="tablewrap"><table><thead><tr><th>Kod</th><th>Kontrol</th><th>OWASP</th><th>Tür</th><th>Sonuç</th><th>Kanıt (kural)</th></tr></thead><tbody>${
-    r.checklist.map((c) => `<tr><td class="mono">${esc(c.id)}</td><td>${esc(c.title)}</td><td>${esc(c.owasp)}</td><td>${esc(c.mode)}</td>
+  $("tab-checklist").innerHTML = `<div class="tablewrap"><table><thead><tr><th>Kod</th><th>Kontrol</th><th>OWASP 2025</th><th>2021</th><th>Tür</th><th>Sonuç</th><th>Kanıt (kural)</th></tr></thead><tbody>${
+    r.checklist.map((c) => `<tr><td class="mono">${esc(c.id)}</td><td>${esc(c.title)}</td><td>${esc(c.owasp)}:2025</td><td class="hint">${esc(c.owasp2021 || "")}</td><td>${esc(c.mode)}</td>
       <td><span class="st st-${c.status === "N/A" ? "NA" : c.status}">${STATUS_TR[c.status] ?? c.status}</span></td>
       <td class="mono">${esc(c.evidenceRules.join(", "))}</td></tr>`).join("")}</tbody></table></div>`;
 
-  $("tab-findings").innerHTML = r.findings.length ? `<div class="tablewrap"><table><thead><tr><th>Önem</th><th>Bulgu</th><th>OWASP / CWE</th><th>Sayfa</th></tr></thead><tbody>${
-    r.findings.map((f) => `<tr><td class="sev-${esc(f.severity)}">${SEV_TR[f.severity] ?? f.severity}</td><td>${esc(f.title)}<div class="hint mono">${esc(f.rule)}${f.confidence < 0.6 ? " · düşük güven" : ""}</div></td>
+  $("tab-findings").innerHTML = r.findings.length ? `<div class="tablewrap"><table><thead><tr><th>Önem</th><th>CVSS 3.1</th><th>Bulgu</th><th>OWASP / CWE</th><th>Sayfa</th></tr></thead><tbody>${
+    r.findings.map((f) => `<tr><td class="sev-${esc(f.severity)}">${SEV_TR[f.severity] ?? f.severity}</td><td>${f.cvss ? `<strong>${f.cvss.score.toFixed(1)}</strong><div class="hint">${esc(CVSS_SRC[f.cvss.source] || f.cvss.source)}${f.cvss.ids && f.cvss.ids.length ? " · " + esc(f.cvss.ids.join(", ")) : ""}</div>` : "—"}</td><td>${esc(f.title)}<div class="hint mono">${esc(f.rule)}${f.confidence < 0.6 ? " · düşük güven" : ""}</div></td>
       <td>${esc((f.owasp || "").split(" ")[0])}${f.cwe ? " · " + esc(f.cwe) : ""}</td><td>${f.pages}</td></tr>`).join("")}</tbody></table></div>` : `<div class="note">Bulgu yok.</div>`;
 
   $("tab-audit").innerHTML = r.audit.length ? `<p class="hint">Aktif testlerde hedefe gönderilen her istek (${r.audit.length} istek):</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Test</th><th>Amaç</th><th>İstek</th><th>Yanıt</th></tr></thead><tbody>${

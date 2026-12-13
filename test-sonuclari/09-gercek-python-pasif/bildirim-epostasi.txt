@@ -1,0 +1,15 @@
+Konu: Web uygulaması güvenlik değerlendirme sonuçları
+
+Merhaba [MÜŞTERİ],
+
+Yetkilendirilmiş kapsamda uygulamanızın güvenlik durum değerlendirmesini tamamladık. Genel durum: orta (65/100).
+
+Öncelikli konular:
+- Üçüncü taraf script'lerde bütünlük kontrolü yok
+- Bilinen açığı olan JavaScript kütüphanesi
+- CSP yalnızca rapor modunda
+
+Ayrıntılı bulgular, kanıtlar ve düzeltme önerileri ekteki raporda. Düzeltmeler sonrası yeniden test öneririz.
+
+İyi çalışmalar,
+Web Security Posture Analyzer

@@ -1,0 +1,549 @@
+{
+  "target": "https://www.amazon.com.tr",
+  "scannedAt": "2026-12-09T12:11:10.753Z",
+  "mode": "passive",
+  "scope": {
+    "allowed": false,
+    "reason": "Pasif mod: aktif testler için açık yetki beyanı verilmedi."
+  },
+  "score": {
+    "score": 80,
+    "grade": "B",
+    "categoryScores": {
+      "tls": 100,
+      "headers": 85,
+      "cookies": 100,
+      "auth": 100,
+      "errors": 100,
+      "owasp": 76,
+      "links": 100,
+      "forms": 100,
+      "mobile": 100,
+      "seo": 100,
+      "perf": 100,
+      "spelling": 100,
+      "a11y": 100,
+      "security": 100,
+      "content": 100,
+      "legal": 100,
+      "analytics": 100,
+      "launch": 100,
+      "cms": 100,
+      "visual": 100
+    },
+    "counts": {
+      "blocker": 0,
+      "critical": 0,
+      "major": 4,
+      "minor": 4,
+      "info": 0
+    }
+  },
+  "checklist": [
+    {
+      "id": "TLS-01",
+      "title": "Uygulama yalnızca HTTPS üzerinden sunuluyor",
+      "owasp": "A04",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-02",
+      "title": "Geçerli ve güvenilir TLS sertifikası",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-03",
+      "title": "Yalnızca TLS 1.2+ protokolleri",
+      "owasp": "A04",
+      "mode": "pasif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-04",
+      "title": "HSTS etkin ve yeterli süreli",
+      "owasp": "A04",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "TLS-05",
+      "title": "Karışık içerik (mixed content) yok",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "HDR-01",
+      "title": "Content-Security-Policy tanımlı ve güçlü",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "weak_csp"
+      ]
+    },
+    {
+      "id": "HDR-02",
+      "title": "Clickjacking koruması (XFO / frame-ancestors)",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "HDR-03",
+      "title": "X-Content-Type-Options: nosniff",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "HDR-04",
+      "title": "Referrer-Policy / Permissions-Policy",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "missing_referrer_policy"
+      ]
+    },
+    {
+      "id": "HDR-05",
+      "title": "Sunucu/çerçeve sürüm bilgisi gizli",
+      "owasp": "A01",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "HDR-06",
+      "title": "CORS politikası kısıtlı",
+      "owasp": "A02",
+      "mode": "aktif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "CK-01",
+      "title": "Çerezlerde Secure bayrağı",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "CK-02",
+      "title": "Oturum çerezlerinde HttpOnly",
+      "owasp": "A02",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "CK-03",
+      "title": "Çerezlerde SameSite özniteliği",
+      "owasp": "A01",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-01",
+      "title": "Çok faktörlü kimlik doğrulama (MFA) mevcut",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-02",
+      "title": "Parola politikası (min. 8 karakter, yaygın parola engeli)",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-03",
+      "title": "Giriş denemelerinde hız sınırlaması (rate limiting)",
+      "owasp": "A07",
+      "mode": "aktif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-04",
+      "title": "Genel giriş hata mesajı (kullanıcı numaralandırma yok)",
+      "owasp": "A07",
+      "mode": "aktif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "AUTH-05",
+      "title": "Kimlik bilgileri güvenli taşınıyor (POST + HTTPS)",
+      "owasp": "A06",
+      "mode": "pasif",
+      "status": "N/A",
+      "evidenceRules": []
+    },
+    {
+      "id": "ERR-01",
+      "title": "Hata mesajları genel (stack trace / iç yol yok)",
+      "owasp": "A10",
+      "mode": "aktif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-01",
+      "title": "SQL enjeksiyonu (hata tabanlı) yok",
+      "owasp": "A05",
+      "mode": "aktif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-02",
+      "title": "Yansıyan XSS yok",
+      "owasp": "A05",
+      "mode": "aktif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-03",
+      "title": "Açık yönlendirme yok",
+      "owasp": "A01",
+      "mode": "aktif",
+      "status": "NOT_TESTED",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-04",
+      "title": "Hassas dosya/dizin açıkta değil, dizin listeleme kapalı",
+      "owasp": "A01",
+      "mode": "aktif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-05",
+      "title": "Kaynak kodda sır/anahtar yok",
+      "owasp": "A07",
+      "mode": "pasif",
+      "status": "WARN",
+      "evidenceRules": [
+        "developer_comments_in_source"
+      ]
+    },
+    {
+      "id": "OWA-06",
+      "title": "Bilinen açıklı istemci kütüphanesi yok",
+      "owasp": "A03",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    },
+    {
+      "id": "OWA-07",
+      "title": "Üçüncü taraf script bütünlüğü (SRI)",
+      "owasp": "A08",
+      "mode": "pasif",
+      "status": "FAIL",
+      "evidenceRules": [
+        "third_party_script_without_sri"
+      ]
+    },
+    {
+      "id": "OWA-08",
+      "title": "Formlarda CSRF koruması",
+      "owasp": "A01",
+      "mode": "pasif",
+      "status": "PASS",
+      "evidenceRules": []
+    }
+  ],
+  "groups": [
+    {
+      "key": "owasp:third_party_script_without_sri",
+      "category": "owasp",
+      "rule": "third_party_script_without_sri",
+      "severity": "major",
+      "pages": [
+        "https://www.amazon.com.tr/",
+        "https://www.amazon.com.tr/gp/bestsellers?ref_=nav_cs_bestsellers",
+        "https://www.amazon.com.tr/b?ie=UTF8&node=96334912031"
+      ],
+      "evidence": [
+        {
+          "scripts": [
+            "https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery",
+            "https://m.media-amazon.com/images/I/41f8blgo6jL.js?AUIClients/PRIVCONAssets-centralized-prompting",
+            "https://m.media-amazon.com/images/I/11J1WJh9jNL.js?AUIClients/PRIVCONAssets-stub",
+            "https://m.media-amazon.com/images/I/21Yni+jKzkL.js?AUIClients/GWMMetricsJS#isWindowDisplay-true",
+            "https://m.media-amazon.com/images/I/01rGP6HIADL.js?AUIClients/GenericObservableJS"
+          ],
+          "note": "Üçüncü taraf script'te Subresource Integrity yok — CDN ele geçirilirse kod değiştirilebilir"
+        },
+        {
+          "scripts": [
+            "https://m.media-amazon.com/images/I/41f8blgo6jL.js?AUIClients/PRIVCONAssets-centralized-prompting",
+            "https://m.media-amazon.com/images/I/11J1WJh9jNL.js?AUIClients/PRIVCONAssets-stub",
+            "https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery",
+            "https://m.media-amazon.com/images/I/11I0WXrZVoL._RC|11Y+5x+kkTL.js,51IrWwn6GEL.js,115zbyk371L.js,11GgN1+C7hL.js,01+z+uIeJ-L.js,01Aie6L4uGL.js,21NadQlXUWL.js,01vRf9id2EL.js,31on-La90vL.js,11a7qqY8xXL.js,11PZSUl3FLL.js,51C4kaFbiAL.js,11FhdH2HZwL.js,11wb9K3sw0L.js,11BrgrMAHUL.js,11dKU9zhD1L.js,21F6z4HaEVL.js,01Svfxfy8OL.js,61lbT4bHNWL.js,01ikBbTAneL.js,31xywoXPfpL.js,41gKAsrdQOL.js,01qXJuwGmxL.js,01WlsjNmqIL.js,11F929pmpYL.js,31dUhXzzjYL.js,01rpauTep4L.js,012uz3cMRNL.js,011FfPwYqHL.js,21P5VvHf-XL.js,01pTq+jF06L.js,21kN0q4IA-L.js,0105nvqLd4L.js,11vb6P5C5AL.js,01BPy52D8CL.js_.js?AUIClients/AmazonUI",
+            "https://m.media-amazon.com/images/I/516npEhK50L.js?AUIClients/CardJsRuntimeBuzzCopyBuild"
+          ],
+          "note": "Üçüncü taraf script'te Subresource Integrity yok — CDN ele geçirilirse kod değiştirilebilir"
+        },
+        {
+          "scripts": [
+            "https://m.media-amazon.com/images/I/41f8blgo6jL.js?AUIClients/PRIVCONAssets-centralized-prompting",
+            "https://m.media-amazon.com/images/I/11J1WJh9jNL.js?AUIClients/PRIVCONAssets-stub",
+            "https://m.media-amazon.com/images/I/0152SLDk8CL.js?AUIClients/OctopusBrowsePageAssets",
+            "https://m.media-amazon.com/images/I/61xJcNKKLXL.js?AUIClients/AmazonUIjQuery",
+            "https://m.media-amazon.com/images/I/11I0WXrZVoL._RC|11Y+5x+kkTL.js,51IrWwn6GEL.js,115zbyk371L.js,11GgN1+C7hL.js,01+z+uIeJ-L.js,01Aie6L4uGL.js,21NadQlXUWL.js,01vRf9id2EL.js,31on-La90vL.js,11a7qqY8xXL.js,11PZSUl3FLL.js,51C4kaFbiAL.js,11FhdH2HZwL.js,11wb9K3sw0L.js,11BrgrMAHUL.js,11dKU9zhD1L.js,21F6z4HaEVL.js,01Svfxfy8OL.js,61lbT4bHNWL.js,01ikBbTAneL.js,31xywoXPfpL.js,41gKAsrdQOL.js,01qXJuwGmxL.js,01WlsjNmqIL.js,11F929pmpYL.js,31dUhXzzjYL.js,01rpauTep4L.js,012uz3cMRNL.js,011FfPwYqHL.js,21P5VvHf-XL.js,01pTq+jF06L.js,21kN0q4IA-L.js,0105nvqLd4L.js,11vb6P5C5AL.js,01BPy52D8CL.js_.js?AUIClients/AmazonUI"
+          ],
+          "note": "Üçüncü taraf script'te Subresource Integrity yok — CDN ele geçirilirse kod değiştirilebilir"
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 4.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "third_party_script_without_sri",
+        "title": "Üçüncü taraf script'lerde bütünlük kontrolü yok",
+        "impact": "CDN ele geçirilirse sitenize zararlı kod enjekte edilebilir (tedarik zinciri saldırısı).",
+        "fix": "Sabit sürümlü dış script'lere integrity ve crossorigin öznitelikleri ekleyin.",
+        "codeSnippet": "<script src=\"https://cdn.example/lib@1.2.3.min.js\" integrity=\"sha384-...\" crossorigin=\"anonymous\"></script>",
+        "effort": "dusuk",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A08:2025 Software or Data Integrity Failures",
+        "cwe": "CWE-353",
+        "source": "kb"
+      },
+      "priorityScore": 2.48,
+      "isQuickWin": true
+    },
+    {
+      "key": "owasp:developer_comments_in_source",
+      "category": "owasp",
+      "rule": "developer_comments_in_source",
+      "severity": "minor",
+      "pages": [
+        "https://www.amazon.com.tr/",
+        "https://www.amazon.com.tr/gp/bestsellers?ref_=nav_cs_bestsellers",
+        "https://www.amazon.com.tr/b?ie=UTF8&node=96334912031"
+      ],
+      "evidence": [
+        {
+          "count": 1,
+          "samples": [
+            "<!-- window.$Nav && $Nav.declare('config.fixedBarBeacon',true); window.$Nav && $Nav.when(\"data\").run…"
+          ]
+        },
+        {
+          "count": 1,
+          "samples": [
+            "<!-- window.$Nav && $Nav.declare('config.fixedBarBeacon',false); window.$Nav && $Nav.when(\"data\").ru…"
+          ]
+        },
+        {
+          "count": 1,
+          "samples": [
+            "<!-- window.$Nav && $Nav.declare('config.fixedBarBeacon',false); window.$Nav && $Nav.when(\"data\").ru…"
+          ]
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 3.7,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+        "rating": "Düşük",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "developer_comments_in_source",
+        "title": "Kaynak kodda geliştirici notları",
+        "impact": "HTML yorumları iç bilgiler (parola ipuçları, yönetici yolları) içerebilir.",
+        "fix": "Derleme sırasında HTML yorumlarını temizleyin.",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A01:2025 Broken Access Control",
+        "cwe": "CWE-615",
+        "source": "kb"
+      },
+      "priorityScore": 1.24,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:weak_csp",
+      "category": "headers",
+      "rule": "weak_csp",
+      "severity": "major",
+      "pages": [
+        "https://www.amazon.com.tr/"
+      ],
+      "evidence": [
+        {
+          "csp": "upgrade-insecure-requests;report-uri https://metrics.media-amazon.com/",
+          "issues": [
+            "script-src/default-src tanımlı değil",
+            "object-src 'none' yok",
+            "base-uri tanımlı değil"
+          ]
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 4.2,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:N",
+        "rating": "Orta",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "weak_csp",
+        "title": "CSP var ama zayıf",
+        "impact": "'unsafe-inline', 'unsafe-eval' veya joker kaynaklar CSP'nin XSS'e karşı korumasını büyük ölçüde etkisizleştirir.",
+        "fix": "Satır içi script'leri nonce/hash ile işaretleyin, 'unsafe-*' ifadelerini kaldırın, object-src 'none' ve base-uri 'self' ekleyin.",
+        "effort": "orta",
+        "businessImpact": 2,
+        "likelyFalsePositive": false,
+        "owasp": "A06:2025 Insecure Design",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "headers:missing_referrer_policy",
+      "category": "headers",
+      "rule": "missing_referrer_policy",
+      "severity": "minor",
+      "pages": [
+        "https://www.amazon.com.tr/"
+      ],
+      "evidence": [
+        {
+          "header": "referrer-policy",
+          "note": "Referrer-Policy yok — URL'deki token/parametreler üçüncü taraflara sızabilir"
+        }
+      ],
+      "confidence": 1,
+      "cvss": {
+        "score": 3.1,
+        "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+        "rating": "Düşük",
+        "source": "kb"
+      },
+      "ai": {
+        "rule": "missing_referrer_policy",
+        "title": "Referrer-Policy eksik",
+        "impact": "URL'de taşınan token veya kişisel veriler dış sitelere Referer başlığıyla sızabilir.",
+        "fix": "Referrer-Policy: strict-origin-when-cross-origin ekleyin.",
+        "codeSnippet": "add_header Referrer-Policy \"strict-origin-when-cross-origin\" always;",
+        "effort": "dusuk",
+        "businessImpact": 1,
+        "likelyFalsePositive": false,
+        "owasp": "A02:2025 Security Misconfiguration",
+        "source": "kb"
+      },
+      "priorityScore": 1,
+      "isQuickWin": false
+    },
+    {
+      "key": "auth:login_form_not_found",
+      "category": "auth",
+      "rule": "login_form_not_found",
+      "severity": "info",
+      "pages": [
+        "https://www.amazon.com.tr"
+      ],
+      "evidence": [
+        {
+          "note": "Giriş formu bulunamadı — kimlik doğrulama testleri uygulanamadı"
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "auth:registration_form_not_found",
+      "category": "auth",
+      "rule": "registration_form_not_found",
+      "severity": "info",
+      "pages": [
+        "https://www.amazon.com.tr"
+      ],
+      "evidence": [
+        {
+          "note": "Kayıt formu bulunamadı — parola politikası dışarıdan doğrulanamadı"
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "cookies:no_cookies_observed",
+      "category": "cookies",
+      "rule": "no_cookies_observed",
+      "severity": "info",
+      "pages": [
+        "https://www.amazon.com.tr"
+      ],
+      "evidence": [
+        {
+          "note": "Taranan sayfalarda sunucu çerez ayarlamadı (giriş sonrası çerezler test edilemedi)"
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    },
+    {
+      "key": "tls:tls_measurement_unavailable",
+      "category": "tls",
+      "rule": "tls_measurement_unavailable",
+      "severity": "info",
+      "pages": [
+        "https://www.amazon.com.tr"
+      ],
+      "evidence": [
+        {
+          "note": "Tarama bir HTTPS vekili üzerinden yapıldı; vekil TLS'i yeniden sonlandırdığı için sertifika, protokol sürümü ve HTTP→HTTPS yönlendirmesi ölçülemedi (TLS-02/03 TEST EDİLMEDİ). HSTS başlığı yine de değerlendirildi."
+        }
+      ],
+      "confidence": 1,
+      "priorityScore": 0.5,
+      "isQuickWin": false
+    }
+  ],
+  "audit": [],
+  "pagesScanned": [
+    "https://www.amazon.com.tr/",
+    "https://www.amazon.com.tr/gp/css/homepage.html?ref_=nav_youraccount_btn_b",
+    "https://www.amazon.com.tr/ax/claim?arb=d3c17f54-870c-4c0b-b2f0-523ac9f4f823",
+    "https://www.amazon.com.tr/deals?ref_=nav_cs_gb",
+    "https://www.amazon.com.tr/gp/bestsellers?ref_=nav_cs_bestsellers",
+    "https://www.amazon.com.tr/kitap/b?ie=UTF8&node=12466381031",
+    "https://www.amazon.com.tr/gp/browse.html?node=96334912031&ref_=nav_cs_TRdisco",
+    "https://www.amazon.com.tr/gp/new-releases?ref_=nav_cs_newreleases"
+  ]
+}

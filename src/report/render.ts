@@ -1,7 +1,10 @@
 import { CATEGORY_LABELS, SEVERITY_LABELS } from "../scoring.js";
 import type { PrioritizedGroup, ScanDiff } from "../scoring.js";
 import type { AuditEntry, Category, Severity, TechFingerprint } from "../types.js";
-import { OWASP_TITLES, checklistStats, type ChecklistRow, type ControlStatus } from "../security/controls.js";
+import { OWASP_TITLES, OWASP_TITLES_2021, checklistStats, type ChecklistRow, type ControlStatus } from "../security/controls.js";
+import { OUT_OF_SCOPE_2025, OWASP_2025, OWASP_2025_TR, SOURCES } from "../security/standards.js";
+import { KB } from "../security/remediation.js";
+import { CATEGORY_HALF_POINT, FALLBACK_CVSS, OVERALL_HALF_POINT } from "../scoring.js";
 
 export interface ReportData {
   agency: { name: string; logoUrl?: string | null; brandHex: string; website?: string | null };
@@ -170,6 +173,9 @@ export function renderReportHtml(d: ReportData): string {
   .diff-card { border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
   .diff-card .n { font-size: 22px; font-weight: 700; }
 
+  .cvss { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px 12px; margin:8px 0; font-size:13px; }
+  .cvss code { font-size:12px; }
+  .adv { margin:6px 0 0; padding-left:18px; font-size:12px; }
   .note {
     font-size: 12.5px; color: var(--muted); background: var(--bg-soft);
     padding: 12px 14px; border-radius: 6px; margin-top: 10px;
@@ -287,6 +293,9 @@ export function renderReportHtml(d: ReportData): string {
 
   ${d.audit && d.audit.length > 0 ? renderAudit(d.audit) : ""}
 
+  ${d.checklist ? renderOwaspCoverage(d.groups) : ""}
+  ${d.checklist ? renderScoringMethod() : ""}
+  ${d.checklist ? renderSources() : ""}
   ${d.checklist ? renderLimitations() : ""}
 
   <footer>
@@ -313,10 +322,12 @@ function renderItem(g: PrioritizedGroup): string {
       <span class="tag">${CATEGORY_LABELS[g.category] ?? g.category}</span>
       ${g.ai?.effort ? `<span class="tag">${effortLabel[g.ai.effort]}</span>` : ""}
       ${g.isQuickWin ? `<span class="tag" style="background:#dcfce7;color:#15803d">Hızlı kazanım</span>` : ""}
-      ${g.ai?.owasp ? `<span class="tag" style="background:#ede9fe;color:#5b21b6">OWASP ${esc(g.ai.owasp.split(" ")[0])}</span>` : ""}
-      ${g.ai?.cwe ? `<span class="tag">${esc(g.ai.cwe)}</span>` : ""}
+      ${g.ai?.owasp ? `<span class="tag" style="background:#ede9fe;color:#5b21b6" title="${esc(g.ai.owasp)}${KB[g.rule]?.owasp2021 ? ` · 2021 karşılığı: ${esc(KB[g.rule]!.owasp2021)}` : ""}">OWASP ${esc(g.ai.owasp.split(" ")[0])}</span>` : ""}
+      ${g.ai?.cwe ? `<a class="tag" href="${cweUrl(g.ai.cwe)}" target="_blank" rel="noopener">${esc(g.ai.cwe)}</a>` : ""}
       ${g.confidence < 1 ? `<span class="tag">güven ${Math.round(g.confidence * 100)}%</span>` : ""}
     </div>
+
+    ${renderCvss(g)}
 
     ${g.ai?.impact ? `<p class="impact">${esc(g.ai.impact)}</p>` : ""}
 
@@ -415,21 +426,122 @@ function renderChecklist(rows: ChecklistRow[]): string {
   <p class="note" style="margin-top:0">Uygulanabilir ${tested} kontrolün ${st.PASS}'i geçti
    (%${tested > 0 ? Math.round((st.PASS / tested) * 100) : 0}).</p>
   <table class="cl">
-    <thead><tr><th>ID</th><th>Kontrol</th><th>OWASP</th><th>Mod</th><th>Durum</th></tr></thead>
+    <thead><tr><th>ID</th><th>Kontrol</th><th>OWASP 2025</th><th>2021 karşılığı</th><th>Mod</th><th>Durum</th></tr></thead>
     <tbody>
       ${rows
         .map(
           (r) => `<tr>
         <td><code>${r.id}</code></td>
         <td>${esc(r.title)}${r.evidenceRules.length ? `<div class="pages">${r.evidenceRules.map((x) => `<code>${esc(x)}</code>`).join(" ")}</div>` : ""}</td>
-        <td title="${esc(OWASP_TITLES[r.owasp] ?? "")}">${r.owasp}</td>
+        <td title="${esc(OWASP_TITLES[r.owasp] ?? "")}">${r.owasp}:2025<div class="pages">${esc(OWASP_TITLES[r.owasp] ?? "")}</div></td>
+        <td title="${esc(OWASP_TITLES_2021[r.owasp2021] ?? "")}" style="color:#64748b">${r.owasp2021}:2021</td>
         <td>${r.mode}</td>
         <td><span class="st" style="background:${STATUS_STYLE[r.status].bg};color:${STATUS_STYLE[r.status].fg}">${STATUS_STYLE[r.status].label}</span></td>
       </tr>`,
         )
         .join("")}
     </tbody>
-  </table>`;
+  </table>
+  <p class="note">OWASP sütunu güncel <a href="https://owasp.org/Top10/2025/" target="_blank" rel="noopener">OWASP Top 10:2025</a>
+  sürümüne göredir; "2021 karşılığı" yalnızca eski kaynaklarla karşılaştırma içindir.</p>`;
+}
+
+/** Bulgu kartındaki CVSS kutusu: puan, vektör, kaynak ve (varsa) CVE/GHSA bağlantıları. */
+function renderCvss(g: PrioritizedGroup): string {
+  const c = g.cvss;
+  if (!c) return "";
+  const kb = KB[g.rule];
+  const srcLabel =
+    c.source === "osv"
+      ? 'OSV.dev (yayımlanmış açık kaydındaki resmi CVSS vektörü)'
+      : c.source === "yerel-liste"
+        ? "yerel açık listesi (OSV.dev'e ulaşılamadı)"
+        : "kural için yazılmış CVSS v3.1 vektörü (gerekçesi aşağıda)";
+  // Kütüphane bulgusunda her sayfa/kütüphane ayrı kanıttır: tüm kayıtları topla, tekrarı at, CVSS'e göre sırala
+  type Adv = { id: string; lib?: string; cves?: string[]; cvss?: number | null; summary?: string; url?: string };
+  const seen = new Map<string, Adv>();
+  for (const e of g.evidence as Array<Record<string, unknown>>) {
+    if (!Array.isArray(e.advisories)) continue;
+    const lib = e.library ? `${e.library} ${e.version ?? ""}`.trim() : undefined;
+    for (const a of e.advisories as Adv[]) if (!seen.has(a.id)) seen.set(a.id, { ...a, lib });
+  }
+  const adv = [...seen.values()].sort((x, y) => (y.cvss ?? 0) - (x.cvss ?? 0)).slice(0, 12);
+  return `<div class="cvss">
+    <div><strong>CVSS v3.1: ${c.score.toFixed(1)}</strong> (${esc(c.rating)})
+      ${c.vector.startsWith("CVSS:") ? `<a href="${calcUrl(c.vector)}" target="_blank" rel="noopener"><code>${esc(c.vector)}</code></a>` : `<code>${esc(c.vector)}</code>`}</div>
+    <div class="pages">Puan kaynağı: ${srcLabel}${kb?.owaspBasis === "tanim" ? " · OWASP kategorisi CWE listesi yerine kategori tanımına göre atandı" : ""}</div>
+    ${c.source === "kb" && kb?.cvssWhy ? `<div class="pages">Vektör gerekçesi: ${esc(kb.cvssWhy)}</div>` : ""}
+    ${
+      adv.length
+        ? `<ul class="adv">${adv
+            .map(
+              (a) => `<li>${a.lib ? `<strong>${esc(a.lib)}</strong> · ` : ""}<a href="${esc(a.url ?? `https://osv.dev/vulnerability/${a.id}`)}" target="_blank" rel="noopener">${esc(a.id)}</a>
+            ${(a.cves ?? []).map((cve) => `<a href="https://nvd.nist.gov/vuln/detail/${esc(cve)}" target="_blank" rel="noopener">${esc(cve)}</a>`).join(" ")}
+            ${a.cvss != null ? `· CVSS ${a.cvss.toFixed(1)}` : ""} · ${esc(a.summary ?? "")}</li>`,
+            )
+            .join("")}</ul>`
+        : ""
+    }
+  </div>`;
+}
+
+function calcUrl(vector: string): string {
+  return `https://www.first.org/cvss/calculator/3.1#${encodeURI(vector)}`;
+}
+
+function cweUrl(cwe: string): string {
+  const n = /CWE-(\d+)/.exec(cwe)?.[1];
+  return n ? `https://cwe.mitre.org/data/definitions/${n}.html` : "https://cwe.mitre.org/";
+}
+
+/** OWASP Top 10:2025 kategorilerinin bu taramada nasıl kapsandığı. */
+function renderOwaspCoverage(groups: PrioritizedGroup[]): string {
+  const hits = new Map<string, number>();
+  for (const g of groups) {
+    if (g.severity === "info") continue;
+    const code = KB[g.rule]?.owasp?.slice(0, 3);
+    if (code) hits.set(code, (hits.get(code) ?? 0) + 1);
+  }
+  const rows = Object.keys(OWASP_2025)
+    .map((code) => {
+      const oos = OUT_OF_SCOPE_2025[code];
+      const n = hits.get(code) ?? 0;
+      const status = oos ? "Kapsam dışı" : n > 0 ? `${n} bulgu` : "Bulgu yok";
+      return `<tr><td><code>${code}:2025</code></td><td>${esc(OWASP_2025[code])}<div class="pages">${esc(OWASP_2025_TR[code])}</div></td>
+        <td>${status}${oos ? `<div class="pages">${esc(oos)}</div>` : ""}</td></tr>`;
+    })
+    .join("");
+  return `<h2>OWASP Top 10:2025 kapsamı</h2>
+  <table class="cl"><thead><tr><th>Kod</th><th>Kategori</th><th>Bu taramada</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+/** Skorun nasıl hesaplandığı: CVSS tabanlı ceza ve eğri. */
+function renderScoringMethod(): string {
+  return `<h2>Puanlama yöntemi</h2>
+  <div class="note" style="margin-top:0">
+    <p>Her bulgunun şiddeti <a href="https://www.first.org/cvss/v3.1/specification-document" target="_blank" rel="noopener">CVSS v3.1</a>
+    (FIRST) taban puanıyla ölçülür. Bu, Qualys ve Tenable gibi ticari tarayıcıların da kullandığı uluslararası ölçektir.
+    Kütüphane açıklarında puan, <a href="https://osv.dev/" target="_blank" rel="noopener">OSV.dev</a> kaydındaki resmi CVSS vektöründen gelir.
+    CVE'si olmayan yapılandırma bulgularında her kural için bir CVSS v3.1 vektörü yazılmış ve gerekçesi bulgu kartında gösterilmiştir.
+    Puanı FIRST'ün resmi formülü hesaplar; vektöre tıklayarak FIRST hesaplayıcısında doğrulanabilir.</p>
+    <p>Önem derecesi CVSS nitel ölçeğidir: 9,0–10 Kritik · 7,0–8,9 Yüksek · 4,0–6,9 Orta · 0,1–3,9 Düşük · 0 Bilgi.</p>
+    <p>Bulgu cezası = CVSS puanı × (1 + log<sub>10</sub>(etkilenen sayfa sayısı)) × güven oranı.
+    Aynı sorunun çok sayfada tekrarı cezayı logaritmik artırır, böylece tek bir şablon hatası skoru tek başına sıfırlamaz.
+    CVSS'i olmayan bulgularda önem derecesinin temsilî puanı kullanılır (Kritik ${FALLBACK_CVSS.blocker}, Yüksek ${FALLBACK_CVSS.critical}, Orta ${FALLBACK_CVSS.major}, Düşük ${FALLBACK_CVSS.minor}).</p>
+    <p>Genel skor = 100 × K / (K + toplam ceza), K = ${OVERALL_HALF_POINT} (alan skorlarında K = ${CATEGORY_HALF_POINT}).
+    Toplam ceza K'ya eşit olduğunda skor 50 olur. Not aralıkları: A ≥ 90, B ≥ 75, C ≥ 60, D ≥ 40, F &lt; 40.</p>
+  </div>`;
+}
+
+/** Zafiyet kimliklerinin dayandığı kaynaklar. */
+function renderSources(): string {
+  return `<h2>Kaynaklar ve standartlar</h2>
+  <table class="cl"><thead><tr><th>Kaynak</th><th>Yayımlayan</th><th>Sürüm</th><th>Bu raporda kullanımı</th></tr></thead><tbody>
+  ${SOURCES.map(
+    (s) => `<tr><td><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></td><td>${esc(s.publisher)}</td>
+    <td>${esc(s.version)}</td><td>${esc(s.usedFor)}</td></tr>`,
+  ).join("")}
+  </tbody></table>`;
 }
 
 function renderAudit(audit: AuditEntry[]): string {
@@ -499,6 +611,7 @@ function humanizeRule(rule: string): string {
     missing_privacy_policy: "Gizlilik metni yok",
     visual_regression: "Görsel değişiklik tespit edildi",
     tls_configuration: "TLS bağlantı bilgisi",
+    tls_measurement_unavailable: "TLS ölçümü yapılamadı (vekil)",
     hsts_without_subdomains: "HSTS alt alan adlarını kapsamıyor",
     cookie_inventory: "Çerez envanteri",
     no_cookies_observed: "Çerez gözlenmedi",

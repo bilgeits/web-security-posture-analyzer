@@ -1,7 +1,8 @@
 # Kontrollü Hedeflerde Test Sonuçları
 
-Test tarihi: 19 Kasım 2026 · Tüm hedefler yerel makinede (localhost) çalıştırıldı,
-internete açık hiçbir sisteme aktif test yapılmadı. LLM anahtarı olmadan
+Test tarihi: 19 Kasım 2026, CVSS/OWASP 2025 puanlamasıyla yenileme: 9 Aralık 2026 · Aktif testler yalnızca yerel makinede (localhost) çalışan
+kendi lab uygulamalarımızda yapıldı. İnternetteki gerçek sitelerde **yalnızca pasif**
+değerlendirme yapıldı (bkz. bölüm 6); bu sitelere aktif test yapılmadı. LLM anahtarı olmadan
 çalıştırıldı (açıklamalar statik bilgi tabanından), bu nedenle sonuçlar
 deterministiktir ve yeniden üretilebilir.
 
@@ -18,12 +19,22 @@ deterministiktir ve yeniden üretilebilir.
 
 | # | Hedef | Mod | Sayfa | Aktif istek | Skor | GEÇTİ | BAŞARISIZ | UYARI | N/A | TEST EDİLMEDİ |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Zayıf lab | pasif | 4 | 0 | 43 (D) | 3 | 9 | 7 | 4 | 5 |
-| 2 | Zayıf lab | aktif | 4 | 36 | 27 (F) | 0 | 17 | 7 | 4 | 0 |
+| 1 | Zayıf lab | pasif | 4 | 0 | 50 (D) | 3 | 12 | 4 | 4 | 5 |
+| 2 | Zayıf lab | aktif | 4 | 36 | 36 (F) | 0 | 20 | 4 | 4 | 0 |
 | 3 | Sağlam lab | aktif | 4 | 29 | 100 (A) | 28 | 0 | 0 | 0 | 0 |
-| 4 | Juice Shop | pasif | 1 | 0 | 66 (C) | 12 | 3 | 1 | 7 | 5 |
-| 5 | Juice Shop | aktif | 1 | 39 | 49 (D) | 12 | 7 | 2 | 7 | 0 |
-| 6 | DVWA (oturumlu) | aktif | 25 | 86 | 33 (F) | 5 | 11 | 7 | 5 | 0 |
+| 4 | Juice Shop | pasif | 1 | 0 | 66 (C)* | 12 | 3 | 1 | 7 | 5 |
+| 5 | Juice Shop | aktif | 1 | 39 | 49 (D)* | 12 | 7 | 2 | 7 | 0 |
+| 6 | DVWA (oturumlu) | aktif | 25 | 86 | 33 (F)* | 5 | 11 | 7 | 5 | 0 |
+
+\* Juice Shop ve DVWA satırları 19 Kasım taramasından, **eski (CVSS öncesi) puanlamayla**dır. Bu iki hedef Docker
+gerektirdiği için yeniden çalıştırılmadı; aynı komutlarla (bölüm 5) yeniden tarandığında skor ve BAŞARISIZ sayıları
+değişecektir. Zayıf/sağlam lab ve gerçek siteler yeni puanlamayla yeniden tarandı.
+
+**Puanlama değişikliğinin etkisi:** Önem derecesi artık CVSS v3.1 taban puanından gelir (9–10 Kritik, 7–8,9 Yüksek,
+4–6,9 Orta, 0,1–3,9 Düşük). SRI'sız üçüncü taraf script (4,7), zayıf CSP (4,2) ve CSRF token'ı olmayan form (4,3) gibi
+bulgular eski elle verilen ağırlıkta "küçük" iken CVSS'te "Orta" bandına düştüğü için kontrol listesinde UYARI yerine
+BAŞARISIZ görünür. Permissions-Policy ve security.txt eksikliği ise CVSS'te 0,0 (doğrudan etki yok) olduğu için bilgi
+düzeyine indi ve skoru etkilemez.
 
 Gözlemler:
 - **Pasif → aktif farkı** (1→2, 4→5): pasif mod tehlikeli bulguların (SQLi, XSS, açık `.env`, rate limit) hiçbirini göremez; aktif testler skoru 16-17 puan düşürür. Pasif modda bu kontroller yanlışlıkla “geçti” değil, **TEST EDİLMEDİ** olarak işaretlenir.
@@ -117,3 +128,63 @@ npm run scan -- http://localhost:8080/ --authorized --ignore-robots \
 
 Her taramanın HTML/PDF raporu, `sonuc.json` (tüm bulgular + denetim kaydı) ve
 `kontrol-listesi.csv` dosyası `test-sonuclari/` klasöründedir.
+
+## 6. Gerçek sitelerde pasif değerlendirme
+
+Yetki olmadan bir siteye giriş denemesi, SQLi/XSS işaretçisi veya gizli dosya taraması
+göndermek, zararsız olsa bile izinsiz erişim girişimi sayılabilir (TCK 243-244, KVKK).
+Bu nedenle gerçek sitelerde araç **varsayılan pasif modda** (`--authorized` olmadan)
+çalıştırıldı: sayfalar normal bir ziyaretçi gibi açıldı, yalnızca sunucunun herkese
+gönderdiği başlıklar, çerezler, HTML ve JavaScript okundu. robots.txt'ye uyuldu, form
+gönderilmedi, en fazla 8 sayfa gezildi. Denetim kaydında (audit) tek bir aktif istek yoktur.
+
+```bash
+npm run scan -- https://www.python.org --max-pages 8 --out sonuc/python   # --authorized YOK
+```
+
+| # | Site | Tür | Sayfa | Skor | GEÇTİ | BAŞARISIZ | UYARI | N/A | TEST EDİLMEDİ |
+|---|---|---|---|---|---|---|---|---|---|
+| 7 | www.mozilla.org | Kurumsal / yazılım | 8 | 83 (B) | 12 | 3 | 1 | 7 | 5 |
+| 8 | tr.wikipedia.org | Ansiklopedi | 8 | 84 (B) | 15 | 2 | 2 | 4 | 5 |
+| 9 | www.python.org (giriş + kayıt sayfası dahil) | Topluluk / yazılım | 8 | 65 (C) | 14 | 4 | 3 | 0 | 7 |
+| 10 | www.itu.edu.tr | Üniversite | 8 | 66 (C) | 10 | 5 | 1 | 7 | 5 |
+| 11 | www.turkiye.gov.tr | Kamu | 8 | 79 (B) | 13 | 4 | 1 | 5 | 5 |
+| 12 | www.bbc.com | Haber | 8 | 81 (B) | 11 | 3 | 1 | 8 | 5 |
+| 13 | www.ntv.com.tr | Haber | 8 | 77 (B) | 12 | 4 | 2 | 5 | 5 |
+| 14 | www.amazon.com.tr | E-ticaret | 8 | 80 (B) | 11 | 2 | 2 | 8 | 5 |
+
+(9 Aralık 2026 pasif taraması, CVSS v3.1 puanlaması. Sayfa içerikleri ve tarayıcının ulaştığı sayfalar ilk taramadan
+farklı olabileceği için GEÇTİ/N/A sayıları küçük farklar gösterir.)
+
+### Öne çıkan bulgular
+
+| Site | BAŞARISIZ kontroller | Kanıt |
+|---|---|---|
+| python.org | HDR-01 CSP yok (yalnızca `Report-Only`), OWA-06 eski kütüphane, AUTH-01 MFA izi yok, OWA-07 SRI yok | jQuery **1.8.2**: OSV.dev 5 açık döndürdü (CVE-2012-6708, CVE-2015-9251, CVE-2019-11358, CVE-2020-11023, CVE-2020-7656), en yüksek CVSS 6,9 (Orta); MFA bulgusu %60 güvenli, manuel doğrulama gerekir |
+| itu.edu.tr | HDR-01 CSP yok, HDR-05 sürüm sızıntısı, OWA-06 eski kütüphaneler, OWA-07, OWA-08 | OSV.dev: jQuery 3.3.1 (3 CVE, en yüksek 6,9), Bootstrap 3.3.7 (7 CVE, 6,4), **Lodash 4.17.10 (8 CVE, en yüksek CVSS 9,1 Kritik: CVE-2019-10744 prototype pollution)**; `Server` başlığında sürüm |
+| turkiye.gov.tr | TLS-04 HSTS yok, HDR-02 clickjacking koruması yok | Yanıtta `Strict-Transport-Security` ve `X-Frame-Options`/`frame-ancestors` yok; CSP var ama `https:` joker kaynaklı |
+| ntv.com.tr | TLS-04 HSTS yok, HDR-01 CSP yok, HDR-02 clickjacking | Tarayıcının aldığı sayfa yanıtlarında üç başlık da yok |
+| tr.wikipedia.org | HDR-02 clickjacking koruması yok | XFO ve `frame-ancestors` yok (Wikimedia'nın bilinçli tercihi olabilir); HSTS preload ve CSP var |
+| bbc.com | HDR-01 CSP yok | HSTS, XFO, nosniff var |
+| mozilla.org, amazon.com.tr | yok | Yalnızca küçük uyarılar: zayıf CSP, SRI'sız üçüncü taraf script, Permissions/Referrer-Policy eksikliği |
+
+Bulgular `curl -I` ile elle de doğrulandı (ör. turkiye.gov.tr'de HSTS/XFO yok, Wikipedia'da
+`frame-ancestors` yok, BBC'de HSTS + XFO var).
+
+### Gözlemler
+- **En sık eksik:** Permissions-Policy (8 sitenin 7'si), SRI'sız üçüncü taraf script (7/8), CSP yok veya zayıf (8/8).
+- **Eski JS kütüphanesi** iki sitede bulundu (python.org, itu.edu.tr). Sürüm OSV.dev veritabanında sorgulandı ve CVE kimlikleri ile resmi CVSS puanları rapora doğrudan aktarıldı; bu, pasif modun tek başına somut, doğrulanabilir CVE eşlemesi üretebildiğini gösterir.
+- **Kimlik doğrulama kontrolleri** yalnızca giriş/kayıt sayfası bulunan sitelerde (Wikipedia, python.org) değerlendirilebildi; diğerlerinde N/A çıktı.
+- **TEST EDİLMEDİ = 5–7:** SQLi, XSS ve açık yönlendirme (OWA-01…03) aktif test gerektirdiği için bilinçli olarak çalıştırılmadı; TLS-02/03 de vekil nedeniyle ölçülemedi (aşağıdaki not), toplam 5. Giriş formu bulunan sitelerde (Wikipedia, python.org, Amazon) rate limit ve kullanıcı numaralandırma (AUTH-03/04) da çalıştırılmadığı için sayı 7'dir; giriş formu olmayan sitelerde bu ikisi N/A çıkar.
+- Trendyol, Hepsiburada, n11, Çiçeksepeti ve GitHub, bulut sunucusundan gelen otomatik trafiği bot korumasıyla (HTTP 403) reddetti; bu siteler taranamadı. Bu da aracın kısıtlamalarından biridir (aracı bypass denemesi yapmaz).
+
+### Ölçüm ortamı notu
+Taramalar, dış trafiği zorunlu bir HTTPS vekilinden (TLS'i yeniden sonlandıran kurumsal tip
+proxy) geçen bir bulut ortamında yapıldı. Bu durumda sertifika ve TLS sürümü hedef sitenin
+değil vekilin değeri olacağından araç bunu algılar ve **TLS-02/03'ü "TEST EDİLMEDİ"** olarak
+işaretler (yanlış GEÇTİ üretmez); HTTP→HTTPS yönlendirme testi de atlanır. HSTS ve diğer
+başlıklar sunucunun kendi yanıtından okunur. Normal bir bilgisayarda (vekil yok) aynı komut
+TLS kontrollerini de çalıştırır.
+
+Her sitenin HTML/PDF raporu, `sonuc.json` ve `kontrol-listesi.csv` dosyası
+`test-sonuclari/07-…` ile `14-…` klasörlerindedir.

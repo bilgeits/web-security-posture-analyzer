@@ -1,0 +1,15 @@
+Konu: Web uygulaması güvenlik değerlendirme sonuçları
+
+Merhaba [MÜŞTERİ],
+
+Yetkilendirilmiş kapsamda uygulamanızın güvenlik durum değerlendirmesini tamamladık. Genel durum: iyi (81/100).
+
+Öncelikli konular:
+- Hata mesajları iç yapıyı ele veriyor
+- Üçüncü taraf script'lerde bütünlük kontrolü yok
+- İçerik Güvenlik Politikası (CSP) yok
+
+Ayrıntılı bulgular, kanıtlar ve düzeltme önerileri ekteki raporda. Düzeltmeler sonrası yeniden test öneririz.
+
+İyi çalışmalar,
+Web Security Posture Analyzer

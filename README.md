@@ -48,7 +48,7 @@ npm run arayuz               # http://localhost:4500 tarayıcıda açılır
 
 ```bash
 npm install && npx playwright install chromium
-npm test                     # 122 test (60'ı güvenlik); ağ ve API anahtarı gerekmez
+npm test                     # 137 test; ağ ve API anahtarı gerekmez
 
 # Pasif değerlendirme (her siteye uygun: yalnızca normal ziyaretçinin gördüğü okunur)
 npm run scan -- https://ornek.com
@@ -81,16 +81,30 @@ kanıta göre kişiselleştirir (`AI_MODEL` ile model seçilebilir).
 - **robots.txt'e uyulur**; yalnızca yetkili modda `--ignore-robots` ile kapatılabilir
 - Platform modunda alan adı sahipliği doğrulanmadan tarama başlamaz; sızan anahtarlar raporda maskelenir
 
+## Puanlama ve zafiyet kimliklerinin kaynakları
+
+| Kimlik | Kaynak | Kodda |
+|---|---|---|
+| Risk kategorisi | [OWASP Top 10:2025](https://owasp.org/Top10/2025/) (2021 karşılığı ayrıca gösterilir). Kategori, OWASP'ın her kategori için yayımladığı CWE listesinden atanır; 56 kuraldan 17'sinde CWE bu listelerde olmadığı (ya da kuralın CWE'si olmadığı) için kategori, OWASP tanımına göre atanmıştır (`owaspBasis: "tanim"`). | `src/security/standards.ts`, `src/security/remediation.ts` |
+| Zayıflık türü | [MITRE CWE](https://cwe.mitre.org/) | `remediation.ts` (`cwe`) |
+| Kütüphane açıkları (CVE/GHSA) | [OSV.dev](https://osv.dev/) canlı API'si (GitHub Advisory Database + NVD) | `src/security/osv.ts` |
+| Şiddet puanı | [CVSS v3.1](https://www.first.org/cvss/v3.1/specification-document) (FIRST). Kütüphane açıklarında OSV kaydının vektörü, diğer bulgularda kural başına gerekçeli vektör | `src/security/cvss.ts`, `severity.ts`, `remediation.ts` (`cvss`, `cvssWhy`) |
+
+Skor: bulgu cezası = CVSS × (1 + log10(sayfa)) × güven; genel skor = 100·K/(K+ceza), K = 80
+(`src/scoring.ts`). Önem derecesi CVSS nitel ölçeğidir (Kritik/Yüksek/Orta/Düşük). OWASP A09:2025
+(Loglama ve Alarm) dışarıdan ölçülemediği için raporda "kapsam dışı" yazılır. Testlerde
+`OSV_OFFLINE=1` ile yerel yedek listeye düşülür (ağdan bağımsız, tekrarlanabilir sonuç).
+
 ## Kontrol kapsamı
 
-| Kategori | Kontroller | OWASP 2021 |
+| Kategori | Kontroller | OWASP Top 10:2025 |
 |---|---|---|
-| **HTTPS / TLS** | HTTPS zorunluluğu, HTTP→HTTPS yönlendirme, sertifika güveni/süresi, TLS 1.0/1.1 desteği, HSTS kalitesi, karışık içerik | A02, A05 |
-| **Güvenlik başlıkları** | CSP (varlık + zayıflık analizi), XFO/frame-ancestors, nosniff, Referrer/Permissions-Policy, sürüm sızıntısı, auth sayfası önbelleği, CORS yansıtma (aktif) | A05 |
-| **Çerezler** | Secure, HttpOnly (oturum çerezleri), SameSite, SameSite=None+Secure | A05, A01 |
-| **Kimlik doğrulama** | MFA izleri (sayfa metni, OTP alanı, JS paketleri), parola politikası (minlength + zayıf/yaygın parola istemci doğrulaması), **rate limiting** (N başarısız giriş → 429/Retry-After/kilit/CAPTCHA), **genel hata mesajı** / kullanıcı numaralandırma, parolanın GET/HTTP ile gönderimi | A07, A04 |
-| **Hata yönetimi** | Stack trace, debug sayfası, SQL hatası, iç dosya yolu (pasif + 404/bozuk girdi tetikleme) | A05 |
-| **OWASP seçkisi** | Hata tabanlı SQLi, yansıyan XSS, açık yönlendirme, `.env`/`.git`/yedek/phpinfo/actuator, dizin listeleme, sızmış anahtar, eski JS kütüphanesi, SRI, CSRF token | A01, A02, A03, A05, A06, A08 |
+| **HTTPS / TLS** | HTTPS zorunluluğu, HTTP→HTTPS yönlendirme, sertifika güveni/süresi, TLS 1.0/1.1 desteği, HSTS kalitesi, karışık içerik | A04, A06, A07 |
+| **Güvenlik başlıkları** | CSP (varlık + zayıflık analizi), XFO/frame-ancestors, nosniff, Referrer/Permissions-Policy, sürüm sızıntısı, auth sayfası önbelleği, CORS yansıtma (aktif) | A02, A06, A01 |
+| **Çerezler** | Secure, HttpOnly (oturum çerezleri), SameSite, SameSite=None+Secure | A02, A01 |
+| **Kimlik doğrulama** | MFA izleri (sayfa metni, OTP alanı, JS paketleri), parola politikası (minlength + zayıf/yaygın parola istemci doğrulaması), **rate limiting** (N başarısız giriş → 429/Retry-After/kilit/CAPTCHA), **genel hata mesajı** / kullanıcı numaralandırma, parolanın GET/HTTP ile gönderimi | A07, A06, A04 |
+| **Hata yönetimi** | Stack trace, debug sayfası, SQL hatası, iç dosya yolu (pasif + 404/bozuk girdi tetikleme) | A10 |
+| **OWASP seçkisi** | Hata tabanlı SQLi, yansıyan XSS, açık yönlendirme, `.env`/`.git`/yedek/phpinfo/actuator, dizin listeleme, sızmış anahtar, eski JS kütüphanesi (OSV.dev), SRI, CSRF token | A01, A02, A03, A05, A07, A08 |
 
 Ayrıntılı kontrol listesi: [docs/guvenlik-kontrol-listesi.md](docs/guvenlik-kontrol-listesi.md)
 
@@ -98,25 +112,27 @@ Ayrıntılı kontrol listesi: [docs/guvenlik-kontrol-listesi.md](docs/guvenlik-k
 
 | Hedef | Mod | Skor | Geçti / Başarısız / Uyarı |
 |---|---|---|---|
-| Zayıf lab (fixture) | pasif | 43 (D) | 3 / 9 / 7 |
-| Zayıf lab (fixture) | aktif | 27 (F) | 0 / 17 / 7 |
+| Zayıf lab (fixture) | pasif | 50 (D) | 3 / 12 / 4 |
+| Zayıf lab (fixture) | aktif | 36 (F) | 0 / 20 / 4 |
 | Sağlam lab (fixture, HTTPS) | aktif | 100 (A) | 28 / 0 / 0 |
-| OWASP Juice Shop | pasif | 66 (C) | 12 / 3 / 1 |
-| OWASP Juice Shop | aktif | 49 (D) | 12 / 7 / 2 |
-| DVWA (oturumlu, security=low) | aktif | 33 (F) | 5 / 11 / 7 |
+| OWASP Juice Shop | pasif | 66 (C)* | 12 / 3 / 1 |
+| OWASP Juice Shop | aktif | 49 (D)* | 12 / 7 / 2 |
+| DVWA (oturumlu, security=low) | aktif | 33 (F)* | 5 / 11 / 7 |
+
+\* Eski (CVSS öncesi) puanlamayla; Docker gerektirdiği için yeniden taranmadı.
 
 **Gerçek siteler (yalnızca pasif, `--authorized` yok):**
 
 | Site | Skor | Geçti / Başarısız / Uyarı |
 |---|---|---|
-| www.mozilla.org | 94 (A) | 12 / 0 / 4 |
-| www.bbc.com | 92 (A) | 12 / 1 / 2 |
-| www.amazon.com.tr | 91 (A) | 13 / 0 / 4 |
-| tr.wikipedia.org | 89 (B) | 17 / 1 / 3 |
-| www.turkiye.gov.tr | 85 (B) | 13 / 2 / 3 |
-| www.itu.edu.tr | 80 (B) | 10 / 2 / 4 |
-| www.ntv.com.tr | 80 (B) | 12 / 3 / 3 |
-| www.python.org | 76 (B) | 14 / 3 / 4 |
+| tr.wikipedia.org | 84 (B) | 15 / 2 / 2 |
+| www.mozilla.org | 83 (B) | 12 / 3 / 1 |
+| www.bbc.com | 81 (B) | 11 / 3 / 1 |
+| www.amazon.com.tr | 80 (B) | 11 / 2 / 2 |
+| www.turkiye.gov.tr | 79 (B) | 13 / 4 / 1 |
+| www.ntv.com.tr | 77 (B) | 12 / 4 / 2 |
+| www.itu.edu.tr | 66 (C) | 10 / 5 / 1 |
+| www.python.org | 65 (C) | 14 / 4 / 3 |
 
 Ayrıntılar, yakalanan/kaçırılan zafiyetler ve yeniden üretme adımları:
 [docs/test-sonuclari.md](docs/test-sonuclari.md) ·
@@ -165,7 +181,6 @@ test kapsamına otomatik eklenir.
 
 ## Skorlama
 
-Her bulgu grubu önem derecesine göre ceza puanı alır (engelleyici 30, kritik 12,
-önemli 5, küçük 1.5); aynı kuralın tekrarı logaritmik, düşük güvenli bulgular
-güven oranıyla ölçeklenir. Toplam ceza `100·K/(K+ceza)` doyum eğrisiyle 0-100
-skora çevrilir (genel K=80, kategori K=40). Harf notu: A≥90, B≥75, C≥60, D≥40, F.
+Her bulgu grubunun cezası = CVSS v3.1 taban puanı × (1 + log10(sayfa)) × güven oranı. CVSS, kütüphane
+bulgularında OSV.dev kaydından, diğerlerinde kuralın gerekçeli vektöründen gelir. Toplam ceza `100·K/(K+ceza)`
+doyum eğrisiyle 0-100 skora çevrilir (genel K=80, kategori K=40). Harf notu: A≥90, B≥75, C≥60, D≥40, F.

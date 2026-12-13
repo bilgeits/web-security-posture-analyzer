@@ -127,7 +127,9 @@ describe("skorlama", () => {
       group("x", "blocker", 3, "seo"),
       group("y", "minor", 1, "perf"),
     ]);
-    assert.ok(categoryScores.seo < 60, `seo skoru: ${categoryScores.seo}`);
+    // CVSS ölçeğinde: 3 sayfada Kritik (9.5) bulgu kategoriyi belirgin düşürür, Düşük (2.0) bulgu az etkiler
+    assert.ok(categoryScores.seo < 80, `seo skoru: ${categoryScores.seo}`);
+    assert.ok(categoryScores.seo < categoryScores.perf, "kritik bulgulu kategori daha düşük olmalı");
     assert.ok(categoryScores.perf > 80, `perf skoru: ${categoryScores.perf}`);
     assert.equal(categoryScores.a11y, 100, "bulgusu olmayan kategori 100 kalmalı");
   });

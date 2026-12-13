@@ -2,7 +2,7 @@ Konu: Web uygulaması güvenlik değerlendirme sonuçları
 
 Merhaba [MÜŞTERİ],
 
-Yetkilendirilmiş kapsamda uygulamanızın güvenlik durum değerlendirmesini tamamladık. Genel durum: zayıf (43/100).
+Yetkilendirilmiş kapsamda uygulamanızın güvenlik durum değerlendirmesini tamamladık. Genel durum: zayıf (50/100).
 
 Öncelikli konular:
 - Oturum çerezi JavaScript ile okunabiliyor
@@ -12,4 +12,4 @@ Yetkilendirilmiş kapsamda uygulamanızın güvenlik durum değerlendirmesini ta
 Ayrıntılı bulgular, kanıtlar ve düzeltme önerileri ekteki raporda. Düzeltmeler sonrası yeniden test öneririz.
 
 İyi çalışmalar,
-Proje Ekibi
+Web Security Posture Analyzer
